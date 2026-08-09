@@ -1,13 +1,14 @@
 #pragma once
 #include <cstddef>
 #include <string>
+#include <vector>
 
 struct BenchmarkArgs {
-  std::size_t size = 1 << 20; // size of the problem
-  int thread_count = 256;     // number of threads in group or block
-  int samples = 1000;         // number of iterations of the kernel
-  int warmups = 10;           // number of warmups iterations
-  std::string = "float";      // type of data in the kernel float|double|int
+  std::size_t size = 1 << 20;     // size of the problem
+  int thread_count = 256;         // number of threads in group or block
+  int samples = 1000;             // number of iterations of the kernel
+  int warmups = 10;               // number of warmups iterations
+  std::string datatype = "float"; // type of data in the kernel float|double|int
 };
 
 struct BenchmarkResult : public BenchmarkArgs {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "benchmark_args.hpp"
+#include "benchmark.hpp"
 
 BenchmarkArgs parse_arguments(int argc, char **argv);
 

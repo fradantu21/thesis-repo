@@ -15,7 +15,7 @@ BenchmarkArgs parse_arguments(int argc, char **argv) {
     if (arg == "--size" && i + 1 < argc) {
       args.size = std::stoull(argv[++i]);
     } else if (arg == "--threads" && i + 1 < argc) {
-      args.threads = std::stoi(argv[++i]);
+      args.thread_count = std::stoi(argv[++i]);
     } else if (arg == "--samples" && i + 1 < argc) {
       args.samples = std::stoi(argv[++i]);
     } else if (arg == "--warmups" && i + 1 < argc) {
