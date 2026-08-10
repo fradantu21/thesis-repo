@@ -1,44 +1,91 @@
 #include "cli.hpp"
+#include "benchmark.hpp"
 
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
-BenchmarkArgs parse_arguments(int argc, char **argv) {
-  BenchmarkArgs args;
+void print_help() {
+  std::cout
+      << "--threads N\n"
+      << "--samples N\n"
+      << "--warmups N\n";
+}
+
+ParsedArgs parse_arguments(int argc, char **argv) {
+  ParsedArgs args;
 
   for (int i = 1; i < argc; ++i) {
 
-    std::string arg = argv[i];
+    std::string key = argv[i];
 
-    if (arg == "--size" && i + 1 < argc) {
-      args.size = std::stoull(argv[++i]);
-    } else if (arg == "--threads" && i + 1 < argc) {
-      args.thread_count = std::stoi(argv[++i]);
-    } else if (arg == "--samples" && i + 1 < argc) {
-      args.samples = std::stoi(argv[++i]);
-    } else if (arg == "--warmups" && i + 1 < argc) {
-      args.warmups = std::stoi(argv[++i]);
-    } else if (arg == "--datatype" && i + 1 < argc) {
-      args.datatype = argv[++i];
-    } else if (arg == "--help") {
+    if (key == "--help") {
       print_help();
       std::exit(0);
+    }
+
+    if (key.rfind("--", 0) != 0)
+      throw std::runtime_error("Invalid argument: " + key);
+
+    if (i + 1 >= argc)
+      throw std::runtime_error("Missing value for: " + key);
+
+    std::string value = argv[++i];
+
+    // standard cli args
+    if (key == "--samples") {
+      args.benchmark.samples = std::stoi(value);
+    } else if (key == "--warmups") {
+      args.benchmark.warmups = std::stoi(value);
+    } else if (key == "--threads") {
+      args.benchmark.thread_count = std::stoi(value);
     } else {
-      throw std::runtime_error(
-          "Unknown or incomplete argument: " + arg);
+      // kernel specific cli args
+      // delete --
+      key.erase(0, 2);
+      args.kernel.values[key] = value;
     }
   }
 
   return args;
 }
 
-void print_help() {
+void print_result(const BenchmarkResult &result) {
+  const std::size_t n = result.kernel_timings.size();
+
+  if (result.kernel_HtoD.size() != n ||
+      result.kernel_DtoH.size() != n ||
+      result.alloc_times.size() != n) {
+    throw std::runtime_error(
+        "BenchmarkResult timing vectors have different sizes");
+  }
+
+  // CSV header
   std::cout
-      << "--size N\n"
-      << "--threads N\n"
-      << "--samples N\n"
-      << "--warmups N\n"
-      << "--datatype float|double|int\n";
+      << "benchmark,"
+      << "backend,"
+      << "correct,"
+      << "sample,"
+      << "kernel_ms,"
+      << "htod_ms,"
+      << "dtoh_ms,"
+      << "allocation_ms\n";
+
+  std::cout << std::fixed << std::setprecision(6);
+
+  // One row per benchmark sample
+  for (std::size_t i = 0; i < n; ++i) {
+    std::cout
+        << result.benchmark << ","
+        << result.backend << ","
+        << (result.correct ? "true" : "false") << ","
+        << i << ","
+        << result.kernel_timings[i] << ","
+        << result.kernel_HtoD[i] << ","
+        << result.kernel_DtoH[i] << ","
+        << result.alloc_times[i]
+        << "\n";
+  }
 }
