@@ -49,7 +49,7 @@ def write_csv(
 
 def main():
 
-    backend = "cuda"
+    backend = "omp"
     size = 1 << 20
     threads = 256
     samples = 1000
@@ -65,7 +65,7 @@ def main():
 
     filepath = Path(
         f"results/raw/test_kernel/"
-        f"{backend}_{size}_{threads}.csv"
+        f"{backend}_{samples}_{threads}.csv"
     )
 
     write_csv(output, filepath)
