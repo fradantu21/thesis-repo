@@ -5,195 +5,196 @@
 #include <chrono>
 #include <cstddef>
 #include <stdexcept>
-#include <string>
 
-static std::size_t size;
-static int threads;
+class TestKernelOpenMP : public Kernel {
+private:
+  std::size_t size = 0;
+  int threads = 0;
+  int device = 0;
 
-static int device;
+  float *h_a = nullptr;
+  float *h_b = nullptr;
+  float *h_c = nullptr;
 
-static float *h_a = nullptr;
-static float *h_b = nullptr;
-static float *h_c = nullptr;
+  float *d_a = nullptr;
+  float *d_b = nullptr;
+  float *d_c = nullptr;
 
-static float *d_a = nullptr;
-static float *d_b = nullptr;
-static float *d_c = nullptr;
-
-static float elapsed_ms(
-    const std::chrono::high_resolution_clock::time_point &start,
-    const std::chrono::high_resolution_clock::time_point &end) {
-  return std::chrono::duration<float, std::milli>(
-             end - start)
-      .count();
-}
-
-void initialize(
-    const BenchmarkArgs &benchmark_args,
-    const KernelArgs &kernel_args) {
-  threads = benchmark_args.thread_count;
-
-  auto it = kernel_args.values.find("size");
-
-  if (it == kernel_args.values.end())
-    throw std::runtime_error("Missing --size");
-
-  size = std::stoull(it->second);
-
-  device = omp_get_default_device();
-
-  h_a = new float[size];
-  h_b = new float[size];
-  h_c = new float[size];
-
-  for (std::size_t i = 0; i < size; ++i) {
-    h_a[i] = 1.0f;
-    h_b[i] = 2.0f;
-    h_c[i] = 0.0f;
+  static float elapsed_ms(
+      const std::chrono::high_resolution_clock::time_point &start,
+      const std::chrono::high_resolution_clock::time_point &end) {
+    return std::chrono::duration<float, std::milli>(
+               end - start)
+        .count();
   }
-}
 
-void run_warmup() {
-  const std::size_t bytes = size * sizeof(float);
+  void free_device() {
+    if (d_a)
+      omp_target_free(d_a, device);
+    if (d_b)
+      omp_target_free(d_b, device);
+    if (d_c)
+      omp_target_free(d_c, device);
 
-  d_a = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+    d_a = nullptr;
+    d_b = nullptr;
+    d_c = nullptr;
+  }
 
-  d_b = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+public:
+  void initialize(
+      const BenchmarkArgs &benchmark_args,
+      const KernelArgs &kernel_args) override {
+    threads = benchmark_args.thread_count;
 
-  d_c = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+    auto it = kernel_args.values.find("size");
 
-  omp_target_memcpy(
-      d_a, h_a,
-      bytes,
-      0, 0,
-      device,
-      omp_get_initial_device());
+    if (it == kernel_args.values.end())
+      throw std::runtime_error("Missing --size");
 
-  omp_target_memcpy(
-      d_b, h_b,
-      bytes,
-      0, 0,
-      device,
-      omp_get_initial_device());
+    size = std::stoull(it->second);
+
+    device = omp_get_default_device();
+
+    h_a = new float[size];
+    h_b = new float[size];
+    h_c = new float[size];
+
+    for (std::size_t i = 0; i < size; ++i) {
+      h_a[i] = 1.0f;
+      h_b[i] = 2.0f;
+      h_c[i] = 0.0f;
+    }
+  }
+
+  void run_warmup() override {
+    const std::size_t bytes =
+        size * sizeof(float);
+
+    d_a = static_cast<float *>(
+        omp_target_alloc(bytes, device));
+
+    d_b = static_cast<float *>(
+        omp_target_alloc(bytes, device));
+
+    d_c = static_cast<float *>(
+        omp_target_alloc(bytes, device));
+
+    omp_target_memcpy(
+        d_a, h_a,
+        bytes,
+        0, 0,
+        device,
+        omp_get_initial_device());
+
+    omp_target_memcpy(
+        d_b, h_b,
+        bytes,
+        0, 0,
+        device,
+        omp_get_initial_device());
 
 #pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
     thread_limit(threads)
 
-  for (std::size_t i = 0; i < size; ++i)
-    d_c[i] = d_a[i] + d_b[i];
+    for (std::size_t i = 0; i < size; ++i)
+      d_c[i] = d_a[i] + d_b[i];
 
-  omp_target_free(d_a, device);
-  omp_target_free(d_b, device);
-  omp_target_free(d_c, device);
-}
+    free_device();
+  }
 
-void run_sample(BenchmarkResult &result) {
-  using clock = std::chrono::high_resolution_clock;
+  void run_sample(BenchmarkResult &result) override {
 
-  const std::size_t bytes = size * sizeof(float);
+    using clock = std::chrono::high_resolution_clock;
+    const std::size_t bytes = size * sizeof(float);
 
-  // auto total_start = clock::now();
+    // Allocation
+    auto start = clock::now();
+    d_a = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_b = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_c = static_cast<float *>(omp_target_alloc(bytes, device));
 
-  // Device allocation
-  auto start = clock::now();
+    auto end = clock::now();
 
-  d_a = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+    result.alloc_times.push_back(
+        elapsed_ms(start, end));
 
-  d_b = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+    // Host -> Device
+    start = clock::now();
 
-  d_c = static_cast<float *>(
-      omp_target_alloc(bytes, device));
+    omp_target_memcpy(
+        d_a, h_a,
+        bytes,
+        0, 0,
+        device,
+        omp_get_initial_device());
 
-  auto end = clock::now();
+    omp_target_memcpy(
+        d_b, h_b,
+        bytes,
+        0, 0,
+        device,
+        omp_get_initial_device());
 
-  result.alloc_times.push_back(
-      elapsed_ms(start, end));
+    end = clock::now();
 
-  // Host -> Device
-  start = clock::now();
+    result.kernel_HtoD.push_back(
+        elapsed_ms(start, end));
 
-  omp_target_memcpy(
-      d_a, h_a,
-      bytes,
-      0, 0,
-      device,
-      omp_get_initial_device());
-
-  omp_target_memcpy(
-      d_b, h_b,
-      bytes,
-      0, 0,
-      device,
-      omp_get_initial_device());
-
-  end = clock::now();
-
-  result.kernel_HtoD.push_back(
-      elapsed_ms(start, end));
-
-  // Kernel
-  start = clock::now();
+    // Kernel
+    start = clock::now();
 
 #pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
     thread_limit(threads)
 
-  for (std::size_t i = 0; i < size; ++i)
-    d_c[i] = d_a[i] + d_b[i];
+    for (std::size_t i = 0; i < size; ++i)
+      d_c[i] = d_a[i] + d_b[i];
 
-  end = clock::now();
+    end = clock::now();
 
-  result.kernel_timings.push_back(
-      elapsed_ms(start, end));
+    result.kernel_timings.push_back(
+        elapsed_ms(start, end));
 
-  // Device -> Host
-  start = clock::now();
+    // Device -> Host
+    start = clock::now();
 
-  omp_target_memcpy(
-      h_c, d_c,
-      bytes,
-      0, 0,
-      omp_get_initial_device(),
-      device);
+    omp_target_memcpy(
+        h_c, d_c,
+        bytes,
+        0, 0,
+        omp_get_initial_device(),
+        device);
 
-  end = clock::now();
+    end = clock::now();
 
-  result.kernel_DtoH.push_back(
-      elapsed_ms(start, end));
+    result.kernel_DtoH.push_back(
+        elapsed_ms(start, end));
 
-  omp_target_free(d_a, device);
-  omp_target_free(d_b, device);
-  omp_target_free(d_c, device);
-
-  d_a = nullptr;
-  d_b = nullptr;
-  d_c = nullptr;
-
-  // auto total_end = clock::now();
-
-  // result.t.push_back(
-  //   elapsed_ms(total_start, total_end));
-}
-
-bool validate() {
-  for (std::size_t i = 0; i < size; ++i) {
-    if (h_c[i] != 3.0f)
-      return false;
+    free_device();
   }
 
-  return true;
-}
+  bool validate() override {
+    for (std::size_t i = 0; i < size; ++i) {
+      if (h_c[i] != 3.0f)
+        return false;
+    }
 
-void cleanup() {
-  delete[] h_a;
-  delete[] h_b;
-  delete[] h_c;
-}
+    return true;
+  }
 
-const char *kernel_name() {
-  return "test_kernel";
+  const char *name() const override {
+    return "test_kernel";
+  }
+
+  ~TestKernelOpenMP() override {
+    free_device();
+
+    delete[] h_a;
+    delete[] h_b;
+    delete[] h_c;
+  }
+};
+
+Kernel *create_kernel() {
+  return new TestKernelOpenMP();
 }

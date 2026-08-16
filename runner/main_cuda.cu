@@ -5,9 +5,12 @@
 
 #include <cuda_runtime.h>
 #include <exception>
+#include <memory>
 
 int main(int argc, char **argv) {
   ParsedArgs args;
+  // when it goes out of scope the data gets cleaned up
+  std::unique_ptr<Kernel> kernel(create_kernel());
 
   try {
     args = parse_arguments(argc, argv);
@@ -15,17 +18,17 @@ int main(int argc, char **argv) {
     return to_int(ExitCode::InvalidArgument);
   }
 
-  initialize(args.benchmark, args.kernel);
+  kernel->initialize(args.benchmark, args.kernel);
 
   // Warm-up
   for (int i = 0; i < args.benchmark.warmups; ++i)
-    run_warmup();
+    kernel->run_warmup();
 
   cudaDeviceSynchronize();
 
   BenchmarkResult result(args.benchmark);
 
-  result.benchmark = kernel_name();
+  result.benchmark = kernel->name();
   result.backend = "cuda";
 
   result.alloc_times.reserve(args.benchmark.samples);
@@ -36,13 +39,11 @@ int main(int argc, char **argv) {
 
   // Measurements
   for (int i = 0; i < args.benchmark.samples; ++i)
-    run_sample(result);
+    kernel->run_sample(result);
 
-  result.correct = validate();
+  result.correct = kernel->validate();
 
   print_result(result);
-
-  cleanup();
 
   if (!result.correct)
     return to_int(ExitCode::IncorrectResult);

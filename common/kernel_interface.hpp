@@ -2,16 +2,24 @@
 
 #include "benchmark.hpp"
 
-void initialize(
-    const BenchmarkArgs &benchmark_args,
-    const KernelArgs &kernel_args);
+class Kernel {
+public:
+    virtual ~Kernel() = default;
 
-void run_warmup();
+    virtual void initialize(
+        const BenchmarkArgs& benchmark_args,
+        const KernelArgs& kernel_args
+    ) = 0;
 
-void run_sample(BenchmarkResult &result);
+    virtual void run_warmup() = 0;
 
-bool validate();
+    virtual void run_sample(
+        BenchmarkResult& result
+    ) = 0;
 
-void cleanup();
+    virtual bool validate() = 0;
 
-const char *kernel_name();
+    virtual const char* name() const = 0;
+};
+
+Kernel* create_kernel();
