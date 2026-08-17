@@ -96,11 +96,17 @@ public:
 
     // #pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
 
-#pragma omp target teams loop is_device_ptr(d_a, d_b, d_c) \
-    thread_limit(threads)
+    float *a = d_a;
+    float *b = d_b;
+    float *c = d_c;
 
-    for (std::size_t i = 0; i < size; ++i)
-      d_c[i] = d_a[i] + d_b[i];
+    const std::size_t n = size;
+    const int thread_count = threads;
+#pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
+    thread_limit(thread_count)
+
+    for (std::size_t i = 0; i < n; ++i)
+      c[i] = a[i] + b[i];
 
     free_device();
   }
@@ -146,11 +152,17 @@ public:
     // Kernel
     start = clock::now();
 
-#pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
-    thread_limit(threads)
+    float *a = d_a;
+    float *b = d_b;
+    float *c = d_c;
 
-    for (std::size_t i = 0; i < size; ++i)
-      d_c[i] = d_a[i] + d_b[i];
+    const std::size_t n = size;
+    const int thread_count = threads;
+#pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
+    thread_limit(thread_count)
+
+    for (std::size_t i = 0; i < n; ++i)
+      c[i] = a[i] + b[i];
 
     end = clock::now();
 
