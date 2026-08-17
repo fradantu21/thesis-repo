@@ -94,7 +94,9 @@ public:
         device,
         omp_get_initial_device());
 
-#pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
+    // #pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
+
+#pragma omp target teams loop is_device_ptr(d_a, d_b, d_c) \
     thread_limit(threads)
 
     for (std::size_t i = 0; i < size; ++i)
