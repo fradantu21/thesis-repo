@@ -13,8 +13,10 @@ COMMON_FLAGS := -O3 -Icommon
 
 CUDA_FLAGS   := $(COMMON_FLAGS)
 OMP_FLAGS    := $(COMMON_FLAGS) \
-                -fopenmp \
-                --offload-arch=native
+								-fopenmp \
+                -fopenmp-targets=nvptx64-nvidia-cuda \
+                -Xopenmp-target=nvptx64-nvidia-cuda \
+                -march=sm_80
 
 # =========================
 # Directories
