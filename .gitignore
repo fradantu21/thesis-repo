@@ -1,6 +1,5 @@
 /build/
 /bin/
-/results/raw/
 /CMakeUserPresets.json
 /compile_commands.json
 /.venv/
