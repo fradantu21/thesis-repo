@@ -39,6 +39,9 @@ cmake --preset openmp-nvhpc-sm80
 cmake --build --preset openmp-nvhpc-sm80
 ```
 
+The A30 Clang preset uses `clang++-14` and explicit NVPTX OpenMP offload flags.
+The compiler must have its matching `libomp` and `libomptarget` runtime installed.
+
 If a compiler is not on `PATH`, override it at configuration time, for example:
 
 ```bash

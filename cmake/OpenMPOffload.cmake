@@ -4,7 +4,11 @@ include(CheckCXXSourceCompiles)
 
 function(_benchmark_openmp_flags out_var)
   if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    set(flags -fopenmp --offload-arch=sm_${BENCH_GPU_ARCH})
+    set(flags
+      -fopenmp
+      -fopenmp-targets=nvptx64-nvidia-cuda
+      -Xopenmp-target=nvptx64-nvidia-cuda
+      -march=sm_${BENCH_GPU_ARCH})
   elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set(flags -fopenmp -foffload=nvptx-none
       -foffload-options=nvptx-none=-misa=sm_${BENCH_GPU_ARCH})
@@ -27,6 +31,11 @@ function(benchmark_check_openmp_offload)
   check_cxx_source_compiles([=[
     #include <omp.h>
     int main() {
+      const int device = omp_get_default_device();
+      void *allocation = omp_target_alloc(4, device);
+      if (allocation)
+        omp_target_free(allocation, device);
+
       int initial = 1;
       #pragma omp target map(from: initial)
       initial = omp_is_initial_device();
