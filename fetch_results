@@ -1,0 +1,1 @@
+rsync -avh f.dantuono1@spmcluster.unipi.it:/home/f.dantuono1/personal/thesis-environment/results/ ./results
