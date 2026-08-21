@@ -55,6 +55,7 @@ def run_experiment(
     executable: BenchmarkExecutable,
     project_root: Path,
     results_root: Path,
+    blocks: int,
     threads: int,
     samples: int,
     warmups: int,
@@ -74,6 +75,7 @@ def run_experiment(
             f"{_filename_part(key)}-{_filename_part(value)}"
             for key, value in sorted(kernel_parameters.items())
         ),
+        f"blocks-{blocks}",
         f"threads-{threads}",
         f"samples-{samples}",
         f"warmups-{warmups}",
@@ -82,6 +84,7 @@ def run_experiment(
 
     command = [
         str(executable.path),
+        "--blocks", str(blocks),
         "--threads", str(threads),
         "--samples", str(samples),
         "--warmups", str(warmups),

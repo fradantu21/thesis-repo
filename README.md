@@ -60,6 +60,7 @@ python3 -m bench run \
   --backend openmp \
   --compiler clang \
   --architecture sm_75 \
+  --blocks 128 \
   --threads 256 \
   --samples 1000 \
   --warmups 10 \
@@ -89,8 +90,11 @@ Each configuration is stored as one CSV under:
 
 ```text
 results/raw/<kernel>/<backend>/<compiler>/<architecture>/
-  <kernel-parameters>__threads-N__samples-N__warmups-N.csv
+  <kernel-parameters>__blocks-N__threads-N__samples-N__warmups-N.csv
 ```
+
+`--blocks` controls CUDA launch blocks and OpenMP `num_teams`. It defaults to
+128. CUDA kernels use a grid-stride loop so every input element is processed.
 
 Running the same configuration again replaces that CSV. Failed runs print an
 error and do not create a result file. Generated raw results and build

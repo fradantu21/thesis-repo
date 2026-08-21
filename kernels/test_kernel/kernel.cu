@@ -18,9 +18,11 @@ void check_cuda(cudaError_t status, const char *operation) {
 
 __global__ void vector_add(const float *a, const float *b, float *c,
                            std::size_t n) {
-  std::size_t i = blockIdx.x * blockDim.x + threadIdx.x;
-
-  if (i < n)
+  const std::size_t stride =
+      static_cast<std::size_t>(blockDim.x) * gridDim.x;
+  for (std::size_t i = static_cast<std::size_t>(blockIdx.x) * blockDim.x +
+                       threadIdx.x;
+       i < n; i += stride)
     c[i] = a[i] + b[i];
 }
 
@@ -28,6 +30,7 @@ class TestKernelCuda : public Kernel {
 private:
   std::size_t size = 0;
   int threads = 0;
+  int blocks = 0;
 
   float *h_a = nullptr;
   float *h_b = nullptr;
@@ -61,6 +64,7 @@ public:
                   const KernelArgs &kernel_args) override {
 
     threads = benchmark_args.thread_count;
+    blocks = benchmark_args.block_count;
 
     auto it = kernel_args.values.find("size");
 
@@ -92,8 +96,6 @@ public:
 
     check_cuda(cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(b, host-to-device)");
-
-    const int blocks = (size + threads - 1) / threads;
 
     vector_add<<<blocks, threads>>>(d_a, d_b, d_c, size);
     check_cuda(cudaGetLastError(), "vector_add launch");
@@ -131,8 +133,6 @@ public:
     result.kernel_HtoD.push_back(elapsed_ms(start, end));
 
     // Kernel
-    const int blocks = (size + threads - 1) / threads;
-
     start = clock::now();
 
     vector_add<<<blocks, threads>>>(d_a, d_b, d_c, size);

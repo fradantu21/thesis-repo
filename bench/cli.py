@@ -53,6 +53,7 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument("--backend", choices=["cuda", "openmp"], required=True)
     run.add_argument("--compiler")
     run.add_argument("--architecture", help="for example sm_75")
+    run.add_argument("--blocks", type=int, default=128)
     run.add_argument("--threads", type=int, default=256)
     run.add_argument("--samples", type=int, default=1000)
     run.add_argument("--warmups", type=int, default=10)
@@ -77,6 +78,7 @@ def _run_single(args: argparse.Namespace, extra: list[str]) -> Path:
         executable,
         PROJECT_ROOT,
         args.results_root,
+        args.blocks,
         args.threads,
         args.samples,
         args.warmups,
@@ -92,6 +94,7 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
     executables = discover_executables(args.build_root)
     kernel = config["kernel"]
     backends = _as_list(config["backends"])
+    blocks_values = _as_list(config.get("blocks", 128))
     threads_values = _as_list(config.get("threads", 256))
     samples = int(config.get("samples", 1000))
     warmups = int(config.get("warmups", 10))
@@ -109,6 +112,8 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
 
     if not backends or any(backend not in ("cuda", "openmp") for backend in backends):
         raise ValueError("backends must be a non-empty list containing cuda or openmp")
+    if not blocks_values or any(int(blocks) <= 0 for blocks in blocks_values):
+        raise ValueError("blocks must contain positive integers")
     if not threads_values or any(int(threads) <= 0 for threads in threads_values):
         raise ValueError("threads must contain positive integers")
     if samples <= 0 or warmups < 0:
@@ -124,8 +129,11 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
     for backend in backends:
         backend_compilers = _as_list(compilers.get(backend, None))
         architecture = architectures.get(backend)
-        for compiler, threads, values in itertools.product(
-            backend_compilers, threads_values, itertools.product(*parameter_values)
+        for compiler, blocks, threads, values in itertools.product(
+            backend_compilers,
+            blocks_values,
+            threads_values,
+            itertools.product(*parameter_values),
         ):
             parameters = dict(zip(parameter_names, map(str, values)))
             executable = select_executable(
@@ -136,6 +144,7 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
                     executable,
                     PROJECT_ROOT,
                     args.results_root,
+                    int(blocks),
                     int(threads),
                     samples,
                     warmups,

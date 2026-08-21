@@ -11,6 +11,7 @@ void print_help(const char *program) {
   std::cout
       << "Usage: " << program << " [benchmark options] [kernel options]\n\n"
       << "--threads N\n"
+      << "--blocks N\n"
       << "--samples N\n"
       << "--warmups N\n"
       << "--describe    Print build metadata as JSON\n"
@@ -49,6 +50,8 @@ ParsedArgs parse_arguments(int argc, char **argv) {
       args.benchmark.warmups = parse_integer(value, "--warmups");
     } else if (key == "--threads") {
       args.benchmark.thread_count = parse_integer(value, "--threads");
+    } else if (key == "--blocks") {
+      args.benchmark.block_count = parse_integer(value, "--blocks");
     } else {
       // kernel specific cli args
       // delete --
@@ -63,6 +66,8 @@ ParsedArgs parse_arguments(int argc, char **argv) {
     throw std::runtime_error("--warmups cannot be negative");
   if (args.benchmark.thread_count <= 0)
     throw std::runtime_error("--threads must be greater than zero");
+  if (args.benchmark.block_count <= 0)
+    throw std::runtime_error("--blocks must be greater than zero");
 
   return args;
 }

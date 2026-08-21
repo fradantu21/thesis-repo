@@ -6,6 +6,7 @@
 
 struct BenchmarkArgs {
     int thread_count = 256;
+    int block_count = 128;
     int samples = 1000;
     int warmups = 10;
 };

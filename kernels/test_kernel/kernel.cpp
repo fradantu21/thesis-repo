@@ -11,6 +11,7 @@ class TestKernelOpenMP : public Kernel {
 private:
   std::size_t size = 0;
   int threads = 0;
+  int blocks = 0;
   int device = 0;
 
   float *h_a = nullptr;
@@ -47,6 +48,7 @@ public:
       const BenchmarkArgs &benchmark_args,
       const KernelArgs &kernel_args) override {
     threads = benchmark_args.thread_count;
+    blocks = benchmark_args.block_count;
 
     auto it = kernel_args.values.find("size");
 
@@ -107,8 +109,9 @@ public:
 
     const std::size_t n = size;
     const int thread_count = threads;
+    const int team_count = blocks;
 #pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
-    thread_limit(thread_count)
+    num_teams(team_count) thread_limit(thread_count)
 
     for (std::size_t i = 0; i < n; ++i)
       c[i] = a[i] + b[i];
@@ -167,8 +170,9 @@ public:
 
     const std::size_t n = size;
     const int thread_count = threads;
+    const int team_count = blocks;
 #pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
-    thread_limit(thread_count)
+    num_teams(team_count) thread_limit(thread_count)
 
     for (std::size_t i = 0; i < n; ++i)
       c[i] = a[i] + b[i];
