@@ -1,4 +1,5 @@
 #include "kernel_interface.hpp"
+#include "parse.hpp"
 
 #include <omp.h>
 
@@ -50,9 +51,9 @@ public:
     auto it = kernel_args.values.find("size");
 
     if (it == kernel_args.values.end())
-      throw std::runtime_error("Missing --size");
+      throw std::invalid_argument("Missing --size");
 
-    size = std::stoull(it->second);
+    size = parse_positive_size(it->second, "--size");
 
     device = omp_get_default_device();
 
@@ -79,20 +80,24 @@ public:
 
     d_c = static_cast<float *>(
         omp_target_alloc(bytes, device));
+    if (!d_a || !d_b || !d_c)
+      throw std::bad_alloc();
 
-    omp_target_memcpy(
+    if (omp_target_memcpy(
         d_a, h_a,
         bytes,
         0, 0,
         device,
-        omp_get_initial_device());
+        omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for a failed");
 
-    omp_target_memcpy(
+    if (omp_target_memcpy(
         d_b, h_b,
         bytes,
         0, 0,
         device,
-        omp_get_initial_device());
+        omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for b failed");
 
     // #pragma omp target teams distribute parallel for is_device_ptr(d_a, d_b, d_c) \
 
@@ -121,6 +126,8 @@ public:
     d_a = static_cast<float *>(omp_target_alloc(bytes, device));
     d_b = static_cast<float *>(omp_target_alloc(bytes, device));
     d_c = static_cast<float *>(omp_target_alloc(bytes, device));
+    if (!d_a || !d_b || !d_c)
+      throw std::bad_alloc();
 
     auto end = clock::now();
 
@@ -130,19 +137,21 @@ public:
     // Host -> Device
     start = clock::now();
 
-    omp_target_memcpy(
+    if (omp_target_memcpy(
         d_a, h_a,
         bytes,
         0, 0,
         device,
-        omp_get_initial_device());
+        omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for a failed");
 
-    omp_target_memcpy(
+    if (omp_target_memcpy(
         d_b, h_b,
         bytes,
         0, 0,
         device,
-        omp_get_initial_device());
+        omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for b failed");
 
     end = clock::now();
 
@@ -172,12 +181,13 @@ public:
     // Device -> Host
     start = clock::now();
 
-    omp_target_memcpy(
+    if (omp_target_memcpy(
         h_c, d_c,
         bytes,
         0, 0,
         omp_get_initial_device(),
-        device);
+        device) != 0)
+      throw std::runtime_error("OpenMP device-to-host copy for c failed");
 
     end = clock::now();
 

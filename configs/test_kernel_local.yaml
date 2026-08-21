@@ -1,0 +1,13 @@
+kernel: test_kernel
+backends: [cuda, openmp]
+compilers:
+  cuda: [nvcc]
+  openmp: [clang]
+architectures:
+  cuda: sm_75
+  openmp: sm_75
+parameters:
+  size: [1048576]
+threads: [128]
+samples: 1000
+warmups: 10

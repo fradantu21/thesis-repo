@@ -1,0 +1,110 @@
+# CUDA and OpenMP Kernel Benchmarks
+
+This project builds the same kernel interface for CUDA and OpenMP NVIDIA GPU
+offload, then runs compiler-aware experiments from Python. Each benchmark
+configuration produces one CSV file.
+
+The current implemented kernel is `test_kernel`. `kernels/saxpy` is not part of
+the build.
+
+## Local build (`sm_75`)
+
+```bash
+cmake --preset cuda-sm75
+cmake --build --preset cuda-sm75
+
+cmake --preset openmp-clang-sm75
+cmake --build --preset openmp-clang-sm75
+```
+
+The local GCC installation has no NVIDIA offload target. Its OpenMP GPU
+configuration is intentionally rejected rather than allowed to fall back to
+the CPU.
+
+## A30 build (`sm_80`)
+
+Configure only presets for compilers installed with NVIDIA offload support:
+
+```bash
+cmake --preset cuda-sm80
+cmake --build --preset cuda-sm80
+
+cmake --preset openmp-clang-sm80
+cmake --build --preset openmp-clang-sm80
+
+cmake --preset openmp-gcc-sm80
+cmake --build --preset openmp-gcc-sm80
+
+cmake --preset openmp-nvhpc-sm80
+cmake --build --preset openmp-nvhpc-sm80
+```
+
+If a compiler is not on `PATH`, override it at configuration time, for example:
+
+```bash
+cmake --preset openmp-clang-sm80 -DCMAKE_CXX_COMPILER=/path/to/clang++
+```
+
+## Run benchmarks
+
+Run directly from the source tree:
+
+```bash
+python3 -m bench list
+
+python3 -m bench run \
+  --kernel test_kernel \
+  --backend openmp \
+  --compiler clang \
+  --architecture sm_75 \
+  --threads 256 \
+  --samples 1000 \
+  --warmups 10 \
+  --size 1048576
+```
+
+Kernel-specific options can use either `--key value` or `--param key=value`.
+The launcher rejects ambiguous executable selections.
+
+Run a matrix from YAML:
+
+```bash
+python3 -m bench sweep --config configs/test_kernel_local.yaml
+```
+
+Install the optional command name in a virtual environment with:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/kernel-bench list
+```
+
+## Results
+
+Each configuration is stored as one CSV under:
+
+```text
+results/raw/<kernel>/<backend>/<compiler>/<architecture>/
+  <kernel-parameters>__threads-N__samples-N__warmups-N.csv
+```
+
+Running the same configuration again replaces that CSV. Failed runs print an
+error and do not create a result file. Generated raw results and build
+directories are ignored by Git.
+
+## Add a kernel
+
+Implement `common/kernel_interface.hpp` in `kernels/<name>/kernel.cu` and/or
+`kernel.cpp`, export `create_kernel()`, add an `add_benchmark_kernel` call in the
+kernel directory, and register that directory in `kernels/CMakeLists.txt`.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests/python
+ctest --test-dir build/cuda-sm75 --output-on-failure
+ctest --test-dir build/openmp-clang-sm75 --output-on-failure
+```
+
+GPU tests require compatible hardware and reject OpenMP host fallback.

@@ -17,6 +17,8 @@ struct KernelArgs {
 struct ParsedArgs {
     BenchmarkArgs benchmark;
     KernelArgs kernel;
+    bool help = false;
+    bool describe = false;
 };
 
 struct BenchmarkResult : public BenchmarkArgs {

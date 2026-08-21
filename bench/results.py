@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import csv
+import io
+import math
+import re
+import subprocess
+from pathlib import Path
+
+from .executables import BenchmarkExecutable
+
+
+CSV_COLUMNS = [
+    "benchmark",
+    "backend",
+    "correct",
+    "sample",
+    "kernel_ms",
+    "htod_ms",
+    "dtoh_ms",
+    "allocation_ms",
+]
+
+
+def validate_csv(
+    output: str, expected_samples: int, expected_kernel: str, expected_backend: str
+) -> None:
+    reader = csv.DictReader(io.StringIO(output))
+    if reader.fieldnames != CSV_COLUMNS:
+        raise ValueError(f"Unexpected CSV header: {reader.fieldnames}")
+    rows = list(reader)
+    if len(rows) != expected_samples:
+        raise ValueError(f"Expected {expected_samples} samples, received {len(rows)}")
+    for index, row in enumerate(rows):
+        if row["benchmark"] != expected_kernel or row["backend"] != expected_backend:
+            raise ValueError(
+                f"Unexpected benchmark identity at sample {index}: "
+                f"{row['benchmark']}/{row['backend']}"
+            )
+        if row["sample"] != str(index):
+            raise ValueError(f"Unexpected sample index {row['sample']} at row {index}")
+        if row["correct"] != "true":
+            raise ValueError(f"Incorrect result reported at sample {index}")
+        for column in CSV_COLUMNS[4:]:
+            timing = float(row[column])
+            if not math.isfinite(timing) or timing < 0:
+                raise ValueError(f"Invalid {column} value at sample {index}: {timing}")
+
+
+def _filename_part(value: object) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip("-")
+
+
+def run_experiment(
+    executable: BenchmarkExecutable,
+    project_root: Path,
+    results_root: Path,
+    threads: int,
+    samples: int,
+    warmups: int,
+    kernel_parameters: dict[str, str],
+) -> Path:
+    result_dir = (
+        results_root
+        / executable.metadata["kernel"]
+        / executable.metadata["backend"]
+        / executable.compiler_tag
+        / executable.metadata["gpu_architecture"].replace("_", "")
+    )
+    result_dir.mkdir(parents=True, exist_ok=True)
+
+    name_parts = [
+        *(
+            f"{_filename_part(key)}-{_filename_part(value)}"
+            for key, value in sorted(kernel_parameters.items())
+        ),
+        f"threads-{threads}",
+        f"samples-{samples}",
+        f"warmups-{warmups}",
+    ]
+    csv_path = result_dir / ("__".join(name_parts) + ".csv")
+
+    command = [
+        str(executable.path),
+        "--threads", str(threads),
+        "--samples", str(samples),
+        "--warmups", str(warmups),
+    ]
+    for key, value in sorted(kernel_parameters.items()):
+        command.extend([f"--{key}", str(value)])
+
+    try:
+        process = subprocess.run(command, capture_output=True, text=True, cwd=project_root)
+    except OSError as error:
+        raise RuntimeError(f"Could not start {executable.path}: {error}") from error
+    if process.returncode != 0:
+        raise RuntimeError(
+            f"Benchmark exited with {process.returncode}: {process.stderr.strip()}"
+        )
+
+    validate_csv(
+        process.stdout,
+        samples,
+        executable.metadata["kernel"],
+        executable.metadata["backend"],
+    )
+    csv_path.write_text(process.stdout, encoding="utf-8")
+    return csv_path

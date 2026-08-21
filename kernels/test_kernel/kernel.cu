@@ -1,10 +1,20 @@
 #include "kernel_interface.hpp"
+#include "parse.hpp"
 
 #include <cuda_runtime.h>
 
 #include <chrono>
 #include <cstddef>
 #include <stdexcept>
+#include <string>
+
+namespace {
+void check_cuda(cudaError_t status, const char *operation) {
+  if (status != cudaSuccess)
+    throw std::runtime_error(std::string(operation) + ": " +
+                             cudaGetErrorString(status));
+}
+} // namespace
 
 __global__ void vector_add(const float *a, const float *b, float *c,
                            std::size_t n) {
@@ -55,9 +65,9 @@ public:
     auto it = kernel_args.values.find("size");
 
     if (it == kernel_args.values.end())
-      throw std::runtime_error("Missing --size");
+      throw std::invalid_argument("Missing --size");
 
-    size = std::stoull(it->second);
+    size = parse_positive_size(it->second, "--size");
 
     h_a = new float[size];
     h_b = new float[size];
@@ -73,19 +83,21 @@ public:
   void run_warmup() override {
     const std::size_t bytes = size * sizeof(float);
 
-    cudaMalloc(&d_a, bytes);
-    cudaMalloc(&d_b, bytes);
-    cudaMalloc(&d_c, bytes);
+    check_cuda(cudaMalloc(&d_a, bytes), "cudaMalloc(a)");
+    check_cuda(cudaMalloc(&d_b, bytes), "cudaMalloc(b)");
+    check_cuda(cudaMalloc(&d_c, bytes), "cudaMalloc(c)");
 
-    cudaMemcpy(d_a, h_a, bytes, cudaMemcpyHostToDevice);
+    check_cuda(cudaMemcpy(d_a, h_a, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(a, host-to-device)");
 
-    cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice);
+    check_cuda(cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(b, host-to-device)");
 
     const int blocks = (size + threads - 1) / threads;
 
     vector_add<<<blocks, threads>>>(d_a, d_b, d_c, size);
-
-    cudaDeviceSynchronize();
+    check_cuda(cudaGetLastError(), "vector_add launch");
+    check_cuda(cudaDeviceSynchronize(), "vector_add warmup");
 
     free_device();
   }
@@ -98,9 +110,9 @@ public:
     // Allocation
     auto start = clock::now();
 
-    cudaMalloc(&d_a, bytes);
-    cudaMalloc(&d_b, bytes);
-    cudaMalloc(&d_c, bytes);
+    check_cuda(cudaMalloc(&d_a, bytes), "cudaMalloc(a)");
+    check_cuda(cudaMalloc(&d_b, bytes), "cudaMalloc(b)");
+    check_cuda(cudaMalloc(&d_c, bytes), "cudaMalloc(c)");
 
     auto end = clock::now();
 
@@ -109,8 +121,10 @@ public:
     // Host -> Device
     start = clock::now();
 
-    cudaMemcpy(d_a, h_a, bytes, cudaMemcpyHostToDevice);
-    cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice);
+    check_cuda(cudaMemcpy(d_a, h_a, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(a, host-to-device)");
+    check_cuda(cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(b, host-to-device)");
 
     end = clock::now();
 
@@ -122,8 +136,8 @@ public:
     start = clock::now();
 
     vector_add<<<blocks, threads>>>(d_a, d_b, d_c, size);
-
-    cudaDeviceSynchronize();
+    check_cuda(cudaGetLastError(), "vector_add launch");
+    check_cuda(cudaDeviceSynchronize(), "vector_add sample");
 
     end = clock::now();
 
@@ -132,7 +146,8 @@ public:
     // Device -> Host
     start = clock::now();
 
-    cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost);
+    check_cuda(cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost),
+               "cudaMemcpy(c, device-to-host)");
 
     end = clock::now();
 

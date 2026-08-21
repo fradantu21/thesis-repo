@@ -1,0 +1,88 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BENCH_REQUIRE_GPU": "ON"
+      }
+    },
+    {
+      "name": "cuda-sm75",
+      "inherits": "base",
+      "displayName": "CUDA for the local sm_75 GPU",
+      "cacheVariables": {
+        "BENCH_ENABLE_CUDA": "ON",
+        "BENCH_GPU_ARCH": "75",
+        "CMAKE_CUDA_COMPILER": "nvcc"
+      }
+    },
+    {
+      "name": "openmp-clang-sm75",
+      "inherits": "base",
+      "displayName": "Clang OpenMP offload for the local sm_75 GPU",
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "75",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "cuda-sm80",
+      "inherits": "base",
+      "displayName": "CUDA for NVIDIA A30 sm_80",
+      "cacheVariables": {
+        "BENCH_ENABLE_CUDA": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CUDA_COMPILER": "nvcc"
+      }
+    },
+    {
+      "name": "openmp-clang-sm80",
+      "inherits": "base",
+      "displayName": "Clang OpenMP offload for NVIDIA A30 sm_80",
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "clang++"
+      }
+    },
+    {
+      "name": "openmp-gcc-sm80",
+      "inherits": "base",
+      "displayName": "GCC OpenMP offload for NVIDIA A30 sm_80",
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "openmp-nvhpc-sm80",
+      "inherits": "base",
+      "displayName": "NVHPC OpenMP offload for NVIDIA A30 sm_80",
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "nvc++"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "cuda-sm75", "configurePreset": "cuda-sm75" },
+    { "name": "openmp-clang-sm75", "configurePreset": "openmp-clang-sm75" },
+    { "name": "cuda-sm80", "configurePreset": "cuda-sm80" },
+    { "name": "openmp-clang-sm80", "configurePreset": "openmp-clang-sm80" },
+    { "name": "openmp-gcc-sm80", "configurePreset": "openmp-gcc-sm80" },
+    { "name": "openmp-nvhpc-sm80", "configurePreset": "openmp-nvhpc-sm80" }
+  ]
+}

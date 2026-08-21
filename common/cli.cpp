@@ -1,17 +1,20 @@
 #include "cli.hpp"
 #include "benchmark.hpp"
+#include "parse.hpp"
 
-#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
-void print_help() {
+void print_help(const char *program) {
   std::cout
+      << "Usage: " << program << " [benchmark options] [kernel options]\n\n"
       << "--threads N\n"
       << "--samples N\n"
-      << "--warmups N\n";
+      << "--warmups N\n"
+      << "--describe    Print build metadata as JSON\n"
+      << "--help\n";
 }
 
 ParsedArgs parse_arguments(int argc, char **argv) {
@@ -22,8 +25,13 @@ ParsedArgs parse_arguments(int argc, char **argv) {
     std::string key = argv[i];
 
     if (key == "--help") {
-      print_help();
-      std::exit(0);
+      args.help = true;
+      continue;
+    }
+
+    if (key == "--describe") {
+      args.describe = true;
+      continue;
     }
 
     if (key.rfind("--", 0) != 0)
@@ -36,11 +44,11 @@ ParsedArgs parse_arguments(int argc, char **argv) {
 
     // standard cli args
     if (key == "--samples") {
-      args.benchmark.samples = std::stoi(value);
+      args.benchmark.samples = parse_integer(value, "--samples");
     } else if (key == "--warmups") {
-      args.benchmark.warmups = std::stoi(value);
+      args.benchmark.warmups = parse_integer(value, "--warmups");
     } else if (key == "--threads") {
-      args.benchmark.thread_count = std::stoi(value);
+      args.benchmark.thread_count = parse_integer(value, "--threads");
     } else {
       // kernel specific cli args
       // delete --
@@ -48,6 +56,13 @@ ParsedArgs parse_arguments(int argc, char **argv) {
       args.kernel.values[key] = value;
     }
   }
+
+  if (args.benchmark.samples <= 0)
+    throw std::runtime_error("--samples must be greater than zero");
+  if (args.benchmark.warmups < 0)
+    throw std::runtime_error("--warmups cannot be negative");
+  if (args.benchmark.thread_count <= 0)
+    throw std::runtime_error("--threads must be greater than zero");
 
   return args;
 }
@@ -73,6 +88,7 @@ void print_result(const BenchmarkResult &result) {
       << "dtoh_ms,"
       << "allocation_ms\n";
 
+  // Sets precision for floating on std::out
   std::cout << std::fixed << std::setprecision(6);
 
   // One row per benchmark sample

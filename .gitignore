@@ -1,0 +1,9 @@
+/build/
+/bin/
+/results/raw/
+/CMakeUserPresets.json
+/compile_commands.json
+/.venv/
+/*.egg-info/
+__pycache__/
+*.pyc

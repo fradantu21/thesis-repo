@@ -1,52 +1,30 @@
-#include "benchmark.hpp"
-#include "cli.hpp"
-#include "exit_codes.hpp"
-#include "kernel_interface.hpp"
+#include "backend.hpp"
 
 #include <cuda_runtime.h>
-#include <exception>
-#include <memory>
+#include <stdexcept>
+#include <string>
+
+namespace {
+void check_cuda(cudaError_t status, const char *operation) {
+  if (status != cudaSuccess)
+    throw std::runtime_error(std::string(operation) + ": " +
+                             cudaGetErrorString(status));
+}
+
+void verify_cuda_device() {
+  int count = 0;
+  check_cuda(cudaGetDeviceCount(&count), "cudaGetDeviceCount");
+  if (count <= 0)
+    throw std::runtime_error("No CUDA device is available");
+  check_cuda(cudaSetDevice(0), "cudaSetDevice");
+}
+
+void synchronize_cuda() {
+  check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize");
+}
+} // namespace
 
 int main(int argc, char **argv) {
-  ParsedArgs args;
-  // when it goes out of scope the data gets cleaned up
-  std::unique_ptr<Kernel> kernel(create_kernel());
-
-  try {
-    args = parse_arguments(argc, argv);
-  } catch (const std::exception &) {
-    return to_int(ExitCode::InvalidArgument);
-  }
-
-  kernel->initialize(args.benchmark, args.kernel);
-
-  // Warm-up
-  for (int i = 0; i < args.benchmark.warmups; ++i)
-    kernel->run_warmup();
-
-  cudaDeviceSynchronize();
-
-  BenchmarkResult result(args.benchmark);
-
-  result.benchmark = kernel->name();
-  result.backend = "cuda";
-
-  result.alloc_times.reserve(args.benchmark.samples);
-  result.kernel_HtoD.reserve(args.benchmark.samples);
-  result.kernel_timings.reserve(args.benchmark.samples);
-  result.kernel_DtoH.reserve(args.benchmark.samples);
-  // result.total_times.reserve(args.benchmark.samples);
-
-  // Measurements
-  for (int i = 0; i < args.benchmark.samples; ++i)
-    kernel->run_sample(result);
-
-  result.correct = kernel->validate();
-
-  print_result(result);
-
-  if (!result.correct)
-    return to_int(ExitCode::IncorrectResult);
-
-  return to_int(ExitCode::Success);
+  const BackendHooks backend{verify_cuda_device, synchronize_cuda};
+  return run_benchmark(argc, argv, backend);
 }
