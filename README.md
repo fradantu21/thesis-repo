@@ -7,8 +7,10 @@ configuration produces one CSV file.
 Compiler flags are set explicitly in `CMakeLists.txt` and the files under
 `cmake/`; benchmark targets do not rely on CMake's cached Release flags.
 
-The current implemented kernel is `test_kernel`. `kernels/saxpy` is not part of
-the build.
+The implemented kernels are `test_kernel` and `transfer_kernel`.
+`transfer_kernel` measures one device allocation and one transfer in each
+direction without launching computation; its `kernel_ms` value is always zero.
+`kernels/saxpy` is not part of the build.
 
 ## Local build (`sm_75`)
 
@@ -77,7 +79,12 @@ Run a matrix from YAML:
 
 ```bash
 python3 -m bench sweep --config configs/test_kernel_local.yaml
+
+python3 -m bench sweep --config configs/transfer_kernel_local.yaml
 ```
+
+Equivalent A30 configurations are available in `configs/test_kernel_a30.yaml`
+and `configs/transfer_kernel_a30.yaml`.
 
 Install the optional command name in a virtual environment with:
 
