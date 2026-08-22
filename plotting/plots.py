@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from numbers import Integral
+
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.axes import Axes
@@ -52,10 +54,24 @@ def _finish(
 
 
 def summary_plot(
-    results: pd.DataFrame, metric: str, statistic: str, trim_percent: float
+    results: pd.DataFrame,
+    kernel: str,
+    configuration: dict[str, object],
+    x_parameter: str,
+    metric: str,
+    statistic: str,
+    trim_percent: float,
 ) -> Figure:
     labeled = add_implementation_columns(results)
-    group_columns = ["threads", "size", "implementation"]
+    group_columns = ["threads", x_parameter, "implementation"]
+    run_counts = labeled.groupby(group_columns, sort=True)["run_id"].nunique()
+    duplicates = run_counts[run_counts > 1]
+    if not duplicates.empty:
+        points = ", ".join(str(point) for point in duplicates.index.tolist())
+        raise ValueError(
+            f"Multiple runs map to the same plot point for {kernel}: {points}; "
+            "filter compiler versions or other run dimensions"
+        )
     grouped = labeled.groupby(group_columns, sort=True)[metric]
     if statistic == "median":
         summary = grouped.median().rename("value")
@@ -68,13 +84,15 @@ def summary_plot(
     figure, axes, threads = _thread_axes(labeled)
     for axis, thread_count in zip(axes, threads):
         panel = summary[summary["threads"] == thread_count]
-        sizes = sorted(panel["size"].unique())
-        x_positions = list(range(len(sizes)))
+        x_values = sorted(panel[x_parameter].unique())
+        x_positions = list(range(len(x_values)))
         implementations = sorted(panel["implementation"].unique())
         bar_width = 0.8 / len(implementations)
         for index, implementation in enumerate(implementations):
-            series = panel[panel["implementation"] == implementation].set_index("size")
-            series = series.reindex(sizes)
+            series = panel[panel["implementation"] == implementation].set_index(
+                x_parameter
+            )
+            series = series.reindex(x_values)
             values = series["value"].astype(float)
             positions = [
                 position - 0.4 + bar_width / 2 + index * bar_width
@@ -87,11 +105,18 @@ def summary_plot(
                 color=_color(implementation),
                 label=_label(implementation),
             )
-        axis.set_xticks(x_positions, [f"{int(size):,}" for size in sizes])
-        axis.set_xlabel("Input size")
+        labels = [
+            f"{int(value):,}" if isinstance(value, Integral) else str(value)
+            for value in x_values
+        ]
+        axis.set_xticks(x_positions, labels)
+        axis.set_xlabel(x_parameter.replace("_", " ").title())
         axis.set_title(f"{thread_count} threads")
         axis.legend()
 
     trim_label = f", {trim_percent:g}% trimmed" if trim_percent else ", raw samples"
-    title = f"{statistic.title()} {metric}{trim_label}"
+    config_label = ", ".join(
+        f"{name}={value}" for name, value in configuration.items()
+    )
+    title = f"{kernel}: {statistic.title()} {metric}{trim_label}\n{config_label}"
     return _finish(figure, axes, title, f"{metric} (ms)")

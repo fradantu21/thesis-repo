@@ -24,14 +24,26 @@ HEADER = (
 )
 
 
-def write_result(root: Path, backend: str, compiler: str, values: list[float]) -> Path:
-    directory = root / "test_kernel" / backend / compiler / "sm80"
-    directory.mkdir(parents=True)
+def write_result(
+    root: Path,
+    backend: str,
+    compiler: str,
+    values: list[float],
+    kernel: str = "test_kernel",
+    parameter: str = "size",
+    parameter_value: int = 1024,
+    warmups: int = 1,
+    allocation_values: list[float] | None = None,
+) -> Path:
+    directory = root / kernel / backend / compiler / "sm80"
+    directory.mkdir(parents=True, exist_ok=True)
     path = directory / (
-        f"size-1024__blocks-1__threads-32__samples-{len(values)}__warmups-1.csv"
+        f"{parameter}-{parameter_value}__blocks-1__threads-32__"
+        f"samples-{len(values)}__warmups-{warmups}.csv"
     )
+    allocations = allocation_values or [4.0] * len(values)
     rows = [
-        f"test_kernel,{backend},true,{sample},{value},2.0,3.0,4.0\n"
+        f"{kernel},{backend},true,{sample},{value},2.0,3.0,{allocations[sample]}\n"
         for sample, value in enumerate(values)
     ]
     path.write_text(HEADER + "".join(rows), encoding="utf-8")
@@ -106,10 +118,126 @@ class PlotCliTests(unittest.TestCase):
 
             names = sorted(path.name for path in output.glob("*.png"))
             self.assertEqual(len(names), 4)
+            prefix = (
+                "test_kernel__architecture-sm80__blocks-1__samples-20__"
+                "warmups-1__x-size__"
+            )
+            self.assertTrue(all(name.startswith(prefix) for name in names))
             for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
                 self.assertTrue(any(metric in name for name in names))
             self.assertTrue(all("__mean__" in name for name in names))
             self.assertEqual(len(list(output.glob("*.csv"))), 0)
+
+    def test_creates_separate_plots_for_multiple_kernels(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            values = [float(i) for i in range(20)]
+            write_result(raw, "cuda", "nvcc-13.3", values)
+            write_result(
+                raw,
+                "cuda",
+                "nvcc-13.3",
+                values,
+                kernel="other_kernel",
+                parameter="length",
+            )
+
+            main(
+                [
+                    "summary",
+                    "--input",
+                    str(raw),
+                    "--output",
+                    str(output),
+                ]
+            )
+
+            names = sorted(path.name for path in output.glob("*.png"))
+            self.assertEqual(len(names), 8)
+            self.assertEqual(sum(name.startswith("test_kernel__") for name in names), 4)
+            self.assertEqual(sum(name.startswith("other_kernel__") for name in names), 4)
+            self.assertTrue(
+                all("__x-length__" in name for name in names if name.startswith("other_kernel"))
+            )
+
+    def test_separates_sample_and_warmup_configurations(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            write_result(
+                raw,
+                "cuda",
+                "nvcc-13.3",
+                [0.0],
+                kernel="transfer_kernel",
+                parameter_value=6174015488,
+                warmups=0,
+                allocation_values=[2.793168],
+            )
+            write_result(
+                raw,
+                "openmp",
+                "clang-14.0",
+                [0.0],
+                kernel="transfer_kernel",
+                parameter_value=6174015488,
+                warmups=0,
+                allocation_values=[2.705214],
+            )
+            write_result(
+                raw,
+                "cuda",
+                "nvcc-13.3",
+                [0.0] * 10,
+                kernel="transfer_kernel",
+                parameter_value=6174015488,
+                warmups=10,
+                allocation_values=[649.937866] * 10,
+            )
+
+            main(
+                [
+                    "summary",
+                    "--input",
+                    str(raw),
+                    "--output",
+                    str(output),
+                    "--kernel",
+                    "transfer_kernel",
+                    "--metric",
+                    "allocation_ms",
+                ]
+            )
+
+            names = sorted(path.name for path in output.glob("*.png"))
+            self.assertEqual(len(names), 2)
+            self.assertTrue(any("__samples-1__warmups-0__" in name for name in names))
+            self.assertTrue(any("__samples-10__warmups-10__" in name for name in names))
+
+    def test_rejects_duplicate_runs_for_one_bar(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            values = [1.0, 2.0]
+            write_result(raw, "cuda", "nvcc-13.3", values)
+            write_result(raw, "cuda", "nvcc-14.0", values)
+
+            with self.assertRaisesRegex(SystemExit, "Multiple runs map"):
+                main(
+                    [
+                        "summary",
+                        "--input",
+                        str(raw),
+                        "--output",
+                        str(output),
+                        "--metric",
+                        "kernel_ms",
+                    ]
+                )
 
 
 if __name__ == "__main__":

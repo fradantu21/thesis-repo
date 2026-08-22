@@ -118,10 +118,10 @@ directories are ignored by Git.
 Install the plotting dependencies with:
 
 ```bash
-.venv/bin/pip install -e '.[plotting]'
+python3 -m pip install -e '.[plotting]'
 ```
 
-Create separate median comparison PNGs for all four raw timing columns:
+Create separate average comparison PNGs for all four raw timing columns:
 
 ```bash
 python3 -m plotting summary \
@@ -132,7 +132,20 @@ python3 -m plotting summary \
 ```
 
 The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
-`kernel_ms`. Pass `--metric` one or more times to plot only selected columns.
+`kernel_ms` for every kernel found below the input directory. Kernels are never
+combined: their names are included in plot titles and output filenames. Pass
+`--kernel` or `--metric` one or more times to plot only selected values.
+
+The x-axis defaults to `size`, or to the kernel's only filename parameter. Use
+`--x-parameter NAME` when a kernel has multiple parameters. Any other varying
+parameters must be selected with `--param NAME=VALUE` so configurations are not
+silently combined.
+
+Plots are also separated by architecture, blocks, requested samples, and
+warmups. These values appear in each title and filename. This prevents results
+from incompatible run configurations from being pooled into one bar. Use
+`--architecture`, `--blocks`, `--samples`, or `--warmups` to select specific
+configurations.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance

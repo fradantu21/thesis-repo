@@ -19,6 +19,15 @@ RAW_COLUMNS = [
 TIMING_COLUMNS = ["htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"]
 METRICS = [*TIMING_COLUMNS]
 RUN_CONTROLS = {"blocks", "threads", "samples", "warmups"}
+RESULT_METADATA_COLUMNS = {
+    "kernel",
+    "compiler",
+    "compiler_version",
+    "compiler_tag",
+    "architecture",
+    "run_id",
+    *RUN_CONTROLS,
+}
 
 
 def _parse_filename(path: Path) -> dict[str, object]:
@@ -115,6 +124,16 @@ def load_results(input_root: Path) -> pd.DataFrame:
         frames.append(frame)
 
     return pd.concat(frames, ignore_index=True, sort=False)
+
+
+def kernel_parameter_columns(results: pd.DataFrame) -> list[str]:
+    """Return filename-derived kernel parameter columns present in a result set."""
+    excluded = set(RAW_COLUMNS) | RESULT_METADATA_COLUMNS
+    return [
+        column
+        for column in results.columns
+        if column not in excluded and not results[column].isna().all()
+    ]
 
 
 def implementation_key(backend: str, compiler: str) -> str:
