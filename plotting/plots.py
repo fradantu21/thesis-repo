@@ -58,19 +58,9 @@ def summary_plot(
     group_columns = ["threads", "size", "implementation"]
     grouped = labeled.groupby(group_columns, sort=True)[metric]
     if statistic == "median":
-        summary = grouped.agg(
-            value="median",
-            lower=lambda x: x.quantile(0.25),
-            upper=lambda x: x.quantile(0.75),
-        )
-        interval_label = "IQR"
+        summary = grouped.median().rename("value")
     elif statistic == "mean":
-        summary = grouped.agg(
-            value="mean",
-            lower=lambda x: x.mean() - x.std(),
-            upper=lambda x: x.mean() + x.std(),
-        )
-        interval_label = "standard deviation"
+        summary = grouped.mean().rename("value")
     else:
         raise ValueError(f"Unknown summary statistic: {statistic}")
     summary = summary.reset_index()
@@ -90,16 +80,12 @@ def summary_plot(
                 position - 0.4 + bar_width / 2 + index * bar_width
                 for position in x_positions
             ]
-            lower_errors = values - series["lower"].astype(float)
-            upper_errors = series["upper"].astype(float) - values
             axis.bar(
                 positions,
                 values.to_numpy(),
                 width=bar_width,
                 color=_color(implementation),
                 label=_label(implementation),
-                yerr=[lower_errors.to_numpy(), upper_errors.to_numpy()],
-                capsize=4,
             )
         axis.set_xticks(x_positions, [f"{int(size):,}" for size in sizes])
         axis.set_xlabel("Input size")
@@ -107,5 +93,5 @@ def summary_plot(
         axis.legend()
 
     trim_label = f", {trim_percent:g}% trimmed" if trim_percent else ", raw samples"
-    title = f"{statistic.title()} {metric} with {interval_label}{trim_label}"
+    title = f"{statistic.title()} {metric}{trim_label}"
     return _finish(figure, axes, title, f"{metric} (ms)")

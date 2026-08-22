@@ -32,7 +32,7 @@ def _parser() -> argparse.ArgumentParser:
 
     summary = subparsers.add_parser("summary", help="Plot run comparisons")
     add_common(summary)
-    summary.add_argument("--stat", choices=["median", "mean"], default="median")
+    summary.add_argument("--stat", choices=["median", "mean"], default="mean")
 
     return parser
 

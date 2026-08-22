@@ -121,7 +121,7 @@ python3 -m plotting summary \
   --input results/raw \
   --output results/plots \
   --trim-percent 5 \
-  --stat median
+  --stat mean
 ```
 
 The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and

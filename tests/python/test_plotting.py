@@ -108,6 +108,7 @@ class PlotCliTests(unittest.TestCase):
             self.assertEqual(len(names), 4)
             for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
                 self.assertTrue(any(metric in name for name in names))
+            self.assertTrue(all("__mean__" in name for name in names))
             self.assertEqual(len(list(output.glob("*.csv"))), 0)
 
 
