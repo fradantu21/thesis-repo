@@ -1,0 +1,2 @@
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+transfer_kernel,cuda,true,0,0.000000,4431.862305,18399.287109,2.793168
