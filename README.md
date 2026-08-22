@@ -4,6 +4,9 @@ This project builds the same kernel interface for CUDA and OpenMP NVIDIA GPU
 offload, then runs compiler-aware experiments from Python. Each benchmark
 configuration produces one CSV file.
 
+Compiler flags are set explicitly in `CMakeLists.txt` and the files under
+`cmake/`; benchmark targets do not rely on CMake's cached Release flags.
+
 The current implemented kernel is `test_kernel`. `kernels/saxpy` is not part of
 the build.
 
@@ -96,9 +99,41 @@ results/raw/<kernel>/<backend>/<compiler>/<architecture>/
 `--blocks` controls CUDA launch blocks and OpenMP `num_teams`. It defaults to
 128. CUDA kernels use a grid-stride loop so every input element is processed.
 
+`kernel_ms` uses host elapsed time around synchronous kernel execution for both
+backends.
+
 Running the same configuration again replaces that CSV. Failed runs print an
 error and do not create a result file. Generated raw results and build
 directories are ignored by Git.
+
+## Plot results
+
+Install the plotting dependencies with:
+
+```bash
+.venv/bin/pip install -e '.[plotting]'
+```
+
+Create separate median comparison PNGs for all four raw timing columns:
+
+```bash
+python3 -m plotting summary \
+  --input results/raw \
+  --output results/plots \
+  --trim-percent 5 \
+  --stat median
+```
+
+The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
+`kernel_ms`. Pass `--metric` one or more times to plot only selected columns.
+
+Trimming is disabled by default. When `--trim-percent 5` is used, each result
+file is handled independently: the samples with the largest absolute distance
+from that run's median for the selected metric are excluded in memory. Raw CSVs
+are never changed.
+
+Plots consistently use green for CUDA, blue for OpenMP Clang, yellow for
+OpenMP nvc++, and red for OpenMP GCC. Unknown compiler combinations use gray.
 
 ## Add a kernel
 

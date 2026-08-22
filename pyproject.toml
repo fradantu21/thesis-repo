@@ -9,8 +9,15 @@ description = "Reproducible CUDA and OpenMP GPU benchmark launcher"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0"]
 
+[project.optional-dependencies]
+plotting = [
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+
 [project.scripts]
 kernel-bench = "bench.cli:main"
+kernel-plot = "plotting.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["bench*"]
+include = ["bench*", "plotting*"]

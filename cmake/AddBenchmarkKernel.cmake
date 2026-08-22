@@ -22,7 +22,9 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
   target_include_directories(${target} PRIVATE
     "${PROJECT_SOURCE_DIR}/common"
     "${PROJECT_SOURCE_DIR}/runner")
+  target_compile_options(${target} PRIVATE ${BENCH_COMPILE_OPTIONS})
   target_compile_definitions(${target} PRIVATE
+    ${BENCH_COMPILE_DEFINITIONS}
     BENCH_KERNEL_NAME="${kernel}"
     BENCH_BACKEND="${backend}"
     BENCH_COMPILER_ID="${compiler_id}"
