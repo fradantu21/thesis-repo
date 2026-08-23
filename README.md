@@ -109,6 +109,9 @@ results/raw/<kernel>/<backend>/<compiler>/<architecture>/
 `kernel_ms` uses host elapsed time around synchronous kernel execution for both
 backends.
 
+With `--warmups 0`, device discovery still runs, but no preliminary OpenMP
+target region or data transfer executes before sample zero.
+
 Running the same configuration again replaces that CSV. Failed runs print an
 error and do not create a result file. Generated raw results and build
 directories are ignored by Git.

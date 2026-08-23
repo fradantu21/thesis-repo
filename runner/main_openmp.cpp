@@ -8,15 +8,14 @@ namespace {
 void verify_openmp_device() {
   if (!BENCH_REQUIRE_GPU)
     return;
-  if (omp_get_num_devices() <= 0)
+
+  const int device_count = omp_get_num_devices();
+  if (device_count <= 0)
     throw std::runtime_error("No OpenMP target device is available");
 
-  int ran_on_initial_device = 1;
-#pragma omp target map(from: ran_on_initial_device)
-  ran_on_initial_device = omp_is_initial_device();
-
-  if (ran_on_initial_device)
-    throw std::runtime_error("OpenMP target region fell back to the host");
+  const int device = omp_get_default_device();
+  if (device < 0 || device >= device_count)
+    throw std::runtime_error("OpenMP default target device is invalid");
 }
 
 void synchronize_openmp() {

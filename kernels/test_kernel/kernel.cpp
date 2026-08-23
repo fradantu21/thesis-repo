@@ -110,11 +110,19 @@ public:
     const std::size_t n = size;
     const int thread_count = threads;
     const int team_count = blocks;
+    int ran_on_initial_device = 0;
 #pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
-    num_teams(team_count) thread_limit(thread_count)
+    map(from: ran_on_initial_device) num_teams(team_count) \
+    thread_limit(thread_count)
 
-    for (std::size_t i = 0; i < n; ++i)
+    for (std::size_t i = 0; i < n; ++i) {
+      if (i == 0)
+        ran_on_initial_device = omp_is_initial_device();
       c[i] = a[i] + b[i];
+    }
+
+    if (BENCH_REQUIRE_GPU && ran_on_initial_device)
+      throw std::runtime_error("OpenMP target region fell back to the host");
 
     free_device();
   }
@@ -171,11 +179,19 @@ public:
     const std::size_t n = size;
     const int thread_count = threads;
     const int team_count = blocks;
+    int ran_on_initial_device = 0;
 #pragma omp target teams distribute parallel for is_device_ptr(a, b, c) \
-    num_teams(team_count) thread_limit(thread_count)
+    map(from: ran_on_initial_device) num_teams(team_count) \
+    thread_limit(thread_count)
 
-    for (std::size_t i = 0; i < n; ++i)
+    for (std::size_t i = 0; i < n; ++i) {
+      if (i == 0)
+        ran_on_initial_device = omp_is_initial_device();
       c[i] = a[i] + b[i];
+    }
+
+    if (BENCH_REQUIRE_GPU && ran_on_initial_device)
+      throw std::runtime_error("OpenMP target region fell back to the host");
 
     end = clock::now();
 
