@@ -1,2 +1,2 @@
 benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
-transfer_kernel,openmp,true,0,0.000000,5328.189941,11209.207031,2.705214
+transfer_kernel,openmp,true,0,0.000000,5545.704102,4634.616699,2.720907
