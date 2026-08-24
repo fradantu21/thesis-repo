@@ -12,7 +12,7 @@ try:
 
     from plotting.cli import main
     from plotting.data import load_results, trim_farthest_from_median
-    from plotting.plots import IMPLEMENTATION_COLORS
+    from plotting.plots import IMPLEMENTATION_COLORS, trace_plot
 
     PLOTTING_AVAILABLE = True
 except ModuleNotFoundError:
@@ -94,6 +94,64 @@ class PlotDataTests(unittest.TestCase):
         self.assertEqual(IMPLEMENTATION_COLORS["openmp-nvhpc"], "#F2C14E")
         self.assertEqual(IMPLEMENTATION_COLORS["openmp-gcc"], "#D62728")
 
+    def test_trace_preserves_sample_order_for_each_implementation(self):
+        rows = []
+        for backend, compiler, run_id, values in (
+            ("cuda", "nvcc", "cuda.csv", [30.0, 10.0, 20.0]),
+            ("openmp", "clang", "openmp.csv", [3.0, 1.0, 2.0]),
+        ):
+            for sample, value in zip([2, 0, 1], values):
+                rows.append(
+                    {
+                        "backend": backend,
+                        "compiler": compiler,
+                        "run_id": run_id,
+                        "sample": sample,
+                        "kernel_ms": value,
+                    }
+                )
+        results = pd.DataFrame(rows)
+
+        figure = trace_plot(
+            results,
+            "test_kernel",
+            {"architecture": "sm80", "size": 1024, "threads": 32},
+            "kernel_ms",
+        )
+
+        traces = {line.get_label(): line for line in figure.axes[0].lines}
+        self.assertEqual(traces["CUDA"].get_xdata().tolist(), [0, 1, 2])
+        self.assertEqual(traces["CUDA"].get_ydata().tolist(), [10.0, 20.0, 30.0])
+        self.assertEqual(traces["OpenMP Clang"].get_xdata().tolist(), [0, 1, 2])
+        self.assertEqual(
+            traces["OpenMP Clang"].get_ydata().tolist(), [1.0, 2.0, 3.0]
+        )
+
+    def test_trace_shows_single_all_zero_sample(self):
+        results = pd.DataFrame(
+            {
+                "backend": ["cuda"],
+                "compiler": ["nvcc"],
+                "run_id": ["cuda.csv"],
+                "sample": [0],
+                "kernel_ms": [0.0],
+            }
+        )
+
+        figure = trace_plot(
+            results,
+            "transfer_kernel",
+            {"architecture": "sm80", "size": 1024, "threads": 1},
+            "kernel_ms",
+        )
+
+        trace = figure.axes[0].lines[0]
+        self.assertEqual(trace.get_xdata().tolist(), [0])
+        self.assertEqual(trace.get_ydata().tolist(), [0.0])
+        lower, upper = figure.axes[0].get_ylim()
+        self.assertLess(lower, 0)
+        self.assertGreater(upper, 0)
+
 
 @unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
 class PlotCliTests(unittest.TestCase):
@@ -116,17 +174,18 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            names = sorted(path.name for path in output.glob("*.png"))
+            plot_directory = output / "sm80" / "summary" / "test_kernel" / "trim-5"
+            names = sorted(path.name for path in plot_directory.glob("*.png"))
             self.assertEqual(len(names), 4)
-            prefix = (
-                "test_kernel__architecture-sm80__blocks-1__samples-20__"
-                "warmups-1__x-size__"
-            )
+            prefix = "blocks-1__samples-20__warmups-1__x-size__"
             self.assertTrue(all(name.startswith(prefix) for name in names))
+            self.assertTrue(all("architecture" not in name for name in names))
+            self.assertTrue(all("summary" not in name for name in names))
             for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
                 self.assertTrue(any(metric in name for name in names))
-            self.assertTrue(all("__mean__" in name for name in names))
-            self.assertEqual(len(list(output.glob("*.csv"))), 0)
+            self.assertTrue(all(name.endswith("__mean.png") for name in names))
+            self.assertEqual(len(list(output.glob("*.png"))), 0)
+            self.assertEqual(len(list(output.rglob("*.csv"))), 0)
 
     def test_creates_separate_plots_for_multiple_kernels(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -154,13 +213,20 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            names = sorted(path.name for path in output.glob("*.png"))
-            self.assertEqual(len(names), 8)
-            self.assertEqual(sum(name.startswith("test_kernel__") for name in names), 4)
-            self.assertEqual(sum(name.startswith("other_kernel__") for name in names), 4)
-            self.assertTrue(
-                all("__x-length__" in name for name in names if name.startswith("other_kernel"))
+            test_plots = list(
+                (output / "sm80" / "summary" / "test_kernel" / "trim-0").glob(
+                    "*.png"
+                )
             )
+            other_plots = list(
+                (output / "sm80" / "summary" / "other_kernel" / "trim-0").glob(
+                    "*.png"
+                )
+            )
+            self.assertEqual(len(test_plots), 4)
+            self.assertEqual(len(other_plots), 4)
+            self.assertTrue(all("__x-length__" in path.name for path in other_plots))
+            self.assertEqual(len(list(output.glob("*.png"))), 0)
 
     def test_separates_sample_and_warmup_configurations(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -212,7 +278,12 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            names = sorted(path.name for path in output.glob("*.png"))
+            names = sorted(
+                path.name
+                for path in (
+                    output / "sm80" / "summary" / "transfer_kernel" / "trim-0"
+                ).glob("*.png")
+            )
             self.assertEqual(len(names), 2)
             self.assertTrue(any("__samples-1__warmups-0__" in name for name in names))
             self.assertTrue(any("__samples-10__warmups-10__" in name for name in names))
@@ -238,6 +309,33 @@ class PlotCliTests(unittest.TestCase):
                         "kernel_ms",
                     ]
                 )
+
+    def test_creates_untrimmed_trace_for_each_timing_metric(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            values = [3.0, 1.0, 4.0, 2.0]
+            write_result(raw, "cuda", "nvcc-13.3", values)
+            write_result(raw, "openmp", "clang-14.0", values)
+
+            main(
+                [
+                    "trace",
+                    "--input",
+                    str(raw),
+                    "--output",
+                    str(output),
+                ]
+            )
+
+            plot_directory = output / "sm80" / "trace" / "test_kernel" / "trim-0"
+            names = sorted(path.name for path in plot_directory.glob("*.png"))
+            self.assertEqual(len(names), 4)
+            prefix = "size-1024__blocks-1__threads-32__samples-4__warmups-1__"
+            self.assertTrue(all(name.startswith(prefix) for name in names))
+            for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
+                self.assertTrue(any(name.endswith(f"__{metric}.png") for name in names))
 
 
 if __name__ == "__main__":

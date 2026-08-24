@@ -120,3 +120,62 @@ def summary_plot(
     )
     title = f"{kernel}: {statistic.title()} {metric}{trim_label}\n{config_label}"
     return _finish(figure, axes, title, f"{metric} (ms)")
+
+
+def trace_plot(
+    results: pd.DataFrame,
+    kernel: str,
+    configuration: dict[str, object],
+    metric: str,
+) -> Figure:
+    """Plot every sample in its original within-run order."""
+    if results.empty:
+        raise ValueError(f"Cannot plot an empty trace for {kernel}")
+
+    labeled = add_implementation_columns(results)
+    run_counts = labeled.groupby("implementation", sort=True)["run_id"].nunique()
+    duplicates = run_counts[run_counts > 1]
+    if not duplicates.empty:
+        implementations = ", ".join(duplicates.index.tolist())
+        raise ValueError(
+            f"Multiple runs map to the same trace for {kernel}: {implementations}; "
+            "filter with --compiler-tag or other run dimensions"
+        )
+
+    figure, axis = plt.subplots(figsize=(10, 5))
+    for implementation in sorted(labeled["implementation"].unique()):
+        run = labeled[labeled["implementation"] == implementation].sort_values(
+            "sample", kind="stable"
+        )
+        axis.plot(
+            run["sample"].to_numpy(),
+            run[metric].to_numpy(),
+            color=_color(implementation),
+            label=_label(implementation),
+            linewidth=0.8,
+            marker=".",
+            markersize=5 if len(run) == 1 else 2.5,
+            alpha=0.85,
+        )
+
+    axis.set_xlabel("Sample index")
+    axis.set_ylabel(f"{metric} (ms)")
+    axis.grid(alpha=0.25)
+    axis.legend()
+    if labeled[metric].eq(0).all():
+        axis.set_ylim(-0.05, 0.05)
+        axis.text(
+            0.99,
+            0.05,
+            "All values are 0 ms",
+            transform=axis.transAxes,
+            ha="right",
+            va="bottom",
+        )
+
+    config_label = ", ".join(
+        f"{name}={value}" for name, value in configuration.items()
+    )
+    figure.suptitle(f"{kernel}: {metric} sample order\n{config_label}")
+    figure.tight_layout()
+    return figure

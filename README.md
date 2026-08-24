@@ -136,8 +136,19 @@ python3 -m plotting summary \
 
 The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
 `kernel_ms` for every kernel found below the input directory. Kernels are never
-combined: their names are included in plot titles and output filenames. Pass
+combined: their names are included in plot titles and output directories. Pass
 `--kernel` or `--metric` one or more times to plot only selected values.
+
+Plots are organized by kernel and trim percentage:
+
+```text
+results/plots/<architecture>/<plot-type>/<kernel>/trim-<percent>/
+```
+
+For example, 5% trimmed `test_kernel` plots are written under
+`results/plots/sm80/summary/test_kernel/trim-5/`. Kernel, architecture, plot
+type, and trim names are omitted from the PNG filenames because the directories
+already identify them.
 
 The x-axis defaults to `size`, or to the kernel's only filename parameter. Use
 `--x-parameter NAME` when a kernel has multiple parameters. Any other varying
@@ -149,6 +160,29 @@ warmups. These values appear in each title and filename. This prevents results
 from incompatible run configurations from being pooled into one bar. Use
 `--architecture`, `--blocks`, `--samples`, or `--warmups` to select specific
 configurations.
+
+### Sample traces
+
+Plot every raw timing sample in its original within-run order with:
+
+```bash
+python3 -m plotting trace \
+  --input results/raw \
+  --output results/plots
+```
+
+Trace plots are always untrimmed and are written under:
+
+```text
+results/plots/<architecture>/trace/<kernel>/trim-0/
+```
+
+The command creates separate figures for `htod_ms`, `allocation_ms`,
+`dtoh_ms`, and `kernel_ms`. Matching implementations share a figure and retain
+their fixed colors. The x-axis is the original sample index; CUDA sample `N`
+and OpenMP sample `N` indicate independent within-run positions, not
+synchronized or paired measurements. Thin lines and points show all samples,
+including outliers and one-sample runs.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance
