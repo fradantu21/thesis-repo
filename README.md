@@ -181,8 +181,10 @@ The command creates separate figures for `htod_ms`, `allocation_ms`,
 `dtoh_ms`, and `kernel_ms`. Matching implementations share a figure and retain
 their fixed colors. The x-axis is the original sample index; CUDA sample `N`
 and OpenMP sample `N` indicate independent within-run positions, not
-synchronized or paired measurements. Thin lines and points show all samples,
-including outliers and one-sample runs.
+synchronized or paired measurements. Unconnected points show every sample,
+including outliers and one-sample runs. Each implementation also has a dashed
+horizontal line at the arithmetic mean of values between its median (Q2) and
+75th percentile (Q3), inclusive.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance

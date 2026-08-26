@@ -119,12 +119,27 @@ class PlotDataTests(unittest.TestCase):
             "kernel_ms",
         )
 
-        traces = {line.get_label(): line for line in figure.axes[0].lines}
-        self.assertEqual(traces["CUDA"].get_xdata().tolist(), [0, 1, 2])
-        self.assertEqual(traces["CUDA"].get_ydata().tolist(), [10.0, 20.0, 30.0])
-        self.assertEqual(traces["OpenMP Clang"].get_xdata().tolist(), [0, 1, 2])
+        traces = {
+            collection.get_label(): collection
+            for collection in figure.axes[0].collections
+        }
+        self.assertEqual(traces["CUDA"].get_offsets()[:, 0].tolist(), [0.0, 1.0, 2.0])
         self.assertEqual(
-            traces["OpenMP Clang"].get_ydata().tolist(), [1.0, 2.0, 3.0]
+            traces["CUDA"].get_offsets()[:, 1].tolist(), [10.0, 20.0, 30.0]
+        )
+        self.assertEqual(
+            traces["OpenMP Clang"].get_offsets()[:, 0].tolist(), [0.0, 1.0, 2.0]
+        )
+        self.assertEqual(
+            traces["OpenMP Clang"].get_offsets()[:, 1].tolist(), [1.0, 2.0, 3.0]
+        )
+        mean_lines = {line.get_label(): line for line in figure.axes[0].lines}
+        self.assertEqual(
+            list(mean_lines["CUDA Q2-Q3 mean: 20 ms"].get_ydata()), [20.0, 20.0]
+        )
+        self.assertEqual(
+            list(mean_lines["OpenMP Clang Q2-Q3 mean: 2 ms"].get_ydata()),
+            [2.0, 2.0],
         )
 
     def test_trace_shows_single_all_zero_sample(self):
@@ -145,9 +160,9 @@ class PlotDataTests(unittest.TestCase):
             "kernel_ms",
         )
 
-        trace = figure.axes[0].lines[0]
-        self.assertEqual(trace.get_xdata().tolist(), [0])
-        self.assertEqual(trace.get_ydata().tolist(), [0.0])
+        trace = figure.axes[0].collections[0]
+        self.assertEqual(trace.get_offsets()[:, 0].tolist(), [0.0])
+        self.assertEqual(trace.get_offsets()[:, 1].tolist(), [0.0])
         lower, upper = figure.axes[0].get_ylim()
         self.assertLess(lower, 0)
         self.assertGreater(upper, 0)

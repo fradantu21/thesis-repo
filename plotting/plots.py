@@ -147,15 +147,24 @@ def trace_plot(
         run = labeled[labeled["implementation"] == implementation].sort_values(
             "sample", kind="stable"
         )
-        axis.plot(
+        label = _label(implementation)
+        axis.scatter(
             run["sample"].to_numpy(),
             run[metric].to_numpy(),
             color=_color(implementation),
-            label=_label(implementation),
-            linewidth=0.8,
-            marker=".",
-            markersize=5 if len(run) == 1 else 2.5,
+            label=label,
+            s=20 if len(run) == 1 else 7,
             alpha=0.85,
+        )
+        q2 = run[metric].quantile(0.5)
+        q3 = run[metric].quantile(0.75)
+        q2_q3_mean = run.loc[run[metric].between(q2, q3), metric].mean()
+        axis.axhline(
+            q2_q3_mean,
+            color=_color(implementation),
+            linestyle="--",
+            linewidth=1.2,
+            label=f"{label} Q2-Q3 mean: {q2_q3_mean:.6g} ms",
         )
 
     axis.set_xlabel("Sample index")
