@@ -8,7 +8,7 @@ architectures:
   openmp: sm_80
 parameters:
   size: [1048576, 4194304]
-blocks: [128]
+blocks: [56,128]
 threads: [128, 256]
 samples: 1000
 warmups: 10
