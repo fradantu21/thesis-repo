@@ -75,6 +75,12 @@ python3 -m bench run \
 Kernel-specific options can use either `--key value` or `--param key=value`.
 The launcher rejects ambiguous executable selections.
 
+The Python launcher runs every OpenMP executable with
+`OMP_TARGET_OFFLOAD=MANDATORY`. If target offload is unavailable, the OpenMP
+runtime terminates the benchmark, Python reports the failure, and no result CSV
+is written. Set the same environment variable when invoking an OpenMP
+executable directly.
+
 Run a matrix from YAML:
 
 ```bash
@@ -109,8 +115,8 @@ results/raw/<kernel>/<backend>/<compiler>/<architecture>/
 `kernel_ms` uses host elapsed time around synchronous kernel execution for both
 backends.
 
-With `--warmups 0`, device discovery still runs, but no preliminary OpenMP
-target region or data transfer executes before sample zero.
+With `--warmups 0`, no preliminary OpenMP target region or data transfer
+executes before sample zero.
 
 Running the same configuration again replaces that CSV. Failed runs print an
 error and do not create a result file. Generated raw results and build
@@ -190,6 +196,17 @@ Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance
 from that run's median for the selected metric are excluded in memory. Raw CSVs
 are never changed.
+
+Use `--q2q3` instead of `--trim-percent` to summarize only values inclusively
+between each run's median (Q2) and 75th percentile (Q3):
+
+```bash
+python3 -m plotting summary --q2q3
+```
+
+Q2 and Q3 are calculated independently for each source CSV and timing metric.
+These figures are written under `trim-q2q3/`. The two selection flags are
+mutually exclusive.
 
 Plots consistently use green for CUDA, blue for OpenMP Clang, yellow for
 OpenMP nvc++, and red for OpenMP GCC. Unknown compiler combinations use gray.

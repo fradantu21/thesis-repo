@@ -1,20 +1,10 @@
+#include "cuda_check.hpp"
 #include "kernel_interface.hpp"
 #include "parse.hpp"
-
-#include <cuda_runtime.h>
 
 #include <chrono>
 #include <cstddef>
 #include <stdexcept>
-#include <string>
-
-namespace {
-void check_cuda(cudaError_t status, const char *operation) {
-  if (status != cudaSuccess)
-    throw std::runtime_error(std::string(operation) + ": " +
-                             cudaGetErrorString(status));
-}
-} // namespace
 
 class TransferKernelCuda : public Kernel {
 private:

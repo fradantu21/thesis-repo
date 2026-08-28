@@ -11,7 +11,7 @@ try:
     matplotlib.use("Agg")
 
     from plotting.cli import main
-    from plotting.data import load_results, trim_farthest_from_median
+    from plotting.data import load_results, retain_q2_q3, trim_farthest_from_median
     from plotting.plots import IMPLEMENTATION_COLORS, trace_plot
 
     PLOTTING_AVAILABLE = True
@@ -87,6 +87,18 @@ class PlotDataTests(unittest.TestCase):
         self.assertEqual(len(trimmed), 38)
         self.assertNotIn(100.0, trimmed["kernel_ms"].tolist())
         self.assertNotIn(200.0, trimmed["kernel_ms"].tolist())
+
+    def test_retains_q2_q3_independently_per_run(self):
+        results = pd.DataFrame(
+            {
+                "run_id": ["first.csv"] * 8 + ["second.csv"] * 8,
+                "kernel_ms": list(range(1, 9)) + list(range(10, 90, 10)),
+            }
+        )
+
+        retained = retain_q2_q3(results, "kernel_ms")
+
+        self.assertEqual(retained["kernel_ms"].tolist(), [5, 6, 50, 60])
 
     def test_uses_requested_implementation_colors(self):
         self.assertEqual(IMPLEMENTATION_COLORS["cuda"], "#2CA02C")
@@ -351,6 +363,30 @@ class PlotCliTests(unittest.TestCase):
             self.assertTrue(all(name.startswith(prefix) for name in names))
             for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
                 self.assertTrue(any(name.endswith(f"__{metric}.png") for name in names))
+
+    def test_creates_q2_q3_summaries_in_separate_directory(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            write_result(raw, "cuda", "nvcc-13.3", [float(i) for i in range(20)])
+
+            main(
+                [
+                    "summary",
+                    "--input",
+                    str(raw),
+                    "--output",
+                    str(output),
+                    "--q2q3",
+                ]
+            )
+
+            plot_directory = (
+                output / "sm80" / "summary" / "test_kernel" / "trim-q2q3"
+            )
+            self.assertEqual(len(list(plot_directory.glob("*.png"))), 4)
+            self.assertFalse((plot_directory.parent / "trim-0").exists())
 
 
 if __name__ == "__main__":

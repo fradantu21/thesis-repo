@@ -1,16 +1,10 @@
 #include "backend.hpp"
+#include "cuda_check.hpp"
 
 #include <cuda_runtime.h>
 #include <stdexcept>
-#include <string>
 
 namespace {
-void check_cuda(cudaError_t status, const char *operation) {
-  if (status != cudaSuccess)
-    throw std::runtime_error(std::string(operation) + ": " +
-                             cudaGetErrorString(status));
-}
-
 void verify_cuda_device() {
   int count = 0;
   check_cuda(cudaGetDeviceCount(&count), "cudaGetDeviceCount");

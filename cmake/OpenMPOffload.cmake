@@ -36,10 +36,9 @@ function(benchmark_check_openmp_offload)
       if (allocation)
         omp_target_free(allocation, device);
 
-      int initial = 1;
-      #pragma omp target map(from: initial)
-      initial = omp_is_initial_device();
-      return initial;
+      #pragma omp target
+      {}
+      return 0;
     }
   ]=] BENCH_OPENMP_OFFLOAD_COMPILES)
 

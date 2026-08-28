@@ -30,8 +30,7 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
     BENCH_COMPILER_ID="${compiler_id}"
     BENCH_COMPILER_VERSION="${compiler_version}"
     BENCH_COMPILER_PATH="${compiler_path}"
-    BENCH_GPU_ARCH="sm_${BENCH_GPU_ARCH}"
-    BENCH_REQUIRE_GPU=$<BOOL:${BENCH_REQUIRE_GPU}>)
+    BENCH_GPU_ARCH="sm_${BENCH_GPU_ARCH}")
   set_target_properties(${target} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     OUTPUT_NAME "${kernel}__${backend}__${compiler_tag}__sm${BENCH_GPU_ARCH}")
@@ -78,7 +77,9 @@ function(add_benchmark_kernel)
     if(BUILD_TESTING)
       add_test(NAME "${target}_smoke" COMMAND $<TARGET_FILE:${target}>
         --size 1024 --blocks 2 --threads 128 --samples 1 --warmups 0)
-      set_tests_properties("${target}_smoke" PROPERTIES LABELS "gpu;openmp")
+      set_tests_properties("${target}_smoke" PROPERTIES
+        LABELS "gpu;openmp"
+        ENVIRONMENT "OMP_TARGET_OFFLOAD=MANDATORY")
     endif()
   endif()
 endfunction()

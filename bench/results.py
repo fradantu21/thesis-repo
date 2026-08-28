@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import math
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -92,8 +93,18 @@ def run_experiment(
     for key, value in sorted(kernel_parameters.items()):
         command.extend([f"--{key}", str(value)])
 
+    environment = os.environ.copy()
+    if executable.metadata["backend"] == "openmp":
+        environment["OMP_TARGET_OFFLOAD"] = "MANDATORY"
+
     try:
-        process = subprocess.run(command, capture_output=True, text=True, cwd=project_root)
+        process = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            cwd=project_root,
+            env=environment,
+        )
     except OSError as error:
         raise RuntimeError(f"Could not start {executable.path}: {error}") from error
     if process.returncode != 0:

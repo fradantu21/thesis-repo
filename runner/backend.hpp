@@ -1,7 +1,7 @@
 #pragma once
 
 struct BackendHooks {
-  void (*verify_device)();
+  void (*verify_device)() = nullptr;
   void (*synchronize)();
 };
 

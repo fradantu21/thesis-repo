@@ -1,3 +1,4 @@
+#include "cuda_check.hpp"
 #include "kernel_interface.hpp"
 #include "parse.hpp"
 
@@ -6,15 +7,6 @@
 #include <chrono>
 #include <cstddef>
 #include <stdexcept>
-#include <string>
-
-namespace {
-void check_cuda(cudaError_t status, const char *operation) {
-  if (status != cudaSuccess)
-    throw std::runtime_error(std::string(operation) + ": " +
-                             cudaGetErrorString(status));
-}
-} // namespace
 
 __global__ void vector_add(const float *a, const float *b, float *c,
                            std::size_t n) {

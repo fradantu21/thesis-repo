@@ -1,8 +1,10 @@
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from bench.executables import BenchmarkExecutable, select_executable
-from bench.results import validate_csv
+from bench.results import run_experiment, validate_csv
 
 
 class ResultValidationTests(unittest.TestCase):
@@ -36,6 +38,42 @@ class ExecutableSelectionTests(unittest.TestCase):
             [executable], "test_kernel", "openmp", "clang", "sm_75"
         )
         self.assertEqual(selected, executable)
+
+
+class ExperimentRunTests(unittest.TestCase):
+    def test_openmp_failure_uses_mandatory_offload_and_writes_no_csv(self):
+        executable = BenchmarkExecutable(
+            Path("benchmark"),
+            {
+                "kernel": "test_kernel",
+                "backend": "openmp",
+                "compiler": {"id": "Clang", "version": "22.1.8"},
+                "gpu_architecture": "sm_75",
+            },
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            results_root = Path(temporary)
+            with patch("bench.results.subprocess.run") as run:
+                run.return_value.returncode = 1
+                run.return_value.stderr = "mandatory offload failed"
+
+                with self.assertRaisesRegex(RuntimeError, "mandatory offload failed"):
+                    run_experiment(
+                        executable,
+                        Path.cwd(),
+                        results_root,
+                        2,
+                        128,
+                        1,
+                        0,
+                        {"size": "1024"},
+                    )
+
+            self.assertEqual(
+                run.call_args.kwargs["env"]["OMP_TARGET_OFFLOAD"], "MANDATORY"
+            )
+            self.assertEqual(list(results_root.rglob("*.csv")), [])
 
 
 if __name__ == "__main__":

@@ -61,6 +61,7 @@ def summary_plot(
     metric: str,
     statistic: str,
     trim_percent: float,
+    q2q3: bool = False,
 ) -> Figure:
     labeled = add_implementation_columns(results)
     group_columns = ["threads", x_parameter, "implementation"]
@@ -114,7 +115,12 @@ def summary_plot(
         axis.set_title(f"{thread_count} threads")
         axis.legend()
 
-    trim_label = f", {trim_percent:g}% trimmed" if trim_percent else ", raw samples"
+    if q2q3:
+        trim_label = ", Q2-Q3 samples"
+    elif trim_percent:
+        trim_label = f", {trim_percent:g}% trimmed"
+    else:
+        trim_label = ", raw samples"
     config_label = ", ".join(
         f"{name}={value}" for name, value in configuration.items()
     )

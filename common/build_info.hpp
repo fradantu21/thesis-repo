@@ -33,7 +33,6 @@ inline void print_build_description() {
       << "    \"version\": \"" << json_escape(BENCH_COMPILER_VERSION) << "\",\n"
       << "    \"path\": \"" << json_escape(BENCH_COMPILER_PATH) << "\"\n"
       << "  },\n"
-      << "  \"gpu_architecture\": \"" << json_escape(BENCH_GPU_ARCH) << "\",\n"
-      << "  \"require_gpu\": " << (BENCH_REQUIRE_GPU ? "true" : "false") << "\n"
+      << "  \"gpu_architecture\": \"" << json_escape(BENCH_GPU_ARCH) << "\"\n"
       << "}\n";
 }

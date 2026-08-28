@@ -182,3 +182,18 @@ def trim_farthest_from_median(
         ]
         keep.loc[removed_indices] = False
     return results.loc[keep].copy()
+
+
+def retain_q2_q3(results: pd.DataFrame, metric: str) -> pd.DataFrame:
+    """Retain each run's values between its median and 75th percentile."""
+    if metric not in METRICS:
+        raise ValueError(f"Unknown metric: {metric}")
+    if "run_id" not in results:
+        raise ValueError("Results do not contain run_id metadata")
+
+    keep = pd.Series(False, index=results.index)
+    for _, group in results.groupby("run_id", sort=True):
+        q2 = group[metric].quantile(0.5)
+        q3 = group[metric].quantile(0.75)
+        keep.loc[group.index] = group[metric].between(q2, q3)
+    return results.loc[keep].copy()

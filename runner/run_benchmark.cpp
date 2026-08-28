@@ -30,7 +30,8 @@ int run_benchmark(int argc, char **argv, const BackendHooks &backend) {
   }
 
   try {
-    backend.verify_device();
+    if (backend.verify_device)
+      backend.verify_device();
     std::unique_ptr<Kernel> kernel(create_kernel());
     kernel->initialize(args.benchmark, args.kernel);
 

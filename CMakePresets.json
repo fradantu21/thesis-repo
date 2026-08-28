@@ -10,10 +10,7 @@
       "name": "base",
       "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/${presetName}",
-      "cacheVariables": {
-        "BENCH_REQUIRE_GPU": "ON"
-      }
+      "binaryDir": "${sourceDir}/build/${presetName}"
     },
     {
       "name": "cuda-sm75",

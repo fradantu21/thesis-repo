@@ -10,6 +10,7 @@ from .data import (
     METRICS,
     kernel_parameter_columns,
     load_results,
+    retain_q2_q3,
     trim_farthest_from_median,
 )
 
@@ -60,7 +61,13 @@ def _parser() -> argparse.ArgumentParser:
 
     summary = subparsers.add_parser("summary", help="Plot run comparisons")
     add_common(summary)
-    summary.add_argument("--trim-percent", type=float, default=0.0)
+    selection = summary.add_mutually_exclusive_group()
+    selection.add_argument("--trim-percent", type=float, default=0.0)
+    selection.add_argument(
+        "--q2q3",
+        action="store_true",
+        help="use only values between each run's Q2 and Q3, inclusive",
+    )
     summary.add_argument(
         "--x-parameter",
         help="kernel parameter for the x-axis (default: size or the only parameter)",
@@ -169,7 +176,7 @@ def _render_summaries(
     summary_plot: object,
     pyplot: object,
 ) -> list[object]:
-    trim_name = f"trim-{args.trim_percent:g}"
+    trim_name = "trim-q2q3" if args.q2q3 else f"trim-{args.trim_percent:g}"
     figures: list[object] = []
     for kernel in sorted(results["kernel"].unique()):
         kernel_results = results[results["kernel"] == kernel]
@@ -193,9 +200,12 @@ def _render_summaries(
                 if name != "architecture"
             )
             for metric in args.metric or METRICS:
-                metric_results = trim_farthest_from_median(
-                    configuration_results, metric, args.trim_percent
-                )
+                if args.q2q3:
+                    metric_results = retain_q2_q3(configuration_results, metric)
+                else:
+                    metric_results = trim_farthest_from_median(
+                        configuration_results, metric, args.trim_percent
+                    )
                 figure = summary_plot(
                     metric_results,
                     kernel,
@@ -204,6 +214,7 @@ def _render_summaries(
                     metric,
                     args.stat,
                     args.trim_percent,
+                    args.q2q3,
                 )
                 stem = _file_part(
                     f"{config_name}__x-{x_parameter}__{metric}__{args.stat}"
