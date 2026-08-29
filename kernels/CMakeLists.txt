@@ -1,2 +1,3 @@
 add_subdirectory(test_kernel)
 add_subdirectory(transfer_kernel)
+add_subdirectory(naive_gemm)

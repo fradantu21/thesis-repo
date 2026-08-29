@@ -1,0 +1,168 @@
+#include "cuda_check.hpp"
+#include "kernel_interface.hpp"
+#include "parse.hpp"
+
+#include <cuda_runtime.h>
+
+#include <chrono>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
+
+__global__ void naive_gemm(const float *A, const float *B, float *C,
+                           std::size_t size, std::size_t element_count) {
+  const std::size_t stride =
+      static_cast<std::size_t>(blockDim.x) * gridDim.x;
+
+  for (std::size_t index =
+           static_cast<std::size_t>(blockIdx.x) * blockDim.x + threadIdx.x;
+       index < element_count; index += stride) {
+    const std::size_t row = index / size;
+    const std::size_t column = index % size;
+    float sum = 0.0f;
+
+    for (std::size_t k = 0; k < size; ++k)
+      sum += A[row * size + k] * B[k * size + column];
+
+    C[index] = sum;
+  }
+}
+
+class NaiveGemmCuda : public Kernel {
+private:
+  std::size_t size = 0;
+  std::size_t element_count = 0;
+  int threads = 0;
+  int blocks = 0;
+
+  float *h_A = nullptr;
+  float *h_B = nullptr;
+  float *h_C = nullptr;
+
+  float *d_A = nullptr;
+  float *d_B = nullptr;
+  float *d_C = nullptr;
+
+  static float
+  elapsed_ms(const std::chrono::high_resolution_clock::time_point &start,
+             const std::chrono::high_resolution_clock::time_point &end) {
+    return std::chrono::duration<float, std::milli>(end - start).count();
+  }
+
+  void free_device() {
+    if (d_A)
+      cudaFree(d_A);
+    if (d_B)
+      cudaFree(d_B);
+    if (d_C)
+      cudaFree(d_C);
+
+    d_A = nullptr;
+    d_B = nullptr;
+    d_C = nullptr;
+  }
+
+public:
+  void initialize(const BenchmarkArgs &benchmark_args,
+                  const KernelArgs &kernel_args) override {
+    threads = benchmark_args.thread_count;
+    blocks = benchmark_args.block_count;
+
+    const auto it = kernel_args.values.find("size");
+    if (it == kernel_args.values.end())
+      throw std::invalid_argument("Missing --size");
+
+    size = parse_positive_size(it->second, "--size");
+    if (size > std::numeric_limits<std::size_t>::max() / size)
+      throw std::invalid_argument("--size is too large");
+
+    element_count = size * size;
+    if (element_count >
+        std::numeric_limits<std::size_t>::max() / sizeof(float))
+      throw std::invalid_argument("--size is too large");
+
+    h_A = new float[element_count];
+    h_B = new float[element_count];
+    h_C = new float[element_count];
+
+    for (std::size_t i = 0; i < element_count; ++i) {
+      h_A[i] = 1.0f;
+      h_B[i] = 1.0f;
+      h_C[i] = 0.0f;
+    }
+  }
+
+  void run_warmup() override {
+    const std::size_t bytes = element_count * sizeof(float);
+
+    check_cuda(cudaMalloc(&d_A, bytes), "cudaMalloc(A)");
+    check_cuda(cudaMalloc(&d_B, bytes), "cudaMalloc(B)");
+    check_cuda(cudaMalloc(&d_C, bytes), "cudaMalloc(C)");
+
+    check_cuda(cudaMemcpy(d_A, h_A, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(A, host-to-device)");
+    check_cuda(cudaMemcpy(d_B, h_B, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(B, host-to-device)");
+
+    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size, element_count);
+    check_cuda(cudaGetLastError(), "naive_gemm launch");
+    check_cuda(cudaDeviceSynchronize(), "naive_gemm warmup");
+
+    free_device();
+  }
+
+  void run_sample(BenchmarkResult &result) override {
+    using clock = std::chrono::high_resolution_clock;
+    const std::size_t bytes = element_count * sizeof(float);
+
+    auto start = clock::now();
+    check_cuda(cudaMalloc(&d_A, bytes), "cudaMalloc(A)");
+    check_cuda(cudaMalloc(&d_B, bytes), "cudaMalloc(B)");
+    check_cuda(cudaMalloc(&d_C, bytes), "cudaMalloc(C)");
+    auto end = clock::now();
+    result.alloc_times.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    check_cuda(cudaMemcpy(d_A, h_A, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(A, host-to-device)");
+    check_cuda(cudaMemcpy(d_B, h_B, bytes, cudaMemcpyHostToDevice),
+               "cudaMemcpy(B, host-to-device)");
+    end = clock::now();
+    result.kernel_HtoD.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size, element_count);
+    check_cuda(cudaGetLastError(), "naive_gemm launch");
+    check_cuda(cudaDeviceSynchronize(), "naive_gemm sample");
+    end = clock::now();
+    result.kernel_timings.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    check_cuda(cudaMemcpy(h_C, d_C, bytes, cudaMemcpyDeviceToHost),
+               "cudaMemcpy(C, device-to-host)");
+    end = clock::now();
+    result.kernel_DtoH.push_back(elapsed_ms(start, end));
+
+    free_device();
+  }
+
+  bool validate() override {
+    const float expected = static_cast<float>(size);
+    for (std::size_t i = 0; i < element_count; ++i) {
+      if (h_C[i] != expected)
+        return false;
+    }
+    return true;
+  }
+
+  const char *name() const override { return "naive_gemm"; }
+
+  ~NaiveGemmCuda() override {
+    free_device();
+    delete[] h_A;
+    delete[] h_B;
+    delete[] h_C;
+  }
+};
+
+Kernel *create_kernel() { return new NaiveGemmCuda(); }

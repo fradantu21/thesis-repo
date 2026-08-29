@@ -1,0 +1,193 @@
+#include "kernel_interface.hpp"
+#include "parse.hpp"
+
+#include <omp.h>
+
+#include <chrono>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
+
+class NaiveGemmOpenMP : public Kernel {
+private:
+  std::size_t size = 0;
+  std::size_t element_count = 0;
+  int threads = 0;
+  int blocks = 0;
+  int device = 0;
+
+  float *h_A = nullptr;
+  float *h_B = nullptr;
+  float *h_C = nullptr;
+
+  float *d_A = nullptr;
+  float *d_B = nullptr;
+  float *d_C = nullptr;
+
+  static float
+  elapsed_ms(const std::chrono::high_resolution_clock::time_point &start,
+             const std::chrono::high_resolution_clock::time_point &end) {
+    return std::chrono::duration<float, std::milli>(end - start).count();
+  }
+
+  void free_device() {
+    if (d_A)
+      omp_target_free(d_A, device);
+    if (d_B)
+      omp_target_free(d_B, device);
+    if (d_C)
+      omp_target_free(d_C, device);
+
+    d_A = nullptr;
+    d_B = nullptr;
+    d_C = nullptr;
+  }
+
+public:
+  void initialize(const BenchmarkArgs &benchmark_args,
+                  const KernelArgs &kernel_args) override {
+    threads = benchmark_args.thread_count;
+    blocks = benchmark_args.block_count;
+
+    const auto it = kernel_args.values.find("size");
+    if (it == kernel_args.values.end())
+      throw std::invalid_argument("Missing --size");
+
+    size = parse_positive_size(it->second, "--size");
+    if (size > std::numeric_limits<std::size_t>::max() / size)
+      throw std::invalid_argument("--size is too large");
+
+    element_count = size * size;
+    if (element_count >
+        std::numeric_limits<std::size_t>::max() / sizeof(float))
+      throw std::invalid_argument("--size is too large");
+
+    device = omp_get_default_device();
+
+    h_A = new float[element_count];
+    h_B = new float[element_count];
+    h_C = new float[element_count];
+
+    for (std::size_t i = 0; i < element_count; ++i) {
+      h_A[i] = 1.0f;
+      h_B[i] = 1.0f;
+      h_C[i] = 0.0f;
+    }
+  }
+
+  void run_warmup() override {
+    const std::size_t bytes = element_count * sizeof(float);
+
+    d_A = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_B = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_C = static_cast<float *>(omp_target_alloc(bytes, device));
+    if (!d_A || !d_B || !d_C)
+      throw std::bad_alloc();
+
+    if (omp_target_memcpy(d_A, h_A, bytes, 0, 0, device,
+                          omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for A failed");
+    if (omp_target_memcpy(d_B, h_B, bytes, 0, 0, device,
+                          omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for B failed");
+
+    float *A = d_A;
+    float *B = d_B;
+    float *C = d_C;
+    const std::size_t N = size;
+    const std::size_t count = element_count;
+    const int thread_count = threads;
+    const int team_count = blocks;
+#pragma omp target teams distribute parallel for is_device_ptr(A, B, C) \
+    num_teams(team_count) thread_limit(thread_count)
+    for (std::size_t index = 0; index < count; ++index) {
+      const std::size_t row = index / N;
+      const std::size_t column = index % N;
+      float sum = 0.0f;
+
+      for (std::size_t k = 0; k < N; ++k)
+        sum += A[row * N + k] * B[k * N + column];
+
+      C[index] = sum;
+    }
+
+    free_device();
+  }
+
+  void run_sample(BenchmarkResult &result) override {
+    using clock = std::chrono::high_resolution_clock;
+    const std::size_t bytes = element_count * sizeof(float);
+
+    auto start = clock::now();
+    d_A = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_B = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_C = static_cast<float *>(omp_target_alloc(bytes, device));
+    if (!d_A || !d_B || !d_C)
+      throw std::bad_alloc();
+    auto end = clock::now();
+    result.alloc_times.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    if (omp_target_memcpy(d_A, h_A, bytes, 0, 0, device,
+                          omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for A failed");
+    if (omp_target_memcpy(d_B, h_B, bytes, 0, 0, device,
+                          omp_get_initial_device()) != 0)
+      throw std::runtime_error("OpenMP host-to-device copy for B failed");
+    end = clock::now();
+    result.kernel_HtoD.push_back(elapsed_ms(start, end));
+
+    float *A = d_A;
+    float *B = d_B;
+    float *C = d_C;
+    const std::size_t N = size;
+    const std::size_t count = element_count;
+    const int thread_count = threads;
+    const int team_count = blocks;
+
+    start = clock::now();
+#pragma omp target teams distribute parallel for is_device_ptr(A, B, C) \
+    num_teams(team_count) thread_limit(thread_count)
+    for (std::size_t index = 0; index < count; ++index) {
+      const std::size_t row = index / N;
+      const std::size_t column = index % N;
+      float sum = 0.0f;
+
+      for (std::size_t k = 0; k < N; ++k)
+        sum += A[row * N + k] * B[k * N + column];
+
+      C[index] = sum;
+    }
+    end = clock::now();
+    result.kernel_timings.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    if (omp_target_memcpy(h_C, d_C, bytes, 0, 0,
+                          omp_get_initial_device(), device) != 0)
+      throw std::runtime_error("OpenMP device-to-host copy for C failed");
+    end = clock::now();
+    result.kernel_DtoH.push_back(elapsed_ms(start, end));
+
+    free_device();
+  }
+
+  bool validate() override {
+    const float expected = static_cast<float>(size);
+    for (std::size_t i = 0; i < element_count; ++i) {
+      if (h_C[i] != expected)
+        return false;
+    }
+    return true;
+  }
+
+  const char *name() const override { return "naive_gemm"; }
+
+  ~NaiveGemmOpenMP() override {
+    free_device();
+    delete[] h_A;
+    delete[] h_B;
+    delete[] h_C;
+  }
+};
+
+Kernel *create_kernel() { return new NaiveGemmOpenMP(); }
