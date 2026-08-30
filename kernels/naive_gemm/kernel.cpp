@@ -146,7 +146,7 @@ public:
     const int team_count = blocks;
 
     start = clock::now();
-#pragma omp target teams distribute parallel for collapse(2) \
+#pragma omp target teams distribute parallel for             \
     is_device_ptr(A, B, C)                                   \
     num_teams(team_count) thread_limit(thread_count)
     for (std::size_t index = 0; index < count; ++index) {

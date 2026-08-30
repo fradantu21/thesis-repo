@@ -52,6 +52,8 @@ int run_benchmark(int argc, char **argv, const BackendHooks &backend) {
 
     result.correct = kernel->validate();
     print_result(result);
+    if (!result.correct)
+      std::cerr << "Validation failed for " << kernel->name() << "\n";
     return result.correct ? to_int(ExitCode::Success)
                           : to_int(ExitCode::IncorrectResult);
   } catch (const std::invalid_argument &error) {

@@ -109,7 +109,8 @@ def run_experiment(
         raise RuntimeError(f"Could not start {executable.path}: {error}") from error
     if process.returncode != 0:
         raise RuntimeError(
-            f"Benchmark exited with {process.returncode}: {process.stderr.strip()}"
+            f"Benchmark {executable.path.name} exited with {process.returncode}: "
+            f"{process.stderr.strip()}"
         )
 
     validate_csv(
