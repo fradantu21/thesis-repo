@@ -97,7 +97,7 @@ public:
     const std::size_t N = size;
     const int thread_count = threads;
     const int team_count = blocks;
-#pragma omp target teams distribute parallel for collapse(2)               \
+#pragma omp target teams distribute parallel for collapse(2) schedule(static, 1) \
     is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
     for (std::size_t row = 0; row < N; ++row) {
       for (std::size_t column = 0; column < N; ++column) {
@@ -144,7 +144,7 @@ public:
     const int team_count = blocks;
 
     start = clock::now();
-#pragma omp target teams distribute parallel for collapse(2)               \
+#pragma omp target teams distribute parallel for collapse(2) schedule(static, 1) \
     is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
     for (std::size_t row = 0; row < N; ++row) {
       for (std::size_t column = 0; column < N; ++column) {
