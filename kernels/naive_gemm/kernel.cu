@@ -155,7 +155,10 @@ public:
     return true;
   }
 
-  const char *name() const override { return "naive_gemm"; }
+#ifndef NAIVE_GEMM_NAME
+#define NAIVE_GEMM_NAME "naive_gemm"
+#endif
+  const char *name() const override { return NAIVE_GEMM_NAME; }
 
   ~NaiveGemmCuda() override {
     free_device();
