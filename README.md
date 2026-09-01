@@ -4,27 +4,21 @@ This project builds the same kernel interface for CUDA and OpenMP NVIDIA GPU
 offload, then runs compiler-aware experiments from Python. Each benchmark
 configuration produces one CSV file.
 
-Compiler flags are set explicitly in `CMakeLists.txt` and the files under
-`cmake/`; benchmark targets do not rely on CMake's cached Release flags.
+Each configure preset exposes its complete compiler/linker flag list through
+the `BENCH_FLAGS` environment variable.
 
-The implemented kernels are `test_kernel` and `transfer_kernel`.
-`transfer_kernel` measures one device allocation and one transfer in each
-direction without launching computation; its `kernel_ms` value is always zero.
-`kernels/saxpy` is not part of the build.
+Flags use CMake's semicolon-separated list syntax. To add a flag, append it to
+`BENCH_FLAGS` in the relevant preset, for example:
 
-## Local build (`sm_75`)
-
-```bash
-cmake --preset cuda-sm75
-cmake --build --preset cuda-sm75
-
-cmake --preset openmp-clang-sm75
-cmake --build --preset openmp-clang-sm75
+```json
+"BENCH_FLAGS": "-O3;-DNDEBUG;-Wall"
 ```
 
-The local GCC installation has no NVIDIA offload target. Its OpenMP GPU
-configuration is intentionally rejected rather than allowed to fall back to
-the CPU.
+The same list is passed during compilation and linking.
+
+The implemented kernels are `test_kernel` , `transfer_kernel`, `naive_gemm` and `naive_gemm_collapse`.
+`transfer_kernel` measures one device allocation and one transfer in each
+direction without launching computation; its `kernel_ms` value is always zero.
 
 ## A30 build (`sm_80`)
 
@@ -84,13 +78,10 @@ executable directly.
 Run a matrix from YAML:
 
 ```bash
-python3 -m bench sweep --config configs/test_kernel_local.yaml
+python3 -m bench sweep --config configs/test_kernel_a30.yaml
 
-python3 -m bench sweep --config configs/transfer_kernel_local.yaml
+python3 -m bench sweep --config configs/transfer_kernel_a30.yaml
 ```
-
-Equivalent A30 configurations are available in `configs/test_kernel_a30.yaml`
-and `configs/transfer_kernel_a30.yaml`.
 
 Install the optional command name in a virtual environment with:
 
@@ -113,22 +104,16 @@ results/raw/<kernel>/<backend>/<compiler>/<architecture>/
 128. CUDA kernels use a grid-stride loop so every input element is processed.
 
 `kernel_ms` uses host elapsed time around synchronous kernel execution for both
-backends.
+backends. This is because openmp doesn't have a direct wayt to measure
+execution time directly on the device.
 
 With `--warmups 0`, no preliminary OpenMP target region or data transfer
 executes before sample zero.
 
 Running the same configuration again replaces that CSV. Failed runs print an
-error and do not create a result file. Generated raw results and build
-directories are ignored by Git.
+error and do not create a result file.
 
 ## Plot results
-
-Install the plotting dependencies with:
-
-```bash
-python3 -m pip install -e '.[plotting]'
-```
 
 Create separate average comparison PNGs for all four raw timing columns:
 
@@ -138,6 +123,18 @@ python3 -m plotting summary \
   --output results/plots \
   --trim-percent 5 \
   --stat mean
+```
+
+or just:
+
+```bash
+python3 -m plotting summary
+```
+
+to get the mean of just the q2q3 interval use:
+
+```bash
+python3 -m plotting summary --q2q3
 ```
 
 The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
@@ -177,6 +174,12 @@ python3 -m plotting trace \
   --output results/plots
 ```
 
+or just:
+
+```bash
+python3 -m plotting trace
+```
+
 Trace plots are always untrimmed and are written under:
 
 ```text
@@ -186,23 +189,15 @@ results/plots/<architecture>/trace/<kernel>/trim-0/
 The command creates separate figures for `htod_ms`, `allocation_ms`,
 `dtoh_ms`, and `kernel_ms`. Matching implementations share a figure and retain
 their fixed colors. The x-axis is the original sample index; CUDA sample `N`
-and OpenMP sample `N` indicate independent within-run positions, not
-synchronized or paired measurements. Unconnected points show every sample,
-including outliers and one-sample runs. Each implementation also has a dashed
-horizontal line at the arithmetic mean of values between its median (Q2) and
-75th percentile (Q3), inclusive.
+and OpenMP sample `N` indicate independent within-run positions.
+Unconnected points show every sample, including outliers and one-sample runs.
+Each implementation also has a dashed horizontal line at the arithmetic mean
+of values between its median (Q2) and 75th percentile (Q3), inclusive.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance
 from that run's median for the selected metric are excluded in memory. Raw CSVs
 are never changed.
-
-Use `--q2q3` instead of `--trim-percent` to summarize only values inclusively
-between each run's median (Q2) and 75th percentile (Q3):
-
-```bash
-python3 -m plotting summary --q2q3
-```
 
 Q2 and Q3 are calculated independently for each source CSV and timing metric.
 These figures are written under `trim-q2q3/`. The two selection flags are
@@ -221,8 +216,8 @@ kernel directory, and register that directory in `kernels/CMakeLists.txt`.
 
 ```bash
 python3 -m unittest discover -s tests/python
-ctest --test-dir build/cuda-sm75 --output-on-failure
-ctest --test-dir build/openmp-clang-sm75 --output-on-failure
+ctest --test-dir build/cuda-sm80 --output-on-failure
+ctest --test-dir build/openmp-clang-sm80 --output-on-failure
 ```
 
 GPU tests require compatible hardware and reject OpenMP host fallback.

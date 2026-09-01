@@ -22,9 +22,9 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
   target_include_directories(${target} PRIVATE
     "${PROJECT_SOURCE_DIR}/common"
     "${PROJECT_SOURCE_DIR}/runner")
-  target_compile_options(${target} PRIVATE ${BENCH_COMPILE_OPTIONS})
+  target_compile_options(${target} PRIVATE ${BENCH_FLAGS})
+  target_link_options(${target} PRIVATE ${BENCH_FLAGS})
   target_compile_definitions(${target} PRIVATE
-    ${BENCH_COMPILE_DEFINITIONS}
     BENCH_KERNEL_NAME="${kernel}"
     BENCH_BACKEND="${backend}"
     BENCH_COMPILER_ID="${compiler_id}"
@@ -73,7 +73,6 @@ function(add_benchmark_kernel)
       ${common_sources})
     _benchmark_common_target(${target} "${ARG_NAME}" "openmp"
       "${CMAKE_CXX_COMPILER_ID}" "${CMAKE_CXX_COMPILER_VERSION}" "${CMAKE_CXX_COMPILER}")
-    benchmark_configure_openmp_target(${target})
     if(BUILD_TESTING)
       add_test(NAME "${target}_smoke" COMMAND $<TARGET_FILE:${target}>
         --size 1024 --blocks 2 --threads 128 --samples 1 --warmups 0)

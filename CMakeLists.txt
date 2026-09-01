@@ -15,10 +15,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Benchmark flags are ordinary variables so they never depend on cached
-# CMAKE_<LANG>_FLAGS_<CONFIG> defaults.
-set(BENCH_COMPILE_OPTIONS -O3)
-set(BENCH_COMPILE_DEFINITIONS NDEBUG)
+if(NOT DEFINED ENV{BENCH_FLAGS} OR "$ENV{BENCH_FLAGS}" STREQUAL "")
+  message(FATAL_ERROR "The selected preset must define BENCH_FLAGS")
+endif()
+
+# Keep benchmark flags out of CMake's cache so each preset is self-contained.
+set(BENCH_FLAGS "$ENV{BENCH_FLAGS}")
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AddBenchmarkKernel)
