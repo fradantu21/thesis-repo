@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from numbers import Real
 from pathlib import Path
 
 import pandas as pd
@@ -10,7 +11,7 @@ from .data import (
     METRICS,
     kernel_parameter_columns,
     load_results,
-    retain_q2_q3,
+    retain_q1_q3,
     trim_farthest_from_median,
 )
 
@@ -64,9 +65,9 @@ def _parser() -> argparse.ArgumentParser:
     selection = summary.add_mutually_exclusive_group()
     selection.add_argument("--trim-percent", type=float, default=0.0)
     selection.add_argument(
-        "--q2q3",
+        "--q1q3",
         action="store_true",
-        help="use only values between each run's Q2 and Q3, inclusive",
+        help="use only values between each run's Q1 and Q3, inclusive",
     )
     summary.add_argument(
         "--x-parameter",
@@ -120,7 +121,27 @@ def _filter_results(results: pd.DataFrame, args: argparse.Namespace) -> pd.DataF
 
 
 def _file_part(value: object) -> str:
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip("-")
+    if (
+        isinstance(value, Real)
+        and not isinstance(value, bool)
+        and float(value).is_integer()
+    ):
+        value = int(value)
+    return re.sub(r"[^A-Za-z0-9._+\-]+", "-", str(value)).strip("-")
+
+
+def _joined_values(values: pd.Series) -> str:
+    unique = values.drop_duplicates().tolist()
+    try:
+        unique.sort()
+    except TypeError:
+        unique.sort(key=str)
+    return "+".join(_file_part(value) for value in unique)
+
+
+def _compiler_signature(results: pd.DataFrame) -> str:
+    compiler_tags = set(results["compiler_tag"])
+    return "+".join(sorted(_file_part(value) for value in compiler_tags))
 
 
 def _select_x_parameter(results: pd.DataFrame, requested: str | None) -> str:
@@ -176,32 +197,55 @@ def _render_summaries(
     summary_plot: object,
     pyplot: object,
 ) -> list[object]:
-    trim_name = "trim-q2q3" if args.q2q3 else f"trim-{args.trim_percent:g}"
+    if args.q1q3:
+        reduction = "q1q3"
+    elif args.trim_percent:
+        reduction = f"trim{args.trim_percent:g}"
+    else:
+        reduction = "raw"
     figures: list[object] = []
     for kernel in sorted(results["kernel"].unique()):
         kernel_results = results[results["kernel"] == kernel]
         x_parameter = _select_x_parameter(kernel_results, args.x_parameter)
+        parameters = kernel_parameter_columns(kernel_results)
         configurations = kernel_results.groupby(
             PLOT_CONFIGURATION_COLUMNS, sort=True, dropna=False
         )
         for values, configuration_results in configurations:
             configuration = dict(zip(PLOT_CONFIGURATION_COLUMNS, values))
+            compilers = _compiler_signature(configuration_results)
+            parameter_parts = [
+                f"x-{x_parameter}-{_joined_values(configuration_results[x_parameter])}"
+            ]
+            parameter_parts.extend(
+                f"{parameter}-{_joined_values(configuration_results[parameter])}"
+                for parameter in parameters
+                if parameter != x_parameter
+            )
+            control_parts = [
+                f"b{configuration['blocks']}",
+                f"t{_joined_values(configuration_results['threads'])}",
+                f"s{configuration['samples']}",
+                f"w{configuration['warmups']}",
+            ]
+            plot_name = "_".join(
+                [
+                    f"summary-{reduction}-{args.stat}",
+                    compilers,
+                    *parameter_parts,
+                    *control_parts,
+                ]
+            )
             plot_directory = (
                 args.output
                 / _file_part(configuration["architecture"])
-                / "summary"
                 / _file_part(kernel)
-                / _file_part(trim_name)
+                / plot_name
             )
             plot_directory.mkdir(parents=True, exist_ok=True)
-            config_name = "__".join(
-                f"{name}-{value}"
-                for name, value in configuration.items()
-                if name != "architecture"
-            )
             for metric in args.metric or METRICS:
-                if args.q2q3:
-                    metric_results = retain_q2_q3(configuration_results, metric)
+                if args.q1q3:
+                    metric_results = retain_q1_q3(configuration_results, metric)
                 else:
                     metric_results = trim_farthest_from_median(
                         configuration_results, metric, args.trim_percent
@@ -214,14 +258,11 @@ def _render_summaries(
                     metric,
                     args.stat,
                     args.trim_percent,
-                    args.q2q3,
-                )
-                stem = _file_part(
-                    f"{config_name}__x-{x_parameter}__{metric}__{args.stat}"
+                    args.q1q3,
                 )
                 _save_figure(
                     figure,
-                    plot_directory / f"{stem}.{args.format}",
+                    plot_directory / f"{metric}.{args.format}",
                     args.show,
                     figures,
                     pyplot,
@@ -245,27 +286,34 @@ def _render_traces(
         )
         for values, configuration_results in configurations:
             configuration = dict(zip(configuration_columns, values))
+            compilers = _compiler_signature(configuration_results)
+            parameter_parts = [
+                f"{parameter}-{_joined_values(configuration_results[parameter])}"
+                for parameter in parameters
+            ]
+            control_parts = [
+                f"b{configuration['blocks']}",
+                f"t{configuration['threads']}",
+                f"s{configuration['samples']}",
+                f"w{configuration['warmups']}",
+            ]
+            plot_name = "_".join(
+                ["trace", compilers, *parameter_parts, *control_parts]
+            )
             plot_directory = (
                 args.output
                 / _file_part(configuration["architecture"])
-                / "trace"
                 / _file_part(kernel)
-                / "trim-0"
+                / plot_name
             )
             plot_directory.mkdir(parents=True, exist_ok=True)
-            config_name = "__".join(
-                f"{name}-{value}"
-                for name, value in configuration.items()
-                if name != "architecture"
-            )
             for metric in args.metric or METRICS:
                 figure = trace_plot(
                     configuration_results, kernel, configuration, metric
                 )
-                stem = _file_part(f"{config_name}__{metric}")
                 _save_figure(
                     figure,
-                    plot_directory / f"{stem}.{args.format}",
+                    plot_directory / f"{metric}.{args.format}",
                     args.show,
                     figures,
                     pyplot,

@@ -61,7 +61,7 @@ def summary_plot(
     metric: str,
     statistic: str,
     trim_percent: float,
-    q2q3: bool = False,
+    q1q3: bool = False,
 ) -> Figure:
     labeled = add_implementation_columns(results)
     group_columns = ["threads", x_parameter, "implementation"]
@@ -115,8 +115,8 @@ def summary_plot(
         axis.set_title(f"{thread_count} threads")
         axis.legend()
 
-    if q2q3:
-        trim_label = ", Q2-Q3 samples"
+    if q1q3:
+        trim_label = ", Q1-Q3 samples"
     elif trim_percent:
         trim_label = f", {trim_percent:g}% trimmed"
     else:
@@ -162,15 +162,15 @@ def trace_plot(
             s=20 if len(run) == 1 else 7,
             alpha=0.85,
         )
-        q2 = run[metric].quantile(0.5)
+        q1 = run[metric].quantile(0.25)
         q3 = run[metric].quantile(0.75)
-        q2_q3_mean = run.loc[run[metric].between(q2, q3), metric].mean()
+        q1_q3_mean = run.loc[run[metric].between(q1, q3), metric].mean()
         axis.axhline(
-            q2_q3_mean,
+            q1_q3_mean,
             color=_color(implementation),
             linestyle="--",
             linewidth=1.2,
-            label=f"{label} Q2-Q3 mean: {q2_q3_mean:.6g} ms",
+            label=f"{label} Q1-Q3 mean: {q1_q3_mean:.6g} ms",
         )
 
     axis.set_xlabel("Sample index")

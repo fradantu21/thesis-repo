@@ -62,26 +62,28 @@ def run_experiment(
     warmups: int,
     kernel_parameters: dict[str, str],
 ) -> Path:
+    architecture = executable.metadata["gpu_architecture"].replace("_", "")
+    implementation = f"{executable.metadata['backend']}-{executable.compiler_tag}"
     result_dir = (
         results_root
+        / architecture
         / executable.metadata["kernel"]
-        / executable.metadata["backend"]
-        / executable.compiler_tag
-        / executable.metadata["gpu_architecture"].replace("_", "")
+        / implementation
     )
     result_dir.mkdir(parents=True, exist_ok=True)
 
+    parameter_part = "+".join(
+        f"{_filename_part(key)}-{_filename_part(value)}"
+        for key, value in sorted(kernel_parameters.items())
+    )
     name_parts = [
-        *(
-            f"{_filename_part(key)}-{_filename_part(value)}"
-            for key, value in sorted(kernel_parameters.items())
-        ),
-        f"blocks-{blocks}",
-        f"threads-{threads}",
-        f"samples-{samples}",
-        f"warmups-{warmups}",
+        *([parameter_part] if parameter_part else []),
+        f"b{blocks}",
+        f"t{threads}",
+        f"s{samples}",
+        f"w{warmups}",
     ]
-    csv_path = result_dir / ("__".join(name_parts) + ".csv")
+    csv_path = result_dir / ("_".join(name_parts) + ".csv")
 
     command = [
         str(executable.path),

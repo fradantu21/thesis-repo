@@ -19,6 +19,12 @@ RAW_COLUMNS = [
 TIMING_COLUMNS = ["htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"]
 METRICS = [*TIMING_COLUMNS]
 RUN_CONTROLS = {"blocks", "threads", "samples", "warmups"}
+RUN_CONTROL_PREFIXES = {
+    "b": "blocks",
+    "t": "threads",
+    "s": "samples",
+    "w": "warmups",
+}
 RESULT_METADATA_COLUMNS = {
     "kernel",
     "compiler",
@@ -32,7 +38,20 @@ RESULT_METADATA_COLUMNS = {
 
 def _parse_filename(path: Path) -> dict[str, object]:
     metadata: dict[str, object] = {}
-    for part in path.stem.split("__"):
+    sections = path.stem.rsplit("_", 4)
+    if len(sections) == 5:
+        parameter_parts = sections[0].split("+")
+        parts = [*parameter_parts, *sections[1:]]
+    elif len(sections) == 4:
+        parts = sections
+    else:
+        raise ValueError(f"Invalid result filename {path.name!r}")
+
+    for part in parts:
+        prefix = part[:1]
+        if prefix in RUN_CONTROL_PREFIXES and part[1:].isdigit():
+            metadata[RUN_CONTROL_PREFIXES[prefix]] = int(part[1:])
+            continue
         if "-" not in part:
             raise ValueError(f"Invalid result filename segment {part!r} in {path}")
         name, value = part.split("-", 1)
@@ -56,11 +75,15 @@ def _parse_path(path: Path, input_root: Path) -> dict[str, object]:
         relative = path.relative_to(input_root)
     except ValueError as error:
         raise ValueError(f"Result {path} is not below input root {input_root}") from error
-    if len(relative.parts) != 5:
+    if len(relative.parts) != 4:
         raise ValueError(
-            f"Expected <kernel>/<backend>/<compiler>/<architecture>/<file>, got {relative}"
+            "Expected <architecture>/<kernel>/<backend>-<compiler>/<file>, "
+            f"got {relative}"
         )
-    kernel, backend, compiler_tag, architecture, _ = relative.parts
+    architecture, kernel, implementation, _ = relative.parts
+    backend, separator, compiler_tag = implementation.partition("-")
+    if not separator or backend not in {"cuda", "openmp"}:
+        raise ValueError(f"Invalid implementation directory {implementation!r} in {path}")
     compiler, separator, compiler_version = compiler_tag.partition("-")
     if not separator:
         compiler_version = ""
@@ -184,8 +207,8 @@ def trim_farthest_from_median(
     return results.loc[keep].copy()
 
 
-def retain_q2_q3(results: pd.DataFrame, metric: str) -> pd.DataFrame:
-    """Retain each run's values between its median and 75th percentile."""
+def retain_q1_q3(results: pd.DataFrame, metric: str) -> pd.DataFrame:
+    """Retain each run's values between its 25th and 75th percentiles."""
     if metric not in METRICS:
         raise ValueError(f"Unknown metric: {metric}")
     if "run_id" not in results:
@@ -193,7 +216,7 @@ def retain_q2_q3(results: pd.DataFrame, metric: str) -> pd.DataFrame:
 
     keep = pd.Series(False, index=results.index)
     for _, group in results.groupby("run_id", sort=True):
-        q2 = group[metric].quantile(0.5)
+        q1 = group[metric].quantile(0.25)
         q3 = group[metric].quantile(0.75)
-        keep.loc[group.index] = group[metric].between(q2, q3)
+        keep.loc[group.index] = group[metric].between(q1, q3)
     return results.loc[keep].copy()

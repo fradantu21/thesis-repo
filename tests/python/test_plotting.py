@@ -11,7 +11,7 @@ try:
     matplotlib.use("Agg")
 
     from plotting.cli import main
-    from plotting.data import load_results, retain_q2_q3, trim_farthest_from_median
+    from plotting.data import load_results, retain_q1_q3, trim_farthest_from_median
     from plotting.plots import IMPLEMENTATION_COLORS, trace_plot
 
     PLOTTING_AVAILABLE = True
@@ -35,11 +35,11 @@ def write_result(
     warmups: int = 1,
     allocation_values: list[float] | None = None,
 ) -> Path:
-    directory = root / kernel / backend / compiler / "sm80"
+    directory = root / "sm80" / kernel / f"{backend}-{compiler}"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / (
-        f"{parameter}-{parameter_value}__blocks-1__threads-32__"
-        f"samples-{len(values)}__warmups-{warmups}.csv"
+        f"{parameter}-{parameter_value}_b1_t32_"
+        f"s{len(values)}_w{warmups}.csv"
     )
     allocations = allocation_values or [4.0] * len(values)
     rows = [
@@ -88,7 +88,7 @@ class PlotDataTests(unittest.TestCase):
         self.assertNotIn(100.0, trimmed["kernel_ms"].tolist())
         self.assertNotIn(200.0, trimmed["kernel_ms"].tolist())
 
-    def test_retains_q2_q3_independently_per_run(self):
+    def test_retains_q1_q3_independently_per_run(self):
         results = pd.DataFrame(
             {
                 "run_id": ["first.csv"] * 8 + ["second.csv"] * 8,
@@ -96,9 +96,11 @@ class PlotDataTests(unittest.TestCase):
             }
         )
 
-        retained = retain_q2_q3(results, "kernel_ms")
+        retained = retain_q1_q3(results, "kernel_ms")
 
-        self.assertEqual(retained["kernel_ms"].tolist(), [5, 6, 50, 60])
+        self.assertEqual(
+            retained["kernel_ms"].tolist(), [3, 4, 5, 6, 30, 40, 50, 60]
+        )
 
     def test_uses_requested_implementation_colors(self):
         self.assertEqual(IMPLEMENTATION_COLORS["cuda"], "#2CA02C")
@@ -147,10 +149,10 @@ class PlotDataTests(unittest.TestCase):
         )
         mean_lines = {line.get_label(): line for line in figure.axes[0].lines}
         self.assertEqual(
-            list(mean_lines["CUDA Q2-Q3 mean: 20 ms"].get_ydata()), [20.0, 20.0]
+            list(mean_lines["CUDA Q1-Q3 mean: 20 ms"].get_ydata()), [20.0, 20.0]
         )
         self.assertEqual(
-            list(mean_lines["OpenMP Clang Q2-Q3 mean: 2 ms"].get_ydata()),
+            list(mean_lines["OpenMP Clang Q1-Q3 mean: 2 ms"].get_ydata()),
             [2.0, 2.0],
         )
 
@@ -201,16 +203,17 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            plot_directory = output / "sm80" / "summary" / "test_kernel" / "trim-5"
+            plot_directory = (
+                output
+                / "sm80"
+                / "test_kernel"
+                / "summary-trim5-mean_nvcc-13.3_x-size-1024_b1_t32_s20_w1"
+            )
             names = sorted(path.name for path in plot_directory.glob("*.png"))
-            self.assertEqual(len(names), 4)
-            prefix = "blocks-1__samples-20__warmups-1__x-size__"
-            self.assertTrue(all(name.startswith(prefix) for name in names))
-            self.assertTrue(all("architecture" not in name for name in names))
-            self.assertTrue(all("summary" not in name for name in names))
-            for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
-                self.assertTrue(any(metric in name for name in names))
-            self.assertTrue(all(name.endswith("__mean.png") for name in names))
+            self.assertEqual(
+                names,
+                ["allocation_ms.png", "dtoh_ms.png", "htod_ms.png", "kernel_ms.png"],
+            )
             self.assertEqual(len(list(output.glob("*.png"))), 0)
             self.assertEqual(len(list(output.rglob("*.csv"))), 0)
 
@@ -240,19 +243,19 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            test_plots = list(
-                (output / "sm80" / "summary" / "test_kernel" / "trim-0").glob(
-                    "*.png"
-                )
+            test_directories = list(
+                (output / "sm80" / "test_kernel").glob("summary-raw-mean_*")
             )
-            other_plots = list(
-                (output / "sm80" / "summary" / "other_kernel" / "trim-0").glob(
-                    "*.png"
-                )
+            other_directories = list(
+                (output / "sm80" / "other_kernel").glob("summary-raw-mean_*")
             )
-            self.assertEqual(len(test_plots), 4)
-            self.assertEqual(len(other_plots), 4)
-            self.assertTrue(all("__x-length__" in path.name for path in other_plots))
+            self.assertEqual(len(test_directories), 1)
+            self.assertEqual(len(other_directories), 1)
+            self.assertEqual(len(list(test_directories[0].glob("*.png"))), 4)
+            self.assertEqual(len(list(other_directories[0].glob("*.png"))), 4)
+            self.assertTrue(
+                "_x-length-1024_" in other_directories[0].name
+            )
             self.assertEqual(len(list(output.glob("*.png"))), 0)
 
     def test_separates_sample_and_warmup_configurations(self):
@@ -307,13 +310,49 @@ class PlotCliTests(unittest.TestCase):
 
             names = sorted(
                 path.name
-                for path in (
-                    output / "sm80" / "summary" / "transfer_kernel" / "trim-0"
-                ).glob("*.png")
+                for path in (output / "sm80" / "transfer_kernel").glob(
+                    "summary-raw-mean_*"
+                )
             )
             self.assertEqual(len(names), 2)
-            self.assertTrue(any("__samples-1__warmups-0__" in name for name in names))
-            self.assertTrue(any("__samples-10__warmups-10__" in name for name in names))
+            self.assertTrue(any("_s1_w0" in name for name in names))
+            self.assertTrue(any("_s10_w10" in name for name in names))
+
+    def test_preserves_filtered_and_unfiltered_plots(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            values = [1.0, 2.0]
+            write_result(raw, "cuda", "nvcc-13.3", values)
+            write_result(raw, "openmp", "clang-14.0", values)
+
+            common = [
+                "summary",
+                "--input",
+                str(raw),
+                "--output",
+                str(output),
+                "--metric",
+                "kernel_ms",
+            ]
+            main(common)
+            main([*common, "--backend", "cuda"])
+
+            names = sorted(
+                path.name
+                for path in (output / "sm80" / "test_kernel").glob(
+                    "summary-raw-mean_*"
+                )
+            )
+            self.assertEqual(len(names), 2)
+            self.assertTrue(
+                any(
+                    "clang-14.0+nvcc-13.3" in name
+                    for name in names
+                )
+            )
+            self.assertTrue(any("_nvcc-13.3_" in name for name in names))
 
     def test_rejects_duplicate_runs_for_one_bar(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -356,15 +395,20 @@ class PlotCliTests(unittest.TestCase):
                 ]
             )
 
-            plot_directory = output / "sm80" / "trace" / "test_kernel" / "trim-0"
+            plot_directory = (
+                output
+                / "sm80"
+                / "test_kernel"
+                / "trace_clang-14.0+nvcc-13.3_size-1024_b1_t32_s4_w1"
+            )
             names = sorted(path.name for path in plot_directory.glob("*.png"))
-            self.assertEqual(len(names), 4)
-            prefix = "size-1024__blocks-1__threads-32__samples-4__warmups-1__"
-            self.assertTrue(all(name.startswith(prefix) for name in names))
-            for metric in ("htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"):
-                self.assertTrue(any(name.endswith(f"__{metric}.png") for name in names))
+            self.assertEqual(
+                names,
+                ["allocation_ms.png", "dtoh_ms.png", "htod_ms.png", "kernel_ms.png"],
+            )
+            self.assertNotIn("trim", plot_directory.name)
 
-    def test_creates_q2_q3_summaries_in_separate_directory(self):
+    def test_identifies_q1_q3_summaries_in_filename(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             raw = root / "raw"
@@ -378,15 +422,18 @@ class PlotCliTests(unittest.TestCase):
                     str(raw),
                     "--output",
                     str(output),
-                    "--q2q3",
+                    "--q1q3",
                 ]
             )
 
-            plot_directory = (
-                output / "sm80" / "summary" / "test_kernel" / "trim-q2q3"
+            plot_directories = list(
+                (output / "sm80" / "test_kernel").glob("summary-q1q3-mean_*")
             )
-            self.assertEqual(len(list(plot_directory.glob("*.png"))), 4)
-            self.assertFalse((plot_directory.parent / "trim-0").exists())
+            self.assertEqual(len(plot_directories), 1)
+            self.assertEqual(len(list(plot_directories[0].glob("*.png"))), 4)
+            self.assertFalse(
+                any(path.name.startswith("trim") for path in output.rglob("*"))
+            )
 
 
 if __name__ == "__main__":

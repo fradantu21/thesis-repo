@@ -96,8 +96,16 @@ python3 -m venv .venv
 Each configuration is stored as one CSV under:
 
 ```text
-results/raw/<kernel>/<backend>/<compiler>/<architecture>/
-  <kernel-parameters>__blocks-N__threads-N__samples-N__warmups-N.csv
+results/raw/<architecture>/<kernel>/<backend>-<compiler>/
+  <kernel-parameters>_bN_tN_sN_wN.csv
+```
+
+The compact filename controls are `b` for blocks/teams, `t` for threads, `s`
+for samples, and `w` for warmups. For example:
+
+```text
+results/raw/sm80/naive_gemm/openmp-clang-14.0.0/
+  size-256_b128_t256_s100_w10.csv
 ```
 
 `--blocks` controls CUDA launch blocks and OpenMP `num_teams`. It defaults to
@@ -131,10 +139,10 @@ or just:
 python3 -m plotting summary
 ```
 
-to get the mean of just the q2q3 interval use:
+to get the mean of the central Q1-Q3 interval use:
 
 ```bash
-python3 -m plotting summary --q2q3
+python3 -m plotting summary --q1q3
 ```
 
 The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
@@ -142,16 +150,22 @@ The command writes one plot each for `htod_ms`, `allocation_ms`, `dtoh_ms`, and
 combined: their names are included in plot titles and output directories. Pass
 `--kernel` or `--metric` one or more times to plot only selected values.
 
-Plots are organized by kernel and trim percentage:
+Each logical plot configuration has one directory containing its metric files:
 
 ```text
-results/plots/<architecture>/<plot-type>/<kernel>/trim-<percent>/
+results/plots/<architecture>/<kernel>/<plot-type-and-configuration>/
+  allocation_ms.png
+  dtoh_ms.png
+  htod_ms.png
+  kernel_ms.png
 ```
 
-For example, 5% trimmed `test_kernel` plots are written under
-`results/plots/sm80/summary/test_kernel/trim-5/`. Kernel, architecture, plot
-type, and trim names are omitted from the PNG filenames because the directories
-already identify them.
+Summary directory names begin with `summary-raw-mean`, `summary-q1q3-mean`, or
+`summary-trimN-mean` and include compiler tags, x-axis values, and compact
+`b`/`t`/`s`/`w` controls. The statistic changes to `median` when requested.
+Recording the exact compiler set prevents filtered plots from overwriting
+unfiltered comparisons. Compiler names already identify the backend, so these
+directory names omit `cuda` and `openmp`.
 
 The x-axis defaults to `size`, or to the kernel's only filename parameter. Use
 `--x-parameter NAME` when a kernel has multiple parameters. Any other varying
@@ -159,8 +173,9 @@ parameters must be selected with `--param NAME=VALUE` so configurations are not
 silently combined.
 
 Plots are also separated by architecture, blocks, requested samples, and
-warmups. These values appear in each title and filename. This prevents results
-from incompatible run configurations from being pooled into one bar. Use
+warmups. These values appear in each title and configuration directory. This
+prevents results from incompatible run configurations from being pooled into
+one bar. Use
 `--architecture`, `--blocks`, `--samples`, or `--warmups` to select specific
 configurations.
 
@@ -183,8 +198,12 @@ python3 -m plotting trace
 Trace plots are always untrimmed and are written under:
 
 ```text
-results/plots/<architecture>/trace/<kernel>/trim-0/
+results/plots/<architecture>/<kernel>/trace_<compilers>_<configuration>/
 ```
+
+Trace paths contain no `trim-0` component. Compiler tags, kernel parameters,
+and compact run controls are stored in the directory name; each file is named
+only after its metric.
 
 The command creates separate figures for `htod_ms`, `allocation_ms`,
 `dtoh_ms`, and `kernel_ms`. Matching implementations share a figure and retain
@@ -192,16 +211,16 @@ their fixed colors. The x-axis is the original sample index; CUDA sample `N`
 and OpenMP sample `N` indicate independent within-run positions.
 Unconnected points show every sample, including outliers and one-sample runs.
 Each implementation also has a dashed horizontal line at the arithmetic mean
-of values between its median (Q2) and 75th percentile (Q3), inclusive.
+of values between its 25th percentile (Q1) and 75th percentile (Q3), inclusive.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance
 from that run's median for the selected metric are excluded in memory. Raw CSVs
 are never changed.
 
-Q2 and Q3 are calculated independently for each source CSV and timing metric.
-These figures are written under `trim-q2q3/`. The two selection flags are
-mutually exclusive.
+Q1 and Q3 are calculated independently for each source CSV and timing metric.
+These summary filenames begin with `q1q3`; the two selection flags are mutually
+exclusive.
 
 Plots consistently use green for CUDA, blue for OpenMP Clang, yellow for
 OpenMP nvc++, and red for OpenMP GCC. Unknown compiler combinations use gray.

@@ -41,6 +41,44 @@ class ExecutableSelectionTests(unittest.TestCase):
 
 
 class ExperimentRunTests(unittest.TestCase):
+    def test_writes_compact_architecture_first_path(self):
+        executable = BenchmarkExecutable(
+            Path("benchmark"),
+            {
+                "kernel": "test_kernel",
+                "backend": "cuda",
+                "compiler": {"id": "NVIDIA", "version": "13.3.73"},
+                "gpu_architecture": "sm_75",
+            },
+        )
+        output = (
+            "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
+            "test_kernel,cuda,true,0,1.0,2.0,3.0,4.0\n"
+        )
+
+        with tempfile.TemporaryDirectory() as temporary:
+            results_root = Path(temporary)
+            with patch("bench.results.subprocess.run") as run:
+                run.return_value.returncode = 0
+                run.return_value.stdout = output
+
+                path = run_experiment(
+                    executable,
+                    Path.cwd(),
+                    results_root,
+                    2,
+                    128,
+                    1,
+                    0,
+                    {"size": "1024"},
+                )
+
+            self.assertEqual(
+                path.relative_to(results_root).as_posix(),
+                "sm75/test_kernel/cuda-nvcc-13.3.73/size-1024_b2_t128_s1_w0.csv",
+            )
+            self.assertEqual(path.read_text(encoding="utf-8"), output)
+
     def test_openmp_failure_uses_mandatory_offload_and_writes_no_csv(self):
         executable = BenchmarkExecutable(
             Path("benchmark"),
