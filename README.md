@@ -112,7 +112,7 @@ results/raw/sm80/naive_gemm/openmp-clang-14.0.0/
 128. CUDA kernels use a grid-stride loop so every input element is processed.
 
 `kernel_ms` uses host elapsed time around synchronous kernel execution for both
-backends. This is because openmp doesn't have a direct wayt to measure
+backends. This is because openmp doesn't have a direct way to measure
 execution time directly on the device.
 
 With `--warmups 0`, no preliminary OpenMP target region or data transfer
