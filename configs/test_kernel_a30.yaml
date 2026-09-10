@@ -7,7 +7,7 @@ architectures:
   cuda: sm_80
   openmp: sm_80
 parameters:
-  size: [1048576, 4194304]
+  size: [16777216, 33554432, 67108864]
 blocks: [56,128]
 threads: [128, 256]
 samples: 1000

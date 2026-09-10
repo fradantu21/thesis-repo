@@ -123,6 +123,17 @@ error and do not create a result file.
 
 ## Plot results
 
+The `--input` directory is the raw-results root (`results/raw` by default).
+Plotting reads the architecture-first layout documented above, including compact
+`_bN_tN_sN_wN.csv` filenames. Multiple kernel parameters are joined with `+`,
+for example `cols-512+rows-256_b128_t256_s100_w10.csv`.
+
+Old-layout CSVs under `<kernel>/<backend>/<compiler>/<architecture>/` are
+skipped with one warning reporting their count and an example path. They are
+not loaded or migrated. If only old-layout files are present, plotting reports
+that no supported result files were found. Invalid paths, filenames, or CSV
+contents outside that recognized legacy layout still produce errors.
+
 Create separate average comparison PNGs for all four raw timing columns:
 
 ```bash

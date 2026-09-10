@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
 
 try:
@@ -50,6 +52,16 @@ def write_result(
     return path
 
 
+def write_legacy_result(root: Path, content: str) -> Path:
+    directory = root / "test_kernel" / "cuda" / "nvcc-13.3" / "sm80"
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / (
+        "size-1024__blocks-1__threads-32__samples-2__warmups-1.csv"
+    )
+    path.write_text(content, encoding="utf-8")
+    return path
+
+
 @unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
 class PlotDataTests(unittest.TestCase):
     def test_loads_metadata_and_raw_timing_metrics(self):
@@ -64,6 +76,107 @@ class PlotDataTests(unittest.TestCase):
             self.assertEqual(results["htod_ms"].tolist(), [2.0, 2.0])
             self.assertEqual(results["allocation_ms"].tolist(), [4.0, 4.0])
             self.assertNotIn("recorded_total_ms", results)
+
+    def test_skips_legacy_copies_without_duplicating_samples(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            current = write_result(root, "cuda", "nvcc-13.3", [1.0, 2.0])
+            content = current.read_text(encoding="utf-8")
+            legacy = write_legacy_result(root, content)
+            stderr = io.StringIO()
+
+            with redirect_stderr(stderr):
+                results = load_results(root)
+
+            self.assertEqual(results["kernel_ms"].tolist(), [1.0, 2.0])
+            self.assertEqual(results["run_id"].unique().tolist(), [
+                current.relative_to(root).as_posix()
+            ])
+            self.assertIn("Skipped 1 old-layout CSV", stderr.getvalue())
+            self.assertIn(legacy.relative_to(root).as_posix(), stderr.getvalue())
+            self.assertEqual(current.read_text(encoding="utf-8"), content)
+            self.assertEqual(legacy.read_text(encoding="utf-8"), content)
+
+    def test_reports_legacy_only_input_without_reading_legacy_csv(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_legacy_result(root, "legacy contents are not parsed\n")
+            stderr = io.StringIO()
+
+            with redirect_stderr(stderr):
+                with self.assertRaisesRegex(ValueError, "No CSV result files in the supported layout"):
+                    load_results(root)
+
+            self.assertIn("Skipped 1 old-layout CSV", stderr.getvalue())
+
+    def test_loads_compact_parameters_and_compiler_versions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for backend, compiler in (
+                ("cuda", "nvcc-13.3.73"),
+                ("openmp", "clang-14.0.0"),
+                ("openmp", "gcc-14.2.1"),
+                ("openmp", "nvhpc-26.5.0"),
+            ):
+                with self.subTest(compiler=compiler):
+                    path = write_result(root, backend, compiler, [1.0, 2.0])
+                    renamed = path.with_name(
+                        "cols-512+layout-row-major+tile_size-32_b128_t256_s2_w0.csv"
+                    )
+                    path.rename(renamed)
+
+            results = load_results(root)
+
+            self.assertEqual(results["cols"].unique().tolist(), [512])
+            self.assertEqual(results["layout"].unique().tolist(), ["row-major"])
+            self.assertEqual(results["tile_size"].unique().tolist(), [32])
+            self.assertEqual(results["blocks"].unique().tolist(), [128])
+            self.assertEqual(results["threads"].unique().tolist(), [256])
+            self.assertEqual(results["warmups"].unique().tolist(), [0])
+            metadata = results.drop_duplicates("compiler_tag").set_index("compiler_tag")
+            self.assertEqual(metadata["compiler_version"].to_dict(), {
+                "nvcc-13.3.73": "13.3.73",
+                "clang-14.0.0": "14.0.0",
+                "gcc-14.2.1": "14.2.1",
+                "nvhpc-26.5.0": "26.5.0",
+            })
+            self.assertEqual(metadata.loc["nvcc-13.3.73", "backend"], "cuda")
+            self.assertEqual(metadata.loc["gcc-14.2.1", "compiler"], "gcc")
+            self.assertEqual(results["architecture"].unique().tolist(), ["sm80"])
+
+    def test_rejects_malformed_files_in_new_layout(self):
+        cases = (
+            ("size-1024_b1_t32_s2.csv", None, "Missing filename fields"),
+            (None, "wrong,header\n", "Unexpected CSV header"),
+            (None, HEADER + "test_kernel,cuda,true,0,1,2,3,4\n", "Expected 2 samples"),
+            (None, HEADER + "test_kernel,cuda,true,0,nan,2,3,4\n"
+             "test_kernel,cuda,true,1,1,2,3,4\n", "Invalid kernel_ms"),
+        )
+        for filename, content, message in cases:
+            with self.subTest(filename=filename, message=message):
+                with tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    path = write_result(root, "cuda", "nvcc-13.3", [1.0, 2.0])
+                    write_legacy_result(root, "ignored legacy data\n")
+                    if filename is not None:
+                        path = path.rename(path.with_name(filename))
+                    if content is not None:
+                        path.write_text(content, encoding="utf-8")
+
+                    with redirect_stderr(io.StringIO()):
+                        with self.assertRaisesRegex(ValueError, message):
+                            load_results(root)
+
+    def test_unrecognized_paths_are_not_silently_skipped(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = write_result(root, "cuda", "nvcc-13.3", [1.0, 2.0])
+            extra = path.parent / "unexpected-directory"
+            extra.mkdir()
+            path.rename(extra / path.name)
+
+            with self.assertRaisesRegex(ValueError, "Expected <architecture>"):
+                load_results(root)
 
     def test_trims_farthest_five_percent_per_run(self):
         frames = []
@@ -184,6 +297,33 @@ class PlotDataTests(unittest.TestCase):
 
 @unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
 class PlotCliTests(unittest.TestCase):
+    def test_both_plot_types_accept_mixed_layout_and_compiler_filters(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            raw = root / "raw"
+            output = root / "plots"
+            current = write_result(raw, "cuda", "nvcc-13.3", [1.0, 2.0, 3.0, 4.0])
+            write_result(raw, "openmp", "clang-14.0", [10.0, 20.0, 30.0, 40.0])
+            write_legacy_result(raw, current.read_text(encoding="utf-8"))
+
+            for command, directory in (
+                ("summary", "summary-raw-mean_clang-14.0_x-size-1024_b1_t32_s4_w1"),
+                ("trace", "trace_clang-14.0_size-1024_b1_t32_s4_w1"),
+            ):
+                with self.subTest(command=command):
+                    stderr = io.StringIO()
+                    with redirect_stderr(stderr):
+                        main([
+                            command, "--input", str(raw), "--output", str(output),
+                            "--compiler", "clang", "--compiler-tag", "clang-14.0",
+                            "--metric", "kernel_ms",
+                        ])
+                    plot = output / "sm80" / "test_kernel" / directory / "kernel_ms.png"
+                    self.assertTrue(plot.is_file())
+                    self.assertIn("Skipped 1 old-layout CSV", stderr.getvalue())
+            self.assertEqual(len(list(output.rglob("*.png"))), 2)
+            self.assertEqual(list(output.rglob("*.csv")), [])
+
     def test_creates_one_png_for_each_raw_timing_metric(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

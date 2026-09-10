@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -127,12 +128,39 @@ def _validate_frame(frame: pd.DataFrame, metadata: dict[str, object], path: Path
             raise ValueError(f"Invalid {column} value in {path}")
 
 
-def load_results(input_root: Path) -> pd.DataFrame:
-    """Load raw result CSVs and add path metadata."""
-    input_root = input_root.resolve()
-    paths = sorted(input_root.glob("**/*.csv"))
+def _discover_result_paths(input_root: Path) -> list[Path]:
+    paths: list[Path] = []
+    legacy_paths: list[Path] = []
+    for path in sorted(input_root.glob("**/*.csv")):
+        parts = path.relative_to(input_root).parts
+        # Legacy: <kernel>/<backend>/<compiler>/<architecture>/<file>.
+        if len(parts) == 5 and parts[1] in {"cuda", "openmp"}:
+            legacy_paths.append(path)
+        else:
+            # Keep unrecognized paths so _parse_path reports errors rather than
+            # silently ignoring malformed files in the supported layout.
+            paths.append(path)
+
+    if legacy_paths:
+        example = legacy_paths[0].relative_to(input_root)
+        print(
+            f"warning: Skipped {len(legacy_paths)} old-layout CSV file(s) below "
+            f"{input_root} (e.g. {example}); only "
+            "<architecture>/<kernel>/<backend>-<compiler>/<file> is supported.",
+            file=sys.stderr,
+        )
     if not paths:
-        raise ValueError(f"No CSV result files found below {input_root}")
+        raise ValueError(
+            f"No CSV result files in the supported layout below {input_root}; "
+            "expected <architecture>/<kernel>/<backend>-<compiler>/<file>"
+        )
+    return paths
+
+
+def load_results(input_root: Path) -> pd.DataFrame:
+    """Load architecture-first CSVs and path metadata, skipping legacy paths."""
+    input_root = input_root.resolve()
+    paths = _discover_result_paths(input_root)
 
     frames: list[pd.DataFrame] = []
     for path in paths:
