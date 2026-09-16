@@ -181,6 +181,12 @@ combined: their names are included in plot titles and output directories. Pass
 
 Each logical plot configuration has one directory containing its metric files:
 
+Summary figures use columns for input sizes (or the selected x-axis parameter)
+and rows for thread counts. Each size column has its own y-axis scale, shared
+across its thread rows. Axes start at zero and show actual milliseconds; compare
+the labeled values rather than bar heights across different size columns.
+Missing size/thread combinations are labeled `No data`.
+
 ```text
 results/plots/<architecture>/<kernel>/<plot-type-and-configuration>/
   allocation_ms.png

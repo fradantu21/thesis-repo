@@ -33,14 +33,6 @@ def _color(key: str) -> str:
     return IMPLEMENTATION_COLORS.get(key, UNKNOWN_COLOR)
 
 
-def _thread_axes(results: pd.DataFrame) -> tuple[Figure, list[Axes], list[int]]:
-    threads = sorted(int(value) for value in results["threads"].unique())
-    figure, raw_axes = plt.subplots(
-        1, len(threads), figsize=(max(6.5, 5.5 * len(threads)), 5), squeeze=False
-    )
-    return figure, list(raw_axes[0]), threads
-
-
 def _finish(
     figure: Figure, axes: list[Axes], title: str, ylabel: str | None = None
 ) -> Figure:
@@ -63,6 +55,8 @@ def summary_plot(
     trim_percent: float,
     q1q3: bool = False,
 ) -> Figure:
+    if results.empty:
+        raise ValueError(f"Cannot plot an empty summary for {kernel}")
     labeled = add_implementation_columns(results)
     group_columns = ["threads", x_parameter, "implementation"]
     run_counts = labeled.groupby(group_columns, sort=True)["run_id"].nunique()
@@ -82,38 +76,43 @@ def summary_plot(
         raise ValueError(f"Unknown summary statistic: {statistic}")
     summary = summary.reset_index()
 
-    figure, axes, threads = _thread_axes(labeled)
-    for axis, thread_count in zip(axes, threads):
-        panel = summary[summary["threads"] == thread_count]
-        x_values = sorted(panel[x_parameter].unique())
-        x_positions = list(range(len(x_values)))
-        implementations = sorted(panel["implementation"].unique())
-        bar_width = 0.8 / len(implementations)
-        for index, implementation in enumerate(implementations):
-            series = panel[panel["implementation"] == implementation].set_index(
-                x_parameter
-            )
-            series = series.reindex(x_values)
-            values = series["value"].astype(float)
-            positions = [
-                position - 0.4 + bar_width / 2 + index * bar_width
-                for position in x_positions
-            ]
-            axis.bar(
-                positions,
-                values.to_numpy(),
-                width=bar_width,
-                color=_color(implementation),
-                label=_label(implementation),
-            )
-        labels = [
-            f"{int(value):,}" if isinstance(value, Integral) else str(value)
-            for value in x_values
-        ]
-        axis.set_xticks(x_positions, labels)
-        axis.set_xlabel(x_parameter.replace("_", " ").title())
-        axis.set_title(f"{thread_count} threads")
-        axis.legend()
+    threads = sorted(int(value) for value in summary["threads"].unique())
+    x_values = sorted(summary[x_parameter].unique())
+    implementations = sorted(summary["implementation"].unique())
+    figure, grid = plt.subplots(
+        len(threads), len(x_values),
+        figsize=(max(6.5, 4.5 * len(x_values)), 3.8 * len(threads) + 1),
+        squeeze=False, sharey="col",
+    )
+    bar_width = 0.8 / len(implementations)
+    for column, x_value in enumerate(x_values):
+        size_results = summary[summary[x_parameter] == x_value]
+        maximum = float(size_results["value"].max())
+        upper_limit = maximum * 1.15 if maximum > 0 else 1.0
+        x_label = f"{int(x_value):,}" if isinstance(x_value, Integral) else str(x_value)
+        for row, thread_count in enumerate(threads):
+            axis = grid[row, column]
+            panel = size_results[size_results["threads"] == thread_count]
+            for index, implementation in enumerate(implementations):
+                values = panel.loc[panel["implementation"] == implementation, "value"]
+                if values.empty:
+                    continue
+                position = -0.4 + bar_width / 2 + index * bar_width
+                axis.bar(
+                    position, float(values.iloc[0]), width=bar_width,
+                    color=_color(implementation),
+                    label=f"{_label(implementation)}: {float(values.iloc[0]):.6g} ms",
+                )
+            axis.set_ylim(0, upper_limit)
+            axis.set_xlim(-0.5, 0.5)
+            axis.set_xticks([0], [x_label])
+            axis.set_xlabel(x_parameter.replace("_", " ").title())
+            axis.set_title(f"{thread_count} threads")
+            axis.set_axisbelow(True)
+            if panel.empty:
+                axis.text(0.5, 0.5, "No data", transform=axis.transAxes, ha="center")
+            else:
+                axis.legend(fontsize="small")
 
     if q1q3:
         trim_label = ", Q1-Q3 samples"
@@ -124,8 +123,11 @@ def summary_plot(
     config_label = ", ".join(
         f"{name}={value}" for name, value in configuration.items()
     )
-    title = f"{kernel}: {statistic.title()} {metric}{trim_label}\n{config_label}"
-    return _finish(figure, axes, title, f"{metric} (ms)")
+    title = (
+        f"{kernel}: {statistic.title()} {metric}{trim_label}\n{config_label}"
+        f"\nIndependent scales per {x_parameter} column"
+    )
+    return _finish(figure, list(grid.flat), title, f"{metric} (ms)")
 
 
 def trace_plot(

@@ -14,7 +14,7 @@ try:
 
     from plotting.cli import main
     from plotting.data import load_results, retain_q1_q3, trim_farthest_from_median
-    from plotting.plots import IMPLEMENTATION_COLORS, trace_plot
+    from plotting.plots import IMPLEMENTATION_COLORS, summary_plot, trace_plot
 
     PLOTTING_AVAILABLE = True
 except ModuleNotFoundError:
@@ -60,6 +60,71 @@ def write_legacy_result(root: Path, content: str) -> Path:
     )
     path.write_text(content, encoding="utf-8")
     return path
+
+
+@unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
+class SummaryScaleTests(unittest.TestCase):
+    def plot(self, rows, parameter="size", statistic="mean"):
+        import matplotlib.pyplot as plt
+
+        figure = summary_plot(
+            pd.DataFrame(rows), "test_kernel", {"architecture": "sm80"},
+            parameter, "kernel_ms", statistic, 0,
+        )
+        self.addCleanup(plt.close, figure)
+        return figure
+
+    def test_independent_size_scales_shared_across_threads(self):
+        rows = []
+        for size, scale in ((256, 1), (1024, 100)):
+            for threads, factor in ((128, 1), (256, 0.5)):
+                for backend, compiler, value in (("cuda", "nvcc", 1), ("openmp", "clang", 2)):
+                    for sample in (0, 1):
+                        rows.append({
+                            "size": size, "threads": threads, "backend": backend,
+                            "compiler": compiler, "run_id": f"{size}/{threads}/{backend}",
+                            "kernel_ms": (value + sample) * scale * factor,
+                        })
+        figure = self.plot(rows)
+        small, large, small_second, large_second = figure.axes
+        self.assertEqual(small.get_ylim(), small_second.get_ylim())
+        self.assertEqual(large.get_ylim(), large_second.get_ylim())
+        self.assertAlmostEqual(large.get_ylim()[1] / small.get_ylim()[1], 100)
+        self.assertFalse(small.get_shared_y_axes().joined(small, large))
+        self.assertEqual(
+            small.get_legend_handles_labels()[1],
+            ["CUDA: 1.5 ms", "OpenMP Clang: 2.5 ms"],
+        )
+        for axis, expected in zip(figure.axes, ([1.5, 2.5], [150, 250], [0.75, 1.25], [75, 125])):
+            self.assertEqual([bar.get_height() for bar in axis.patches], expected)
+            self.assertEqual(axis.get_ylim()[0], 0)
+
+    def test_sparse_grid_and_zero_values(self):
+        rows = [
+            {"size": 256, "threads": 128, "backend": "cuda", "compiler": "nvcc",
+             "run_id": "small", "kernel_ms": 0.0},
+            {"size": 1024, "threads": 256, "backend": "cuda", "compiler": "nvcc",
+             "run_id": "large", "kernel_ms": 100.0},
+        ]
+        figure = self.plot(rows)
+        self.assertEqual(len(figure.axes), 4)
+        self.assertEqual(len(figure.axes[0].patches), 1)
+        self.assertEqual(figure.axes[0].patches[0].get_height(), 0)
+        self.assertGreater(figure.axes[0].get_ylim()[1], 0)
+        for axis in (figure.axes[1], figure.axes[2]):
+            self.assertEqual(len(axis.patches), 0)
+            self.assertIn("No data", [text.get_text() for text in axis.texts])
+
+    def test_single_parameter_value_and_thread(self):
+        rows = [
+            {"length": 32, "threads": 128, "backend": "cuda", "compiler": "nvcc",
+             "run_id": "single", "kernel_ms": value}
+            for value in (1.0, 2.0, 30.0)
+        ]
+        figure = self.plot(rows, parameter="length", statistic="median")
+        self.assertEqual(len(figure.axes), 1)
+        self.assertEqual(figure.axes[0].patches[0].get_height(), 2)
+        self.assertEqual(figure.axes[0].get_xlabel(), "Length")
 
 
 @unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
