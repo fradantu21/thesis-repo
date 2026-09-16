@@ -2,7 +2,7 @@ kernel: test_kernel
 backends: [cuda, openmp]
 compilers:
   cuda: [nvcc]
-  openmp: [clang, gcc, nvhpc]
+  openmp: [clang, nvhpc, gcc]
 architectures:
   cuda: sm_80
   openmp: sm_80

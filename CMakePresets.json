@@ -30,7 +30,7 @@
       "inherits": "base",
       "displayName": "Clang OpenMP offload for the local sm_75 GPU",
       "environment": {
-        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-fopenmp-targets=nvptx64-nvidia-cuda;-Xopenmp-target=nvptx64-nvidia-cuda;-march=sm_75"
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-fopenmp-targets=nvptx64-nvidia-cuda;-Xopenmp-target=nvptx64-nvidia-cuda;-march=sm_75"
       },
       "cacheVariables": {
         "BENCH_ENABLE_OPENMP": "ON",
@@ -56,7 +56,7 @@
       "inherits": "base",
       "displayName": "Clang OpenMP offload for NVIDIA A30 sm_80",
       "environment": {
-        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-fopenmp-targets=nvptx64-nvidia-cuda;-Xopenmp-target=nvptx64-nvidia-cuda;-march=sm_80"
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-fopenmp-targets=nvptx64-nvidia-cuda;-Xopenmp-target=nvptx64-nvidia-cuda;-march=sm_80"
       },
       "cacheVariables": {
         "BENCH_ENABLE_OPENMP": "ON",
@@ -69,7 +69,7 @@
       "inherits": "base",
       "displayName": "GCC OpenMP offload for NVIDIA A30 sm_80",
       "environment": {
-        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-foffload=nvptx-none;-foffload-options=nvptx-none=-misa=sm_80"
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-foffload=nvptx-none;-foffload-options=nvptx-none=-misa=sm_80"
       },
       "cacheVariables": {
         "BENCH_ENABLE_OPENMP": "ON",
@@ -82,7 +82,7 @@
       "inherits": "base",
       "displayName": "NVHPC OpenMP offload for NVIDIA A30 sm_80",
       "environment": {
-        "BENCH_FLAGS": "-O3;-DNDEBUG;-mp=gpu;-gpu=cc80"
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-ffp-contract=fast;-mp=gpu;-gpu=cc80"
       },
       "cacheVariables": {
         "BENCH_ENABLE_OPENMP": "ON",
@@ -92,11 +92,29 @@
     }
   ],
   "buildPresets": [
-    { "name": "cuda-sm75", "configurePreset": "cuda-sm75" },
-    { "name": "openmp-clang-sm75", "configurePreset": "openmp-clang-sm75" },
-    { "name": "cuda-sm80", "configurePreset": "cuda-sm80" },
-    { "name": "openmp-clang-sm80", "configurePreset": "openmp-clang-sm80" },
-    { "name": "openmp-gcc-sm80", "configurePreset": "openmp-gcc-sm80" },
-    { "name": "openmp-nvhpc-sm80", "configurePreset": "openmp-nvhpc-sm80" }
+    {
+      "name": "cuda-sm75",
+      "configurePreset": "cuda-sm75"
+    },
+    {
+      "name": "openmp-clang-sm75",
+      "configurePreset": "openmp-clang-sm75"
+    },
+    {
+      "name": "cuda-sm80",
+      "configurePreset": "cuda-sm80"
+    },
+    {
+      "name": "openmp-clang-sm80",
+      "configurePreset": "openmp-clang-sm80"
+    },
+    {
+      "name": "openmp-gcc-sm80",
+      "configurePreset": "openmp-gcc-sm80"
+    },
+    {
+      "name": "openmp-nvhpc-sm80",
+      "configurePreset": "openmp-nvhpc-sm80"
+    }
   ]
 }

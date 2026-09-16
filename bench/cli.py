@@ -9,7 +9,7 @@ from typing import Any
 import yaml
 
 from .executables import discover_executables, select_executable
-from .results import run_experiment
+from .results import experiment_csv_path, run_experiment
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -61,6 +61,11 @@ def _parser() -> argparse.ArgumentParser:
 
     sweep = subparsers.add_parser("sweep", help="run a YAML experiment matrix")
     sweep.add_argument("--config", type=Path, required=True)
+    sweep.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="skip combinations whose destination CSV already exists (contents are not checked)",
+    )
     return parser
 
 
@@ -139,6 +144,19 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
             executable = select_executable(
                 executables, kernel, backend, compiler, architecture
             )
+            if args.skip_existing:
+                csv_path = experiment_csv_path(
+                    executable,
+                    args.results_root,
+                    int(blocks),
+                    int(threads),
+                    samples,
+                    warmups,
+                    parameters,
+                )
+                if csv_path.is_file():
+                    print(f"Skipping existing result: {csv_path}")
+                    continue
             result_paths.append(
                 run_experiment(
                     executable,

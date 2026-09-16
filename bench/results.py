@@ -52,9 +52,19 @@ def _filename_part(value: object) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip("-")
 
 
-def run_experiment(
+def _format_csv(output: str) -> str:
+    formatted = io.StringIO()
+    writer = csv.DictWriter(formatted, fieldnames=CSV_COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    for row in csv.DictReader(io.StringIO(output)):
+        for column in CSV_COLUMNS[4:]:
+            row[column] = f"{float(row[column]):.6f}"
+        writer.writerow(row)
+    return formatted.getvalue()
+
+
+def experiment_csv_path(
     executable: BenchmarkExecutable,
-    project_root: Path,
     results_root: Path,
     blocks: int,
     threads: int,
@@ -62,6 +72,7 @@ def run_experiment(
     warmups: int,
     kernel_parameters: dict[str, str],
 ) -> Path:
+    """Return the exact result destination without creating directories."""
     architecture = executable.metadata["gpu_architecture"].replace("_", "")
     implementation = f"{executable.metadata['backend']}-{executable.compiler_tag}"
     result_dir = (
@@ -70,8 +81,6 @@ def run_experiment(
         / executable.metadata["kernel"]
         / implementation
     )
-    result_dir.mkdir(parents=True, exist_ok=True)
-
     parameter_part = "+".join(
         f"{_filename_part(key)}-{_filename_part(value)}"
         for key, value in sorted(kernel_parameters.items())
@@ -83,7 +92,23 @@ def run_experiment(
         f"s{samples}",
         f"w{warmups}",
     ]
-    csv_path = result_dir / ("_".join(name_parts) + ".csv")
+    return result_dir / ("_".join(name_parts) + ".csv")
+
+
+def run_experiment(
+    executable: BenchmarkExecutable,
+    project_root: Path,
+    results_root: Path,
+    blocks: int,
+    threads: int,
+    samples: int,
+    warmups: int,
+    kernel_parameters: dict[str, str],
+) -> Path:
+    csv_path = experiment_csv_path(
+        executable, results_root, blocks, threads, samples, warmups, kernel_parameters
+    )
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
 
     command = [
         str(executable.path),
@@ -121,5 +146,5 @@ def run_experiment(
         executable.metadata["kernel"],
         executable.metadata["backend"],
     )
-    csv_path.write_text(process.stdout, encoding="utf-8")
+    csv_path.write_text(_format_csv(process.stdout), encoding="utf-8")
     return csv_path

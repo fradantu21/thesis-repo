@@ -83,6 +83,20 @@ python3 -m bench sweep --config configs/test_kernel_a30.yaml
 python3 -m bench sweep --config configs/transfer_kernel_a30.yaml
 ```
 
+Use `--skip-existing` to run only combinations whose destination CSV is missing:
+
+```bash
+python3 -m bench sweep \
+  --config configs/naive_gemm_collapse_a30.yaml \
+  --skip-existing
+```
+
+The check uses the exact result path, including architecture, kernel, backend,
+compiler version, kernel parameters, blocks, threads, samples, and warmups.
+It checks for an existing file only; CSV contents are not revalidated.
+Skipped combinations print `Skipping existing result: <path>`.
+To use another destination, pass `--results-root /path/to/results` before `sweep`.
+
 Install the optional command name in a virtual environment with:
 
 ```bash
@@ -99,6 +113,10 @@ Each configuration is stored as one CSV under:
 results/raw/<architecture>/<kernel>/<backend>-<compiler>/
   <kernel-parameters>_bN_tN_sN_wN.csv
 ```
+
+All four timing columns use fixed-point notation with exactly six decimal
+places, including trailing zeros (for example, `2.500000` and `0.000000`).
+Timings are in milliseconds; the sample index is an integer.
 
 The compact filename controls are `b` for blocks/teams, `t` for threads, `s`
 for samples, and `w` for warmups. For example:
@@ -118,8 +136,8 @@ execution time directly on the device.
 With `--warmups 0`, no preliminary OpenMP target region or data transfer
 executes before sample zero.
 
-Running the same configuration again replaces that CSV. Failed runs print an
-error and do not create a result file.
+Running the same configuration again replaces that CSV unless the sweep uses
+`--skip-existing`. Failed runs print an error and do not create a result file.
 
 ## Plot results
 
