@@ -1,0 +1,11 @@
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+transfer_kernel,openmp,true,0,0.000000,2446.906250,3380.619385,0.002615
+transfer_kernel,openmp,true,1,0.000000,2873.068359,3562.761230,0.001693
+transfer_kernel,openmp,true,2,0.000000,2785.123291,3555.877441,0.001743
+transfer_kernel,openmp,true,3,0.000000,2866.477539,3563.626709,0.001703
+transfer_kernel,openmp,true,4,0.000000,2779.680908,3561.509277,0.001753
+transfer_kernel,openmp,true,5,0.000000,2859.572266,3561.298828,0.001693
+transfer_kernel,openmp,true,6,0.000000,2784.446533,3559.371582,0.001583
+transfer_kernel,openmp,true,7,0.000000,2866.882568,3559.076904,0.001933
+transfer_kernel,openmp,true,8,0.000000,2786.020752,3650.214111,0.001513
+transfer_kernel,openmp,true,9,0.000000,2695.478516,3648.266357,0.001623
