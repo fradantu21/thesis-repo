@@ -65,6 +65,19 @@
       }
     },
     {
+      "name": "openmp-clang22-sm80",
+      "inherits": "base",
+      "displayName": "Local LLVM Clang 22 OpenMP offload for NVIDIA A30 sm_80",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-fopenmp-targets=nvptx64-nvidia-cuda;-Xopenmp-target=nvptx64-nvidia-cuda;-march=sm_80;-L$penv{HOME}/llvm-project/build/runtimes/runtimes-bins/openmp/runtime/src;-L$penv{HOME}/llvm-project/build/lib;-L$penv{HOME}/llvm-project/build/lib/x86_64-unknown-linux-gnu;-Wl,--disable-new-dtags;-Wl,-rpath,$penv{HOME}/llvm-project/build/runtimes/runtimes-bins/openmp/runtime/src;-Wl,-rpath,$penv{HOME}/llvm-project/build/lib;-Wl,-rpath,$penv{HOME}/llvm-project/build/lib/x86_64-unknown-linux-gnu"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "$penv{HOME}/llvm-project/build/bin/clang++"
+      }
+    },
+    {
       "name": "openmp-gcc-sm80",
       "inherits": "base",
       "displayName": "GCC OpenMP offload for NVIDIA A30 sm_80",
@@ -118,6 +131,10 @@
     }
   ],
   "buildPresets": [
+    {
+      "name": "openmp-clang22-sm80",
+      "configurePreset": "openmp-clang22-sm80"
+    },
     {
       "name": "cuda-sm75",
       "configurePreset": "cuda-sm75"

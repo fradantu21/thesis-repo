@@ -31,6 +31,9 @@ cmake --build --preset cuda-sm80
 cmake --preset openmp-clang-sm80
 cmake --build --preset openmp-clang-sm80
 
+cmake --preset openmp-clang22-sm80
+cmake --build --preset openmp-clang22-sm80
+
 cmake --preset openmp-gcc-sm80
 cmake --build --preset openmp-gcc-sm80
 
@@ -49,6 +52,16 @@ compiler paths, so both builds can remain configured at the same time.
 
 The A30 Clang preset uses `clang++-14` and explicit NVPTX OpenMP offload flags.
 The compiler must have its matching `libomp` and `libomptarget` runtime installed.
+
+The `openmp-clang22-sm80` preset uses `~/llvm-project/build/bin/clang++`
+and a separate `build/openmp-clang22-sm80` directory. Its explicit library
+search paths and embedded DT_RPATH point to `~/llvm-project/build/lib` and
+`~/llvm-project/build/lib/x86_64-unknown-linux-gnu`, plus
+`~/llvm-project/build/runtimes/runtimes-bins/openmp/runtime/src` for `libomp.so`,
+keeping the local LLVM
+OpenMP libraries with these executables. No global `LD_LIBRARY_PATH` is needed.
+The home directory is expanded using `$penv{HOME}` in the preset. Executable
+names and benchmark metadata use the compiler's detected version.
 
 If a compiler is not on `PATH`, override it at configuration time, for example:
 

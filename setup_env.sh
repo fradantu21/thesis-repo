@@ -4,3 +4,6 @@ alias gcc14=/usr/local/gcc-14.2.1/bin/gcc
 alias g++14=/usr/local/gcc-14.2.1/bin/g++
 alias gcc16=/usr/local/gcc-16.2.0/bin/gcc
 alias g++16=/usr/local/gcc-16.2.0/bin/g++
+
+alias clang22="$HOME/llvm-project/build/bin/clang"
+alias clang++22="$HOME/llvm-project/build/bin/clang++"
