@@ -2,7 +2,7 @@ kernel: naive_gemm
 backends: [cuda, openmp]
 compilers:
   cuda: [nvcc]
-  openmp: [clang, nvhpc, gcc]
+  openmp: [clang, nvhpc, gcc-16.2.0]
 architectures:
   cuda: sm_80
   openmp: sm_80

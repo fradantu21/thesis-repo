@@ -1,0 +1,12 @@
+kernel: naive_gemm
+backends: [openmp]
+compilers:
+  openmp: [gcc-14.2.1, gcc-16.2.0]
+architectures:
+  openmp: sm_80
+parameters:
+  size: [256, 512, 1024, 2048]
+blocks: [56]
+threads: [64, 128, 256]
+samples: 100
+warmups: 10

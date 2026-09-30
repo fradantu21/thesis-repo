@@ -34,6 +34,31 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
   set_target_properties(${target} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
     OUTPUT_NAME "${kernel}__${backend}__${compiler_tag}__sm${BENCH_GPU_ARCH}")
+
+  if(backend STREQUAL "openmp" AND compiler_id STREQUAL "GNU")
+    set(runtime_dirs)
+    foreach(library IN ITEMS libstdc++.so libgomp.so libgcc_s.so.1
+        libgomp-plugin-nvptx.so)
+      execute_process(
+        COMMAND "${compiler_path}" "-print-file-name=${library}"
+        RESULT_VARIABLE lookup_status
+        OUTPUT_VARIABLE library_path
+        OUTPUT_STRIP_TRAILING_WHITESPACE)
+      if(NOT lookup_status EQUAL 0 OR NOT IS_ABSOLUTE "${library_path}"
+          OR NOT EXISTS "${library_path}")
+        message(FATAL_ERROR
+          "Could not locate ${library} for ${target} using ${compiler_path}: ${library_path}")
+      endif()
+      get_filename_component(runtime_dir "${library_path}" DIRECTORY)
+      get_filename_component(runtime_dir "${runtime_dir}" REALPATH)
+      list(APPEND runtime_dirs "${runtime_dir}")
+    endforeach()
+    list(REMOVE_DUPLICATES runtime_dirs)
+    set_target_properties(${target} PROPERTIES BUILD_RPATH "${runtime_dirs}")
+    # libgomp loads its NVPTX plugin with dlopen. DT_RPATH also applies to that
+    # indirect lookup and takes precedence over a conflicting LD_LIBRARY_PATH.
+    target_link_options(${target} PRIVATE "-Wl,--disable-new-dtags")
+  endif()
 endfunction()
 
 function(add_benchmark_kernel)

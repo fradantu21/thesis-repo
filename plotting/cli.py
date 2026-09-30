@@ -30,7 +30,7 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Plot benchmark timing results")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    def add_common(subparser: argparse.ArgumentParser) -> None:
+    def add_common(subparser: argparse.ArgumentParser, comparison: bool = False) -> None:
         subparser.add_argument("--input", type=Path, default=Path("results/raw"))
         subparser.add_argument("--output", type=Path, default=Path("results/plots"))
         subparser.add_argument(
@@ -41,8 +41,11 @@ def _parser() -> argparse.ArgumentParser:
         )
         subparser.add_argument("--kernel", action="append")
         subparser.add_argument("--backend", action="append")
-        subparser.add_argument("--compiler", action="append")
-        subparser.add_argument("--compiler-tag", action="append")
+        subparser.add_argument("--compiler", action="append", required=comparison)
+        if comparison:
+            subparser.set_defaults(compiler_tag=None)
+        else:
+            subparser.add_argument("--compiler-tag", action="append")
         subparser.add_argument("--architecture", action="append")
         subparser.add_argument("--size", action="append", type=int)
         subparser.add_argument("--blocks", action="append", type=int)
@@ -60,20 +63,27 @@ def _parser() -> argparse.ArgumentParser:
         subparser.add_argument("--format", choices=["png", "pdf", "svg"], default="png")
         subparser.add_argument("--show", action="store_true")
 
-    summary = subparsers.add_parser("summary", help="Plot run comparisons")
-    add_common(summary)
-    selection = summary.add_mutually_exclusive_group()
-    selection.add_argument("--trim-percent", type=float, default=0.0)
-    selection.add_argument(
-        "--q1q3",
-        action="store_true",
-        help="use only values between each run's Q1 and Q3, inclusive",
-    )
-    summary.add_argument(
-        "--x-parameter",
-        help="kernel parameter for the x-axis (default: size or the only parameter)",
-    )
-    summary.add_argument("--stat", choices=["median", "mean"], default="mean")
+    for command, help_text in (
+        ("summary", "Plot run comparisons"),
+        ("compare-versions", "Compare versions of one compiler side by side"),
+    ):
+        summary = subparsers.add_parser(command, help=help_text)
+        comparison = command == "compare-versions"
+        add_common(summary, comparison=comparison)
+        if comparison:
+            summary.add_argument("--versions", nargs="+", required=True,
+                                 help="at least two exact compiler versions, in bar order")
+        selection = summary.add_mutually_exclusive_group()
+        selection.add_argument("--trim-percent", type=float, default=0.0)
+        selection.add_argument(
+            "--q1q3", action="store_true",
+            help="use only values between each run's Q1 and Q3, inclusive",
+        )
+        summary.add_argument(
+            "--x-parameter",
+            help="kernel parameter for the x-axis (default: size or the only parameter)",
+        )
+        summary.add_argument("--stat", choices=["median", "mean"], default="mean")
 
     trace = subparsers.add_parser("trace", help="Plot every sample in run order")
     add_common(trace)
@@ -118,6 +128,17 @@ def _filter_results(results: pd.DataFrame, args: argparse.Namespace) -> pd.DataF
     if filtered.empty:
         raise ValueError("No samples match the requested filters")
     return filtered
+
+
+def _filter_versions(results: pd.DataFrame, versions: list[str]) -> pd.DataFrame:
+    available = set(results["compiler_version"])
+    missing = [version for version in versions if version not in available]
+    if missing:
+        raise ValueError(
+            f"No matching data for compiler version(s): {', '.join(missing)}; "
+            f"available versions: {', '.join(sorted(available))}"
+        )
+    return results[results["compiler_version"].isin(versions)]
 
 
 def _file_part(value: object) -> str:
@@ -197,6 +218,7 @@ def _render_summaries(
     summary_plot: object,
     pyplot: object,
 ) -> list[object]:
+    comparison = args.command == "compare-versions"
     if args.q1q3:
         reduction = "q1q3"
     elif args.trim_percent:
@@ -208,12 +230,13 @@ def _render_summaries(
         kernel_results = results[results["kernel"] == kernel]
         x_parameter = _select_x_parameter(kernel_results, args.x_parameter)
         parameters = kernel_parameter_columns(kernel_results)
-        configurations = kernel_results.groupby(
-            PLOT_CONFIGURATION_COLUMNS, sort=True, dropna=False
-        )
+        configuration_columns = [*PLOT_CONFIGURATION_COLUMNS]
+        if comparison:
+            configuration_columns.append("backend")
+        configurations = kernel_results.groupby(configuration_columns, sort=True, dropna=False)
         for values, configuration_results in configurations:
-            configuration = dict(zip(PLOT_CONFIGURATION_COLUMNS, values))
-            compilers = _compiler_signature(configuration_results)
+            configuration = dict(zip(configuration_columns, values))
+            compilers = _compiler_signature(results if comparison else configuration_results)
             parameter_parts = [
                 f"x-{x_parameter}-{_joined_values(configuration_results[x_parameter])}"
             ]
@@ -228,9 +251,12 @@ def _render_summaries(
                 f"s{configuration['samples']}",
                 f"w{configuration['warmups']}",
             ]
+            if comparison:
+                control_parts.insert(0, f"backend-{_file_part(configuration['backend'])}")
+            plot_type = "compare-versions" if comparison else "summary"
             plot_name = "_".join(
                 [
-                    f"summary-{reduction}-{args.stat}",
+                    f"{plot_type}-{reduction}-{args.stat}",
                     compilers,
                     *parameter_parts,
                     *control_parts,
@@ -250,6 +276,11 @@ def _render_summaries(
                     metric_results = trim_farthest_from_median(
                         configuration_results, metric, args.trim_percent
                     )
+                comparison_options = (
+                    {"comparison_versions": args.versions,
+                     "reference_results": configuration_results}
+                    if comparison else {}
+                )
                 figure = summary_plot(
                     metric_results,
                     kernel,
@@ -259,6 +290,7 @@ def _render_summaries(
                     args.stat,
                     args.trim_percent,
                     args.q1q3,
+                    **comparison_options,
                 )
                 _save_figure(
                     figure,
@@ -324,6 +356,11 @@ def _render_traces(
 def main(argv: list[str] | None = None) -> None:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "compare-versions":
+            if len(args.compiler) != 1:
+                raise ValueError("compare-versions requires exactly one compiler family")
+            if len(args.versions) < 2 or len(set(args.versions)) != len(args.versions):
+                raise ValueError("--versions requires at least two distinct compiler versions")
         if not args.show:
             import matplotlib
 
@@ -333,8 +370,10 @@ def main(argv: list[str] | None = None) -> None:
         from .plots import summary_plot, trace_plot
 
         results = _filter_results(load_results(args.input), args)
+        if args.command == "compare-versions":
+            results = _filter_versions(results, args.versions)
         args.output.mkdir(parents=True, exist_ok=True)
-        if args.command == "summary":
+        if args.command in {"summary", "compare-versions"}:
             figures = _render_summaries(
                 results, args, summary_plot, plt
             )

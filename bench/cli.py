@@ -155,20 +155,20 @@ def _run_sweep(args: argparse.Namespace) -> list[Path]:
                     parameters,
                 )
                 if csv_path.is_file():
-                    print(f"Skipping existing result: {csv_path}")
+                    print(f"Skipping existing result: {csv_path}", flush=True)
                     continue
-            result_paths.append(
-                run_experiment(
-                    executable,
-                    PROJECT_ROOT,
-                    args.results_root,
-                    int(blocks),
-                    int(threads),
-                    samples,
-                    warmups,
-                    parameters,
-                )
+            path = run_experiment(
+                executable,
+                PROJECT_ROOT,
+                args.results_root,
+                int(blocks),
+                int(threads),
+                samples,
+                warmups,
+                parameters,
             )
+            result_paths.append(path)
+            print(f"Results saved to {path}", flush=True)
     return result_paths
 
 
@@ -197,8 +197,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if extra:
             parser.error(f"unrecognized arguments: {' '.join(extra)}")
-        for path in _run_sweep(args):
-            print(f"Results saved to {path}")
+        _run_sweep(args)
         return 0
     except (ValueError, KeyError, OSError, RuntimeError, yaml.YAMLError) as error:
         print(f"error: {error}", file=sys.stderr)

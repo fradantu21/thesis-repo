@@ -124,7 +124,134 @@ class SummaryScaleTests(unittest.TestCase):
         figure = self.plot(rows, parameter="length", statistic="median")
         self.assertEqual(len(figure.axes), 1)
         self.assertEqual(figure.axes[0].patches[0].get_height(), 2)
-        self.assertEqual(figure.axes[0].get_xlabel(), "Length")
+        self.assertEqual(figure.axes[0].get_title(), "Length = 32")
+
+    def test_labels_each_thread_row_and_size_column_once(self):
+        rows = [
+            {"size": size, "threads": threads, "backend": "cuda", "compiler": "nvcc",
+             "run_id": f"{size}/{threads}", "kernel_ms": 1.0}
+            for threads in (128, 256) for size in (256, 1024)
+        ]
+        figure = self.plot(rows)
+        self.assertEqual([axis.get_title() for axis in figure.axes],
+                         ["Size = 256", "Size = 1,024", "", ""])
+        labels = [text.get_text() for axis in figure.axes for text in axis.texts]
+        self.assertEqual(labels.count("128 threads"), 1)
+        self.assertEqual(labels.count("256 threads"), 1)
+
+
+@unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")
+class CompilerVersionPlotTests(unittest.TestCase):
+    def rows(self, compiler="gcc", backend="openmp"):
+        return [
+            {"size": 256, "threads": 128, "backend": backend, "compiler": compiler,
+             "compiler_version": version, "run_id": f"{compiler}/{version}",
+             "kernel_ms": value}
+            for version, value in (("14.2.1", 2.0), ("16.2.0", 4.0))
+        ]
+
+    def plot(self, rows, versions=None, reference=None):
+        import matplotlib.pyplot as plt
+
+        figure = summary_plot(
+            pd.DataFrame(rows), "test_kernel", {"architecture": "sm80"},
+            "size", "kernel_ms", "mean", 0,
+            comparison_versions=versions or ["14.2.1", "16.2.0"],
+            reference_results=pd.DataFrame(reference) if reference is not None else None,
+        )
+        self.addCleanup(plt.close, figure)
+        return figure
+
+    def test_versions_have_separate_values_colors_and_requested_order(self):
+        for compiler, backend in (("gcc", "openmp"), ("clang", "openmp"),
+                                  ("nvhpc", "openmp"), ("nvcc", "cuda")):
+            with self.subTest(compiler=compiler):
+                figure = self.plot(self.rows(compiler, backend), ["16.2.0", "14.2.1"])
+                axis = figure.axes[0]
+                self.assertEqual([bar.get_height() for bar in axis.patches], [4.0, 2.0])
+                self.assertNotEqual(axis.patches[0].get_facecolor(), axis.patches[1].get_facecolor())
+                labels = axis.get_legend_handles_labels()[1]
+                self.assertIn("16.2.0: 4 ms", labels[0])
+                self.assertIn("14.2.1: 2 ms", labels[1])
+
+    def test_missing_filtered_version_is_a_gap_with_no_data_label(self):
+        reference = self.rows()
+        figure = self.plot(reference[:1], reference=reference)
+        axis = figure.axes[0]
+        self.assertEqual(len(axis.patches), 1)
+        self.assertLess(axis.patches[0].get_x(), 0)
+        self.assertIn("OpenMP GCC 16.2.0: no data",
+                      [text.get_text() for text in axis.get_legend().get_texts()])
+
+    def test_q1_q3_selection_remains_independent_per_version(self):
+        rows = []
+        for reference, offset in zip(self.rows(), (0, 10)):
+            rows.extend({**reference, "kernel_ms": value + offset} for value in range(8))
+        source = pd.DataFrame(rows)
+        retained = retain_q1_q3(source, "kernel_ms")
+        figure = self.plot(retained.to_dict("records"), reference=rows)
+        self.assertEqual([bar.get_height() for bar in figure.axes[0].patches], [3.5, 13.5])
+
+    def test_zero_timings_have_positive_axis_range(self):
+        rows = self.rows()
+        for row in rows:
+            row["kernel_ms"] = 0.0
+        figure = self.plot(rows)
+        self.assertEqual([bar.get_height() for bar in figure.axes[0].patches], [0.0, 0.0])
+        self.assertEqual(figure.axes[0].get_ylim(), (0.0, 1.0))
+
+    def test_rejects_duplicate_runs_for_same_version_even_if_filtered_out(self):
+        rows = self.rows()
+        rows.append({**rows[0], "run_id": "duplicate.csv"})
+        with self.assertRaisesRegex(ValueError, "Multiple runs map"):
+            self.plot(rows[1:2], reference=rows)
+
+    def test_cli_creates_comparison_metrics_without_summary_files(self):
+        for compiler, backend in (("gcc", "openmp"), ("nvcc", "cuda")):
+            with self.subTest(compiler=compiler), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                raw, output = root / "raw", root / "plots"
+                write_result(raw, backend, f"{compiler}-14.2.1", list(range(8)))
+                write_result(raw, backend, f"{compiler}-16.2.0", list(range(10, 18)))
+                main(["compare-versions", "--input", str(raw), "--output", str(output),
+                      "--compiler", compiler, "--versions", "14.2.1", "16.2.0", "--q1q3"])
+                paths = list(output.rglob("*.png"))
+                self.assertEqual(len(paths), 4)
+                self.assertTrue(all(path.parent.name.startswith("compare-versions-q1q3-mean_")
+                                    for path in paths))
+                self.assertTrue(all("14.2.1" in path.parent.name and "16.2.0" in path.parent.name
+                                    for path in paths))
+
+    def test_cli_reports_missing_version(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_result(root / "raw", "openmp", "gcc-14.2.1", [1.0, 2.0])
+            with self.assertRaisesRegex(SystemExit, "No matching data.*16.2.0"):
+                main(["compare-versions", "--input", str(root / "raw"),
+                      "--output", str(root / "plots"), "--compiler", "gcc",
+                      "--versions", "14.2.1", "16.2.0"])
+            self.assertFalse((root / "plots").exists())
+
+    def test_cli_keeps_backends_in_separate_figures(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for backend in ("cuda", "openmp"):
+                for version in ("14.2.1", "16.2.0"):
+                    write_result(root / "raw", backend, f"gcc-{version}", [1.0, 2.0])
+            main(["compare-versions", "--input", str(root / "raw"),
+                  "--output", str(root / "plots"), "--compiler", "gcc",
+                  "--versions", "14.2.1", "16.2.0", "--metric", "kernel_ms"])
+            paths = list((root / "plots").rglob("*.png"))
+            self.assertEqual(len(paths), 2)
+            self.assertTrue(any("backend-cuda" in path.parent.name for path in paths))
+            self.assertTrue(any("backend-openmp" in path.parent.name for path in paths))
+
+    def test_cli_requires_one_family_and_distinct_versions(self):
+        for extra in (["--versions", "14.2.1"],
+                      ["--versions", "14.2.1", "14.2.1"],
+                      ["--versions", "14.2.1", "16.2.0", "--compiler", "clang"]):
+            with self.subTest(extra=extra), self.assertRaises(SystemExit):
+                main(["compare-versions", "--compiler", "gcc", *extra])
 
 
 @unittest.skipUnless(PLOTTING_AVAILABLE, "plotting dependencies are not installed")

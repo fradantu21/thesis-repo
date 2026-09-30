@@ -34,9 +34,18 @@ cmake --build --preset openmp-clang-sm80
 cmake --preset openmp-gcc-sm80
 cmake --build --preset openmp-gcc-sm80
 
+cmake --preset openmp-gcc14-sm80
+cmake --build --preset openmp-gcc14-sm80
+
+cmake --preset openmp-gcc16-sm80
+cmake --build --preset openmp-gcc16-sm80
+
 cmake --preset openmp-nvhpc-sm80
 cmake --build --preset openmp-nvhpc-sm80
 ```
+
+The GCC 14 and GCC 16 presets use separate build directories and explicit
+compiler paths, so both builds can remain configured at the same time.
 
 The A30 Clang preset uses `clang++-14` and explicit NVPTX OpenMP offload flags.
 The compiler must have its matching `libomp` and `libomptarget` runtime installed.
@@ -69,6 +78,9 @@ python3 -m bench run \
 Kernel-specific options can use either `--key value` or `--param key=value`.
 The launcher rejects ambiguous executable selections.
 
+Executable discovery prints a warning with the executable path and error if
+`--describe` fails, including missing-library errors from the runtime loader.
+
 The Python launcher runs every OpenMP executable with
 `OMP_TARGET_OFFLOAD=MANDATORY`. If target offload is unavailable, the OpenMP
 runtime terminates the benchmark, Python reports the failure, and no result CSV
@@ -81,6 +93,10 @@ Run a matrix from YAML:
 python3 -m bench sweep --config configs/test_kernel_a30.yaml
 
 python3 -m bench sweep --config configs/transfer_kernel_a30.yaml
+
+python3 -m bench sweep \
+  --config configs/naive_gemm_gcc_56x64_a30.yaml \
+  --skip-existing
 ```
 
 Use `--skip-existing` to run only combinations whose destination CSV is missing:
@@ -133,6 +149,11 @@ results/raw/sm80/naive_gemm/openmp-clang-14.0.0/
 backends. This is because openmp doesn't have a direct way to measure
 execution time directly on the device.
 
+Both GEMM variants use the same fixed, varied input patterns for CUDA and
+OpenMP. Their existing `validate()` functions check every final output against
+a reference value with floating-point tolerance, outside the timed sections.
+Rebuild the executables to use these inputs; existing CSVs keep their old data.
+
 With `--warmups 0`, no preliminary OpenMP target region or data transfer
 executes before sample zero.
 
@@ -140,6 +161,9 @@ Running the same configuration again replaces that CSV unless the sweep uses
 `--skip-existing`. Failed runs print an error and do not create a result file.
 
 ## Plot results
+
+Summary and trace legends include the compiler version, for example
+`OpenMP GCC 16.2.0`. Implementation colors and plot layouts are retained.
 
 The `--input` directory is the raw-results root (`results/raw` by default).
 Plotting reads the architecture-first layout documented above, including compact
@@ -182,7 +206,8 @@ combined: their names are included in plot titles and output directories. Pass
 Each logical plot configuration has one directory containing its metric files:
 
 Summary figures use columns for input sizes (or the selected x-axis parameter)
-and rows for thread counts. Each size column has its own y-axis scale, shared
+and rows for thread counts. Each size is labeled once at the top, and each
+thread count once on the left. Each size column has its own y-axis scale, shared
 across its thread rows. Axes start at zero and show actual milliseconds; compare
 the labeled values rather than bar heights across different size columns.
 Missing size/thread combinations are labeled `No data`.
@@ -213,6 +238,32 @@ prevents results from incompatible run configurations from being pooled into
 one bar. Use
 `--architecture`, `--blocks`, `--samples`, or `--warmups` to select specific
 configurations.
+
+### Compare compiler versions
+
+Compare two or more exact versions of one compiler family with:
+
+```bash
+python3 -m plotting compare-versions \
+  --kernel naive_gemm \
+  --compiler gcc \
+  --versions 14.2.1 16.2.0 \
+  --q1q3
+```
+
+This also works with `clang`, `nvhpc`, and `nvcc`. Each version gets its own bar
+and a shade of the compiler's color, in the order passed to `--versions`.
+Legends show the versions and timing values. Missing measurements leave gaps
+with `no data` legend entries; a version missing from all selected data is an
+error. Duplicate runs for the same version and plot point are still rejected.
+
+The command accepts the summary filters, `--metric`, `--stat`, `--x-parameter`,
+and either `--q1q3` or `--trim-percent`. Statistics are calculated independently
+for each source CSV. Backends and incompatible run configurations are kept in
+separate figures. Output directories start with `compare-versions` and include
+the backend and compiler tags. There is still one image per metric and
+configuration, containing all thread rows; no separate images per version are
+created. Ordinary `summary` and `trace` commands retain their version filtering.
 
 ### Sample traces
 

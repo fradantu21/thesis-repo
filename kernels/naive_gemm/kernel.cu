@@ -4,7 +4,9 @@
 
 #include <cuda_runtime.h>
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstddef>
 #include <limits>
 #include <stdexcept>
@@ -86,9 +88,11 @@ public:
     h_C = new float[element_count];
 
     for (std::size_t i = 0; i < element_count; ++i) {
-      h_A[i] = 1.0f;
-      h_B[i] = 1.0f;
-      h_C[i] = 0.0f;
+      const std::size_t row = i / size;
+      const std::size_t column = i % size;
+      h_A[i] = static_cast<float>((row % 7 + 1) * (column % 5 + 1)) / 16.0f;
+      h_B[i] = static_cast<float>((row % 11 + 1) * (column % 13 + 1)) / 16.0f;
+      h_C[i] = std::numeric_limits<float>::quiet_NaN();
     }
   }
 
@@ -125,8 +129,10 @@ public:
     start = clock::now();
     check_cuda(cudaMemcpy(d_A, h_A, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(A, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(A host-to-device)");
     check_cuda(cudaMemcpy(d_B, h_B, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(B, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(B host-to-device)");
     end = clock::now();
     result.kernel_HtoD.push_back(elapsed_ms(start, end));
 
@@ -140,6 +146,7 @@ public:
     start = clock::now();
     check_cuda(cudaMemcpy(h_C, d_C, bytes, cudaMemcpyDeviceToHost),
                "cudaMemcpy(C, device-to-host)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(C device-to-host)");
     end = clock::now();
     result.kernel_DtoH.push_back(elapsed_ms(start, end));
 
@@ -147,9 +154,19 @@ public:
   }
 
   bool validate() override {
-    const float expected = static_cast<float>(size);
+    // These input patterns factor into row/column terms and a shared inner sum.
+    double inner_sum = 0.0;
+    for (std::size_t k = 0; k < size; ++k)
+      inner_sum += static_cast<double>((k % 5 + 1) * (k % 11 + 1));
+
     for (std::size_t i = 0; i < element_count; ++i) {
-      if (h_C[i] != expected)
+      const std::size_t row = i / size;
+      const std::size_t column = i % size;
+      const double expected =
+          static_cast<double>((row % 7 + 1) * (column % 13 + 1)) * inner_sum / 256.0;
+      const double actual = h_C[i];
+      const double tolerance = 1e-5 * std::max(1.0, std::abs(expected));
+      if (!std::isfinite(actual) || std::abs(actual - expected) > tolerance)
         return false;
     }
     return true;

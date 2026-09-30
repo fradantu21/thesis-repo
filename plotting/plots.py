@@ -5,7 +5,9 @@ from numbers import Integral
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.axes import Axes
+from matplotlib.colors import to_rgb
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 
 from .data import add_implementation_columns
 
@@ -33,6 +35,20 @@ def _color(key: str) -> str:
     return IMPLEMENTATION_COLORS.get(key, UNKNOWN_COLOR)
 
 
+def _legend_label(key: str, results: pd.DataFrame) -> str:
+    label = _label(key)
+    if "compiler_version" in results:
+        versions = results["compiler_version"].dropna().astype(str)
+    elif "compiler_tag" in results:
+        versions = results["compiler_tag"].dropna().astype(str).map(
+            lambda tag: tag.partition("-")[2]
+        )
+    else:
+        return label
+    versions = sorted(version for version in versions.unique() if version)
+    return f"{label} {', '.join(versions)}" if versions else label
+
+
 def _finish(
     figure: Figure, axes: list[Axes], title: str, ylabel: str | None = None
 ) -> Figure:
@@ -54,12 +70,22 @@ def summary_plot(
     statistic: str,
     trim_percent: float,
     q1q3: bool = False,
+    comparison_versions: list[str] | None = None,
+    reference_results: pd.DataFrame | None = None,
 ) -> Figure:
-    if results.empty:
+    reference = results if reference_results is None else reference_results
+    if reference.empty:
         raise ValueError(f"Cannot plot an empty summary for {kernel}")
     labeled = add_implementation_columns(results)
-    group_columns = ["threads", x_parameter, "implementation"]
-    run_counts = labeled.groupby(group_columns, sort=True)["run_id"].nunique()
+    reference = add_implementation_columns(reference)
+    if comparison_versions:
+        if len(comparison_versions) < 2 or len(set(comparison_versions)) != len(comparison_versions):
+            raise ValueError("Comparison requires at least two distinct compiler versions")
+        if reference["implementation"].nunique() != 1 or reference["backend"].nunique() != 1:
+            raise ValueError("Compare one compiler family and backend per figure")
+    series_column = "compiler_version" if comparison_versions else "implementation"
+    group_columns = ["threads", x_parameter, series_column]
+    run_counts = reference.groupby(group_columns, sort=True)["run_id"].nunique()
     duplicates = run_counts[run_counts > 1]
     if not duplicates.empty:
         points = ", ".join(str(point) for point in duplicates.index.tolist())
@@ -76,43 +102,74 @@ def summary_plot(
         raise ValueError(f"Unknown summary statistic: {statistic}")
     summary = summary.reset_index()
 
-    threads = sorted(int(value) for value in summary["threads"].unique())
-    x_values = sorted(summary[x_parameter].unique())
-    implementations = sorted(summary["implementation"].unique())
+    threads = sorted(int(value) for value in reference["threads"].unique())
+    x_values = sorted(reference[x_parameter].unique())
+    series_keys = comparison_versions or sorted(reference["implementation"].unique())
+    if comparison_versions:
+        family = reference["implementation"].iloc[0]
+        base_color = to_rgb(_color(family))
+        series_colors = {
+            version: tuple(channel + (1 - channel) * 0.5 * index / (len(series_keys) - 1)
+                           for channel in base_color)
+            for index, version in enumerate(series_keys)
+        }
+        series_labels = {version: f"{_label(family)} {version}" for version in series_keys}
+    else:
+        series_colors = {key: _color(key) for key in series_keys}
     figure, grid = plt.subplots(
         len(threads), len(x_values),
         figsize=(max(6.5, 4.5 * len(x_values)), 3.8 * len(threads) + 1),
         squeeze=False, sharey="col",
     )
-    bar_width = 0.8 / len(implementations)
+    bar_width = 0.8 / len(series_keys)
     for column, x_value in enumerate(x_values):
         size_results = summary[summary[x_parameter] == x_value]
-        maximum = float(size_results["value"].max())
+        maximum = float(size_results["value"].max()) if not size_results.empty else 0.0
         upper_limit = maximum * 1.15 if maximum > 0 else 1.0
         x_label = f"{int(x_value):,}" if isinstance(x_value, Integral) else str(x_value)
         for row, thread_count in enumerate(threads):
             axis = grid[row, column]
             panel = size_results[size_results["threads"] == thread_count]
-            for index, implementation in enumerate(implementations):
-                values = panel.loc[panel["implementation"] == implementation, "value"]
+            handles = []
+            for index, key in enumerate(series_keys):
+                values = panel.loc[panel[series_column] == key, "value"]
+                if comparison_versions:
+                    label = series_labels[key]
+                else:
+                    if values.empty:
+                        continue
+                    source = reference[
+                        (reference["threads"] == thread_count)
+                        & (reference[x_parameter] == x_value)
+                        & (reference[series_column] == key)
+                    ]
+                    label = _legend_label(key, source)
                 if values.empty:
+                    handles.append(Patch(facecolor=series_colors[key], label=f"{label}: no data"))
                     continue
                 position = -0.4 + bar_width / 2 + index * bar_width
-                axis.bar(
+                bars = axis.bar(
                     position, float(values.iloc[0]), width=bar_width,
-                    color=_color(implementation),
-                    label=f"{_label(implementation)}: {float(values.iloc[0]):.6g} ms",
+                    color=series_colors[key],
+                    label=f"{label}: {float(values.iloc[0]):.6g} ms",
                 )
+                handles.append(bars)
             axis.set_ylim(0, upper_limit)
             axis.set_xlim(-0.5, 0.5)
-            axis.set_xticks([0], [x_label])
-            axis.set_xlabel(x_parameter.replace("_", " ").title())
-            axis.set_title(f"{thread_count} threads")
+            axis.set_xticks([])
+            if row == 0:
+                axis.set_title(f"{x_parameter.replace('_', ' ').title()} = {x_label}")
+            if column == 0:
+                axis.annotate(
+                    f"{thread_count} threads", xy=(0, 0.5), xycoords="axes fraction",
+                    xytext=(-70, 0), textcoords="offset points",
+                    rotation=90, ha="center", va="center", fontweight="bold",
+                )
             axis.set_axisbelow(True)
             if panel.empty:
                 axis.text(0.5, 0.5, "No data", transform=axis.transAxes, ha="center")
-            else:
-                axis.legend(fontsize="small")
+            if handles:
+                axis.legend(handles=handles, fontsize="small")
 
     if q1q3:
         trim_label = ", Q1-Q3 samples"
@@ -124,7 +181,8 @@ def summary_plot(
         f"{name}={value}" for name, value in configuration.items()
     )
     title = (
-        f"{kernel}: {statistic.title()} {metric}{trim_label}\n{config_label}"
+        f"{kernel}: {'Compiler version comparison, ' if comparison_versions else ''}"
+        f"{statistic.title()} {metric}{trim_label}\n{config_label}"
         f"\nIndependent scales per {x_parameter} column"
     )
     return _finish(figure, list(grid.flat), title, f"{metric} (ms)")
@@ -155,7 +213,7 @@ def trace_plot(
         run = labeled[labeled["implementation"] == implementation].sort_values(
             "sample", kind="stable"
         )
-        label = _label(implementation)
+        label = _legend_label(implementation, run)
         axis.scatter(
             run["sample"].to_numpy(),
             run[metric].to_numpy(),

@@ -78,6 +78,32 @@
       }
     },
     {
+      "name": "openmp-gcc14-sm80",
+      "inherits": "base",
+      "displayName": "GCC 14 OpenMP offload for NVIDIA A30 sm_80",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-foffload=nvptx-none;-foffload-options=nvptx-none=-misa=sm_80"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "/usr/local/gcc-14.2.1/bin/g++"
+      }
+    },
+    {
+      "name": "openmp-gcc16-sm80",
+      "inherits": "base",
+      "displayName": "GCC 16 OpenMP offload for NVIDIA A30 sm_80",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast;-foffload=nvptx-none;-foffload-options=nvptx-none=-misa=sm_80"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_GPU_ARCH": "80",
+        "CMAKE_CXX_COMPILER": "/usr/local/gcc-16.2.0/bin/g++"
+      }
+    },
+    {
       "name": "openmp-nvhpc-sm80",
       "inherits": "base",
       "displayName": "NVHPC OpenMP offload for NVIDIA A30 sm_80",
@@ -111,6 +137,14 @@
     {
       "name": "openmp-gcc-sm80",
       "configurePreset": "openmp-gcc-sm80"
+    },
+    {
+      "name": "openmp-gcc14-sm80",
+      "configurePreset": "openmp-gcc14-sm80"
+    },
+    {
+      "name": "openmp-gcc16-sm80",
+      "configurePreset": "openmp-gcc16-sm80"
     },
     {
       "name": "openmp-nvhpc-sm80",

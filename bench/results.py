@@ -52,6 +52,41 @@ def _filename_part(value: object) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", str(value)).strip("-")
 
 
+def _gnu_runtime_library_dirs(executable: BenchmarkExecutable) -> list[str]:
+    compiler = executable.metadata["compiler"]
+    if compiler.get("id") != "GNU":
+        return []
+
+    compiler_path = compiler.get("path")
+    if not compiler_path:
+        raise RuntimeError("GCC executable metadata does not contain its compiler path")
+
+    directories: list[str] = []
+    for library in (
+        "libstdc++.so",
+        "libgcc_s.so.1",
+        "libgomp.so",
+        "libgomp-plugin-nvptx.so",
+    ):
+        try:
+            result = subprocess.run(
+                [str(compiler_path), f"-print-file-name={library}"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+        except (OSError, subprocess.SubprocessError) as error:
+            raise RuntimeError(
+                f"Could not locate GCC runtime library {library} using {compiler_path}: {error}"
+            ) from error
+        resolved = Path(result.stdout.strip())
+        if resolved.is_file():
+            directory = str(resolved.resolve().parent)
+            if directory not in directories:
+                directories.append(directory)
+    return directories
+
+
 def _format_csv(output: str) -> str:
     formatted = io.StringIO()
     writer = csv.DictWriter(formatted, fieldnames=CSV_COLUMNS, lineterminator="\n")
@@ -123,6 +158,12 @@ def run_experiment(
     environment = os.environ.copy()
     if executable.metadata["backend"] == "openmp":
         environment["OMP_TARGET_OFFLOAD"] = "MANDATORY"
+        runtime_dirs = _gnu_runtime_library_dirs(executable)
+        if runtime_dirs:
+            inherited_dirs = environment.get("LD_LIBRARY_PATH", "").split(os.pathsep)
+            environment["LD_LIBRARY_PATH"] = os.pathsep.join(
+                [*runtime_dirs, *(directory for directory in inherited_dirs if directory)]
+            )
 
     try:
         process = subprocess.run(

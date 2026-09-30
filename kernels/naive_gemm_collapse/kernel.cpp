@@ -3,7 +3,9 @@
 
 #include <omp.h>
 
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstddef>
 #include <limits>
 #include <stdexcept>
@@ -69,9 +71,11 @@ public:
     h_C = new float[element_count];
 
     for (std::size_t i = 0; i < element_count; ++i) {
-      h_A[i] = 1.0f;
-      h_B[i] = 1.0f;
-      h_C[i] = 0.0f;
+      const std::size_t row = i / size;
+      const std::size_t column = i % size;
+      h_A[i] = static_cast<float>((row % 7 + 1) * (column % 5 + 1)) / 16.0f;
+      h_B[i] = static_cast<float>((row % 11 + 1) * (column % 13 + 1)) / 16.0f;
+      h_C[i] = std::numeric_limits<float>::quiet_NaN();
     }
   }
 
@@ -170,9 +174,19 @@ public:
   }
 
   bool validate() override {
-    const float expected = static_cast<float>(size);
+    // These input patterns factor into row/column terms and a shared inner sum.
+    double inner_sum = 0.0;
+    for (std::size_t k = 0; k < size; ++k)
+      inner_sum += static_cast<double>((k % 5 + 1) * (k % 11 + 1));
+
     for (std::size_t i = 0; i < element_count; ++i) {
-      if (h_C[i] != expected)
+      const std::size_t row = i / size;
+      const std::size_t column = i % size;
+      const double expected =
+          static_cast<double>((row % 7 + 1) * (column % 13 + 1)) * inner_sum / 256.0;
+      const double actual = h_C[i];
+      const double tolerance = 1e-5 * std::max(1.0, std::abs(expected));
+      if (!std::isfinite(actual) || std::abs(actual - expected) > tolerance)
         return false;
     }
     return true;

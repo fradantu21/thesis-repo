@@ -61,6 +61,7 @@ public:
     start = clock::now();
     check_cuda(cudaMemcpy(d_data, h_data, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(data, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(data host-to-device)");
     end = clock::now();
     result.kernel_HtoD.push_back(elapsed_ms(start, end));
 
@@ -69,6 +70,7 @@ public:
     start = clock::now();
     check_cuda(cudaMemcpy(h_data, d_data, bytes, cudaMemcpyDeviceToHost),
                "cudaMemcpy(data, device-to-host)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(data device-to-host)");
     end = clock::now();
     result.kernel_DtoH.push_back(elapsed_ms(start, end));
 

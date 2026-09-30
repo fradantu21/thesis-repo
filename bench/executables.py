@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -42,7 +43,14 @@ def discover_executables(build_root: Path) -> list[BenchmarkExecutable]:
                 check=True,
             )
             metadata = json.loads(result.stdout)
-        except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as error:
+            detail = getattr(error, "stderr", None)
+            if isinstance(detail, bytes):
+                detail = detail.decode(errors="replace")
+            message = f"warning: Could not inspect executable {path}: {error}"
+            if detail and detail.strip():
+                message += f"\n{detail.strip()}"
+            print(message, file=sys.stderr, flush=True)
             continue
         if metadata.get("schema_version") == 1:
             executables.append(BenchmarkExecutable(path.resolve(), metadata))
@@ -77,6 +85,19 @@ def select_executable(
             for executable in matches
             if executable.metadata["gpu_architecture"].lower() == normalized
         ]
+
+    # Separate build presets can contain copies of the same benchmark binary
+    # identity. The config selects by kernel/backend/compiler/architecture, so
+    # prefer the first discovered path when all matches have that same identity.
+    identities = {
+        (
+            executable.compiler_tag.lower(),
+            executable.metadata["gpu_architecture"].lower(),
+        )
+        for executable in matches
+    }
+    if len(matches) > 1 and len(identities) == 1:
+        matches = [min(matches, key=lambda executable: str(executable.path))]
 
     if not matches:
         raise ValueError(

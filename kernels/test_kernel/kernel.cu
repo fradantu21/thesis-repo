@@ -117,8 +117,10 @@ public:
 
     check_cuda(cudaMemcpy(d_a, h_a, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(a, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(a host-to-device)");
     check_cuda(cudaMemcpy(d_b, h_b, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(b, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(b host-to-device)");
 
     end = clock::now();
 
@@ -140,6 +142,7 @@ public:
 
     check_cuda(cudaMemcpy(h_c, d_c, bytes, cudaMemcpyDeviceToHost),
                "cudaMemcpy(c, device-to-host)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(c device-to-host)");
 
     end = clock::now();
 
