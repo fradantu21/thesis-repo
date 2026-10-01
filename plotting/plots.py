@@ -214,30 +214,34 @@ def trace_plot(
             "sample", kind="stable"
         )
         label = _legend_label(implementation, run)
+        q1 = run[metric].quantile(0.25)
+        q3 = run[metric].quantile(0.75)
+        q1_q3_mean = run.loc[run[metric].between(q1, q3), metric].mean()
         axis.scatter(
             run["sample"].to_numpy(),
             run[metric].to_numpy(),
             color=_color(implementation),
-            label=label,
+            label=f"{label} — Q1-Q3 mean: {q1_q3_mean:.6g} ms",
             s=20 if len(run) == 1 else 7,
             alpha=0.85,
         )
-        q1 = run[metric].quantile(0.25)
-        q3 = run[metric].quantile(0.75)
-        q1_q3_mean = run.loc[run[metric].between(q1, q3), metric].mean()
         axis.axhline(
             q1_q3_mean,
             color=_color(implementation),
             linestyle="--",
             linewidth=1.2,
-            label=f"{label} Q1-Q3 mean: {q1_q3_mean:.6g} ms",
+            label="_nolegend_",
         )
 
     axis.set_xlabel("Sample index")
-    axis.set_ylabel(f"{metric} (ms)")
     axis.grid(alpha=0.25)
-    axis.legend()
-    if labeled[metric].eq(0).all():
+    axis.legend(
+        loc="lower left", bbox_to_anchor=(0, 1.02, 1, 0),
+        mode="expand", ncols=2, borderaxespad=0, fontsize="small",
+    )
+    timings = labeled[metric]
+    if timings.eq(0).all():
+        scale_label = "linear scale"
         axis.set_ylim(-0.05, 0.05)
         axis.text(
             0.99,
@@ -247,6 +251,14 @@ def trace_plot(
             ha="right",
             va="bottom",
         )
+    elif timings.eq(0).any():
+        threshold = float(timings[timings.gt(0)].min()) / 10
+        axis.set_yscale("symlog", base=10, linthresh=threshold, linscale=1)
+        scale_label = f"symlog; linear within ±{threshold:.6g} ms"
+    else:
+        axis.set_yscale("log", base=10)
+        scale_label = "log scale, base 10"
+    axis.set_ylabel(f"{metric} (ms; {scale_label})")
 
     config_label = ", ".join(
         f"{name}={value}" for name, value in configuration.items()

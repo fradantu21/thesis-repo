@@ -31,7 +31,7 @@ def write_result(
     backend: str,
     compiler: str,
     values: list[float],
-    kernel: str = "test_kernel",
+    kernel: str = "vector_add",
     parameter: str = "size",
     parameter_value: int = 1024,
     warmups: int = 1,
@@ -53,7 +53,7 @@ def write_result(
 
 
 def write_legacy_result(root: Path, content: str) -> Path:
-    directory = root / "test_kernel" / "cuda" / "nvcc-13.3" / "sm80"
+    directory = root / "vector_add" / "cuda" / "nvcc-13.3" / "sm80"
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / (
         "size-1024__blocks-1__threads-32__samples-2__warmups-1.csv"
@@ -68,7 +68,7 @@ class SummaryScaleTests(unittest.TestCase):
         import matplotlib.pyplot as plt
 
         figure = summary_plot(
-            pd.DataFrame(rows), "test_kernel", {"architecture": "sm80"},
+            pd.DataFrame(rows), "vector_add", {"architecture": "sm80"},
             parameter, "kernel_ms", statistic, 0,
         )
         self.addCleanup(plt.close, figure)
@@ -154,7 +154,7 @@ class CompilerVersionPlotTests(unittest.TestCase):
         import matplotlib.pyplot as plt
 
         figure = summary_plot(
-            pd.DataFrame(rows), "test_kernel", {"architecture": "sm80"},
+            pd.DataFrame(rows), "vector_add", {"architecture": "sm80"},
             "size", "kernel_ms", "mean", 0,
             comparison_versions=versions or ["14.2.1", "16.2.0"],
             reference_results=pd.DataFrame(reference) if reference is not None else None,
@@ -340,9 +340,9 @@ class PlotDataTests(unittest.TestCase):
         cases = (
             ("size-1024_b1_t32_s2.csv", None, "Missing filename fields"),
             (None, "wrong,header\n", "Unexpected CSV header"),
-            (None, HEADER + "test_kernel,cuda,true,0,1,2,3,4\n", "Expected 2 samples"),
-            (None, HEADER + "test_kernel,cuda,true,0,nan,2,3,4\n"
-             "test_kernel,cuda,true,1,1,2,3,4\n", "Invalid kernel_ms"),
+            (None, HEADER + "vector_add,cuda,true,0,1,2,3,4\n", "Expected 2 samples"),
+            (None, HEADER + "vector_add,cuda,true,0,nan,2,3,4\n"
+             "vector_add,cuda,true,1,1,2,3,4\n", "Invalid kernel_ms"),
         )
         for filename, content, message in cases:
             with self.subTest(filename=filename, message=message):
@@ -433,7 +433,7 @@ class PlotDataTests(unittest.TestCase):
 
         figure = trace_plot(
             results,
-            "test_kernel",
+            "vector_add",
             {"architecture": "sm80", "size": 1024, "threads": 32},
             "kernel_ms",
         )
@@ -510,7 +510,7 @@ class PlotCliTests(unittest.TestCase):
                             "--compiler", "clang", "--compiler-tag", "clang-14.0",
                             "--metric", "kernel_ms",
                         ])
-                    plot = output / "sm80" / "test_kernel" / directory / "kernel_ms.png"
+                    plot = output / "sm80" / "vector_add" / directory / "kernel_ms.png"
                     self.assertTrue(plot.is_file())
                     self.assertIn("Skipped 1 old-layout CSV", stderr.getvalue())
             self.assertEqual(len(list(output.rglob("*.png"))), 2)
@@ -538,7 +538,7 @@ class PlotCliTests(unittest.TestCase):
             plot_directory = (
                 output
                 / "sm80"
-                / "test_kernel"
+                / "vector_add"
                 / "summary-trim5-mean_nvcc-13.3_x-size-1024_b1_t32_s20_w1"
             )
             names = sorted(path.name for path in plot_directory.glob("*.png"))
@@ -576,7 +576,7 @@ class PlotCliTests(unittest.TestCase):
             )
 
             test_directories = list(
-                (output / "sm80" / "test_kernel").glob("summary-raw-mean_*")
+                (output / "sm80" / "vector_add").glob("summary-raw-mean_*")
             )
             other_directories = list(
                 (output / "sm80" / "other_kernel").glob("summary-raw-mean_*")
@@ -673,7 +673,7 @@ class PlotCliTests(unittest.TestCase):
 
             names = sorted(
                 path.name
-                for path in (output / "sm80" / "test_kernel").glob(
+                for path in (output / "sm80" / "vector_add").glob(
                     "summary-raw-mean_*"
                 )
             )
@@ -730,7 +730,7 @@ class PlotCliTests(unittest.TestCase):
             plot_directory = (
                 output
                 / "sm80"
-                / "test_kernel"
+                / "vector_add"
                 / "trace_clang-14.0+nvcc-13.3_size-1024_b1_t32_s4_w1"
             )
             names = sorted(path.name for path in plot_directory.glob("*.png"))
@@ -759,7 +759,7 @@ class PlotCliTests(unittest.TestCase):
             )
 
             plot_directories = list(
-                (output / "sm80" / "test_kernel").glob("summary-q1q3-mean_*")
+                (output / "sm80" / "vector_add").glob("summary-q1q3-mean_*")
             )
             self.assertEqual(len(plot_directories), 1)
             self.assertEqual(len(list(plot_directories[0].glob("*.png"))), 4)

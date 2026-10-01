@@ -1,4 +1,4 @@
-add_subdirectory(test_kernel)
+add_subdirectory(vector_add)
 add_subdirectory(transfer_kernel)
 add_subdirectory(naive_gemm)
 add_subdirectory(naive_gemm_collapse)

@@ -14,16 +14,16 @@ class ResultValidationTests(unittest.TestCase):
     def test_accepts_valid_csv(self):
         output = (
             "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
-            "test_kernel,cuda,true,0,1.0,2.0,3.0,4.0\n"
+            "vector_add,cuda,true,0,1.0,2.0,3.0,4.0\n"
         )
-        validate_csv(output, 1, "test_kernel", "cuda")
+        validate_csv(output, 1, "vector_add", "cuda")
 
     def test_rejects_wrong_sample_count(self):
         output = (
             "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
         )
         with self.assertRaisesRegex(ValueError, "Expected 1 samples"):
-            validate_csv(output, 1, "test_kernel", "cuda")
+            validate_csv(output, 1, "vector_add", "cuda")
 
 
 class ExecutableSelectionTests(unittest.TestCase):
@@ -31,14 +31,14 @@ class ExecutableSelectionTests(unittest.TestCase):
         executable = BenchmarkExecutable(
             Path("benchmark"),
             {
-                "kernel": "test_kernel",
+                "kernel": "vector_add",
                 "backend": "openmp",
                 "compiler": {"id": "Clang", "version": "22.1.8"},
                 "gpu_architecture": "sm_75",
             },
         )
         selected = select_executable(
-            [executable], "test_kernel", "openmp", "clang", "sm_75"
+            [executable], "vector_add", "openmp", "clang", "sm_75"
         )
         self.assertEqual(selected, executable)
 
@@ -48,7 +48,7 @@ class ExperimentRunTests(unittest.TestCase):
         executable = BenchmarkExecutable(
             Path("benchmark"),
             {
-                "kernel": "test_kernel",
+                "kernel": "vector_add",
                 "backend": "cuda",
                 "compiler": {"id": "NVIDIA", "version": "13.3.73"},
                 "gpu_architecture": "sm_75",
@@ -56,7 +56,7 @@ class ExperimentRunTests(unittest.TestCase):
         )
         output = (
             "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
-            "test_kernel,cuda,true,0,0,2.5,0.123456,1e-6\n"
+            "vector_add,cuda,true,0,0,2.5,0.123456,1e-6\n"
         )
 
         with tempfile.TemporaryDirectory() as temporary:
@@ -78,19 +78,19 @@ class ExperimentRunTests(unittest.TestCase):
 
             self.assertEqual(
                 path.relative_to(results_root).as_posix(),
-                "sm75/test_kernel/cuda-nvcc-13.3.73/size-1024_b2_t128_s1_w0.csv",
+                "sm75/vector_add/cuda-nvcc-13.3.73/size-1024_b2_t128_s1_w0.csv",
             )
             self.assertEqual(
                 path.read_text(encoding="utf-8"),
                 "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
-                "test_kernel,cuda,true,0,0.000000,2.500000,0.123456,0.000001\n",
+                "vector_add,cuda,true,0,0.000000,2.500000,0.123456,0.000001\n",
             )
 
     def test_openmp_failure_uses_mandatory_offload_and_writes_no_csv(self):
         executable = BenchmarkExecutable(
             Path("benchmark"),
             {
-                "kernel": "test_kernel",
+                "kernel": "vector_add",
                 "backend": "openmp",
                 "compiler": {"id": "Clang", "version": "22.1.8"},
                 "gpu_architecture": "sm_75",
@@ -129,7 +129,7 @@ class SweepTests(unittest.TestCase):
         self.results_root = self.root / "custom-results"
         self.config = self.root / "sweep.yaml"
         self.config.write_text(
-            "kernel: test_kernel\n"
+            "kernel: vector_add\n"
             "backends: [cuda]\n"
             "compilers: {cuda: [nvcc]}\n"
             "architectures: {cuda: sm_80}\n"
@@ -143,14 +143,14 @@ class SweepTests(unittest.TestCase):
         self.executable = BenchmarkExecutable(
             self.root / "benchmark",
             {
-                "kernel": "test_kernel",
+                "kernel": "vector_add",
                 "backend": "cuda",
                 "compiler": {"id": "NVIDIA", "version": "13.3.73"},
                 "gpu_architecture": "sm_80",
             },
         )
         self.paths = [
-            self.results_root / "sm80/test_kernel/cuda-nvcc-13.3.73" / filename
+            self.results_root / "sm80/vector_add/cuda-nvcc-13.3.73" / filename
             for filename in (
                 "size-1024_b2_t128_s1_w0.csv",
                 "size-2048_b2_t128_s1_w0.csv",
@@ -158,7 +158,7 @@ class SweepTests(unittest.TestCase):
         ]
         self.csv = (
             "benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms\n"
-            "test_kernel,cuda,true,0,1.000000,2.000000,3.000000,4.000000\n"
+            "vector_add,cuda,true,0,1.000000,2.000000,3.000000,4.000000\n"
         )
 
     def run_sweep(self, *flags):

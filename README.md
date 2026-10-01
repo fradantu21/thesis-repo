@@ -16,7 +16,7 @@ Flags use CMake's semicolon-separated list syntax. To add a flag, append it to
 
 The same list is passed during compilation and linking.
 
-The implemented kernels are `test_kernel` , `transfer_kernel`, `naive_gemm` and `naive_gemm_collapse`.
+The implemented kernels are `vector_add` , `transfer_kernel`, `naive_gemm` and `naive_gemm_collapse`.
 `transfer_kernel` measures one device allocation and one transfer in each
 direction without launching computation; its `kernel_ms` value is always zero.
 
@@ -77,7 +77,7 @@ Run directly from the source tree:
 python3 -m bench list
 
 python3 -m bench run \
-  --kernel test_kernel \
+  --kernel vector_add \
   --backend openmp \
   --compiler clang \
   --architecture sm_75 \
@@ -103,7 +103,7 @@ executable directly.
 Run a matrix from YAML:
 
 ```bash
-python3 -m bench sweep --config configs/test_kernel_a30.yaml
+python3 -m bench sweep --config configs/vector_add_a30.yaml
 
 python3 -m bench sweep --config configs/transfer_kernel_a30.yaml
 
@@ -311,6 +311,14 @@ and OpenMP sample `N` indicate independent within-run positions.
 Unconnected points show every sample, including outliers and one-sample runs.
 Each implementation also has a dashed horizontal line at the arithmetic mean
 of values between its 25th percentile (Q1) and 75th percentile (Q3), inclusive.
+The legend sits above the plotting area, spans its width, and combines each
+compiler/version with its Q1-Q3 mean in one entry.
+
+Positive timings use a base-10 logarithmic y-axis. When zero and positive
+timings occur together, the axis uses symlog: linear near zero and logarithmic
+above it. The linear threshold is one-tenth of the smallest positive timing
+in the figure. All-zero traces retain a linear axis. The y-axis label identifies
+the scale, and all samples remain visible without changing their timing values.
 
 Trimming is disabled by default. When `--trim-percent 5` is used, each result
 file is handled independently: the samples with the largest absolute distance
