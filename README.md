@@ -16,7 +16,9 @@ Flags use CMake's semicolon-separated list syntax. To add a flag, append it to
 
 The same list is passed during compilation and linking.
 
-The implemented kernels are `vector_add` , `transfer_kernel`, `naive_gemm` and `naive_gemm_collapse`.
+The implemented kernels are `vector_add`, `transfer_kernel`, `naive_gemm`,
+`gemm_simd`, `loop_gemm`, `tiled_gemm`, `tiled_gemm_shared`,
+and `register_gemm`.
 `transfer_kernel` measures one device allocation and one transfer in each
 direction without launching computation; its `kernel_ms` value is always zero.
 
@@ -50,6 +52,25 @@ cmake --build --preset openmp-nvhpc-sm80
 The GCC 14 and GCC 16 presets use separate build directories and explicit
 compiler paths, so both builds can remain configured at the same time.
 
+Build all sm80 compiler variants with `./build_sm80.sh`. The script configures
+and builds CUDA using the incoming environment before sourcing `setup_env.sh`.
+It resolves `nvcc` to an explicit path and retries CUDA configuration once if
+the first attempt fails, restoring preset settings after a compiler cache reset.
+It then loads `setup_env.sh` and builds GCC 14/16, Clang 14/22, and NVHPC,
+and prints all CMake/compiler output. It builds registered benchmark targets
+individually and continues after a failed kernel. The final report lists only
+failures, identifying the preset and exact kernel target (or configure stage),
+and exits nonzero if any build/configuration failed. Successful targets are not
+listed in a final summary. Unavailable targets remain reported by CMake warnings.
+The default is four parallel build jobs; use `BUILD_JOBS=8 ./build_sm80.sh`
+to change it. Unsupported `loop_gemm` targets remain explicitly reported by
+the CMake support warnings. The script does not run benchmarks or tests.
+
+The `cuda-sm80` preset pins both the C++ compiler and NVCC's host compiler
+to `/usr/local/gcc-14.2.1/bin/g++`. This prevents the GCC 16 entry in `PATH`
+from being selected by a CUDA toolkit that does not support it. CUDA executables
+also embed the selected GNU C++ compiler's runtime library directories.
+
 The A30 Clang preset uses `clang++-14` and explicit NVPTX OpenMP offload flags.
 The compiler must have its matching `libomp` and `libomptarget` runtime installed.
 
@@ -70,6 +91,128 @@ cmake --preset openmp-clang-sm80 -DCMAKE_CXX_COMPILER=/path/to/clang++
 ```
 
 ## Run benchmarks
+
+`register_gemm` applies register tiling to the `gemm_simd` computation. Each
+OpenMP SIMD iteration or CUDA thread computes two adjacent output columns
+in one row. Two scalar accumulators retain partial sums across the full inner
+loop, and each loaded A value is reused for both outputs. Odd matrix sizes
+are supported by guarding the second column. There are no cooperative shared
+tiles, device allocators, or team barriers in this variant. It retains the
+outer `target teams distribute parallel for simd` directive in OpenMP, without
+an explicit schedule or inner-loop reduction. Register allocation and SIMD
+lowering remain compiler decisions; neither acceptance nor naming proves a
+speedup. Adjacent output pairing also changes lane memory-access patterns.
+
+Both backends preserve the existing inputs, full-output validation, host timing,
+and CUDA synchronization. OpenMP host fallback is explicitly rejected. The
+config covers GCC 14/16, Clang 14/22, NVHPC, and NVCC with the usual sizes,
+128 blocks, and 128/256 requested threads. It does not need the unsupported
+NVHPC dynamic allocator directive used by the cooperative tiled variants.
+
+```bash
+./build_sm80.sh
+python3 -m bench sweep --config configs/register_gemm_a30.yaml
+python3 -m plotting compare-kernels \
+  --kernel gemm_simd register_gemm naive_gemm --q1q3
+```
+
+`tiled_gemm_shared` preserves the earlier team-shared-array implementation as
+a separate benchmark. It uses the same 16×16 tiled computation, boundaries,
+inputs, validation, and host timing as `tiled_gemm`, but OpenMP declares its
+tile buffers inside each team and shares them with parallel threads using
+`shared(...)`. It does not use allocators or require `dynamic_allocators`.
+Its OpenMP buffers' physical GPU memory placement is compiler dependent.
+CUDA reuses the same explicit shared-memory tiled implementation under the
+new benchmark name. The sweep requests GCC 16, Clang 14/22, NVHPC, and NVCC
+with the same sizes and launch settings as the allocator variant.
+
+After rebuilding:
+
+```bash
+python3 -m bench sweep --config configs/tiled_gemm_shared_a30.yaml
+python3 -m plotting compare-kernels \
+  --kernel tiled_gemm_shared tiled_gemm --q1q3
+```
+
+`tiled_gemm` mirrors a cooperative 16×16 tiled matrix multiplication in CUDA
+and OpenMP. Each block/team loads A and B tiles, synchronizes, computes its
+output elements, and synchronizes before reusing the buffers. Both versions
+use the same element ownership, ascending inner-index order, zero padding for
+matrix edges, and block/team-strided output tile assignment. With 128 threads,
+each thread owns two tile elements; with 256 threads, each owns one, provided
+the OpenMP runtime supplies the requested thread count. OpenMP indexing uses
+actual team/thread counts when the runtime supplies fewer.
+
+CUDA explicitly uses three 256-float shared-memory arrays (3 KiB per block).
+OpenMP now explicitly allocates the same three buffers from
+`omp_low_lat_mem_space`, using `access=cgroup` and `fallback=null_fb` traits.
+One thread allocates 3 KiB per team, an implicit barrier publishes the pointer,
+and the team frees it after computation. Allocator creation or allocation failure
+stops the benchmark; no default-memory allocation is substituted. This requires
+`omp requires dynamic_allocators` and device-side allocator API support.
+GCC NVPTX documents this low-latency pool as GPU shared memory with the cgroup
+access trait. Its default pool is 8 KiB per team. Other compiler runtimes'
+implementation of the requested memory space has not been verified; compile
+acceptance alone does not prove physical memory placement. Unsupported allocator
+directives fail the build instead of being ignored. GCC also maps OpenMP parallel threads
+differently from CUDA threads, so matching algorithms and requested counts do
+not guarantee identical physical GPU execution. No speedup has been measured.
+An OpenMP host fallback is rejected explicitly. Device-side allocator setup and
+cleanup are included in host kernel timing; CUDA reserves its buffers statically.
+
+The kernel preserves naive GEMM's deterministic inputs, full-output validation,
+and host timing. CUDA synchronizes after each transfer and launch, in warmup
+and measured runs. The configuration requests NVCC, GCC 16, and Clang 22
+for sizes 256/512/1024/2048, 128 blocks, 128/256 threads, 100 samples,
+and 10 warmups.
+NVHPC 26.5 reported that `requires dynamic_allocators` is unsupported. Its
+`tiled_gemm` target is explicitly reported as unavailable during configuration,
+and NVHPC is excluded from this sweep; other kernels remain available.
+The reported GCC 14 strict teams-nesting error was corrected by moving device
+checks inside the parallel region. Mutable allocator traits accommodate both
+Clang headers. GCC 16 linked the allocator version in the supplied build log;
+runtime allocator behavior and correctness remain untested.
+
+After rebuilding on node09:
+
+```bash
+python3 -m bench sweep --config configs/tiled_gemm_a30.yaml
+```
+
+Compare the collected data with:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel naive_gemm gemm_simd tiled_gemm --q1q3
+```
+
+`loop_gemm` uses `target teams loop` for the outer output-element loop in
+warmup and measured runs, with the same inputs, validation, and timing boundaries
+as naive GEMM. Its CUDA implementation reuses the naive GEMM source.
+
+```bash
+python3 -m bench sweep --config configs/loop_gemm_a30.yaml --skip-existing
+```
+
+This config requests NVCC, GCC 14.2.1 and 16.2.0, Clang 14.0.0 and 22.1.8,
+and NVHPC, using sizes 256/512/1024/2048, 128 blocks, 128/256 threads,
+100 samples, and 10 warmups. Reconfigure and build the corresponding presets
+before running the sweep.
+
+OpenMP builds probe `target teams loop` with warnings treated as errors.
+An unsuccessful probe produces an explicit CMake warning identifying the
+compiler and log location, and does not build that compiler's `loop_gemm` target.
+Other kernels can still build. A sweep requesting an unavailable target stops
+with a missing-executable error; it does not silently skip that compiler.
+There is no fallback to a different OpenMP directive. The probe confirms
+compile/link acceptance, not a particular GPU scheduling strategy.
+
+`gemm_simd` adds `simd` to the OpenMP outer output-element loop in both
+warmup and measured runs. It retains the naive GEMM inputs, validation, and
+timing boundaries. Its CUDA implementation reuses the naive GEMM source.
+Run `python3 -m bench sweep --config configs/gemm_simd_a30.yaml` to compare
+GCC 16.2.0, Clang 22.1.8, NVHPC (`nvc++`), and NVCC with 128 blocks and
+128/256 threads on sizes 256, 512, 1024, and 2048.
 
 Run directly from the source tree:
 
@@ -116,7 +259,7 @@ Use `--skip-existing` to run only combinations whose destination CSV is missing:
 
 ```bash
 python3 -m bench sweep \
-  --config configs/naive_gemm_collapse_a30.yaml \
+  --config configs/gemm_simd_a30.yaml \
   --skip-existing
 ```
 
@@ -277,6 +420,31 @@ separate figures. Output directories start with `compare-versions` and include
 the backend and compiler tags. There is still one image per metric and
 configuration, containing all thread rows; no separate images per version are
 created. Ordinary `summary` and `trace` commands retain their version filtering.
+
+### Compare kernel implementations
+
+Compare two or more kernels using matching compiler versions and run configurations:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel naive_gemm gemm_simd loop_gemm \
+  --q1q3
+```
+
+Add `--compiler-tag gcc-16.2.0` to select one compiler version, or use the usual
+compiler, backend, architecture, size, blocks, threads, metric, and statistic
+filters. Each compiler/version and backend gets separate figures. Bars follow
+the order of `--kernel`, use shades of the compiler's existing color, and show
+kernel names and timing values. Size columns have independent scales shared
+across thread rows. Missing points are labeled `no data`; missing requested
+kernels produce an error. Data from different compiler versions or launch
+configurations is not pooled. Separate names with spaces or commas; `--kernels`
+remains an alias for `--kernel`. At least two distinct names are required.
+Outputs use:
+
+```text
+results/plots/<architecture>/<kernel1>+<kernel2>+.../compare-kernels-<selection>-<stat>_<configuration>/<metric>.png
+```
 
 ### Sample traces
 

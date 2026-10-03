@@ -26,6 +26,8 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(AddBenchmarkKernel)
 
 if(BENCH_ENABLE_CUDA)
+  # Compiler detection also builds CUDA targets, before kernel targets exist.
+  set(CMAKE_CUDA_ARCHITECTURES "${BENCH_GPU_ARCH}")
   enable_language(CUDA)
   set(CMAKE_CUDA_STANDARD 17)
   set(CMAKE_CUDA_STANDARD_REQUIRED ON)
@@ -37,4 +39,5 @@ if(BENCH_ENABLE_OPENMP)
 endif()
 
 include(CTest)
+file(WRITE "${CMAKE_BINARY_DIR}/benchmark-targets.txt" "")
 add_subdirectory(kernels)

@@ -30,7 +30,11 @@ def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Plot benchmark timing results")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    def add_common(subparser: argparse.ArgumentParser, comparison: bool = False) -> None:
+    def add_common(
+        subparser: argparse.ArgumentParser,
+        comparison: bool = False,
+        kernel_comparison: bool = False,
+    ) -> None:
         subparser.add_argument("--input", type=Path, default=Path("results/raw"))
         subparser.add_argument("--output", type=Path, default=Path("results/plots"))
         subparser.add_argument(
@@ -39,7 +43,13 @@ def _parser() -> argparse.ArgumentParser:
             action="append",
             help="metric to plot; repeat as needed (default: all metrics)",
         )
-        subparser.add_argument("--kernel", action="append")
+        if kernel_comparison:
+            subparser.add_argument(
+                "--kernel", "--kernels", nargs="+", action="extend", required=True,
+                help="at least two distinct kernel names, in bar order",
+            )
+        else:
+            subparser.add_argument("--kernel", action="append")
         subparser.add_argument("--backend", action="append")
         subparser.add_argument("--compiler", action="append", required=comparison)
         if comparison:
@@ -66,10 +76,12 @@ def _parser() -> argparse.ArgumentParser:
     for command, help_text in (
         ("summary", "Plot run comparisons"),
         ("compare-versions", "Compare versions of one compiler side by side"),
+        ("compare-kernels", "Compare kernels with matching compiler versions"),
     ):
         summary = subparsers.add_parser(command, help=help_text)
         comparison = command == "compare-versions"
-        add_common(summary, comparison=comparison)
+        add_common(summary, comparison=comparison,
+                   kernel_comparison=command == "compare-kernels")
         if comparison:
             summary.add_argument("--versions", nargs="+", required=True,
                                  help="at least two exact compiler versions, in bar order")
@@ -302,6 +314,38 @@ def _render_summaries(
     return figures
 
 
+def _render_kernel_comparisons(results, args, summary_plot, pyplot):
+    missing = set(args.kernels) - set(results["kernel"])
+    if missing:
+        raise ValueError(f"No matching data for kernels: {', '.join(sorted(missing))}")
+    x_parameter = _select_x_parameter(results, args.x_parameter)
+    parameters = kernel_parameter_columns(results)
+    reduction = "q1q3" if args.q1q3 else f"trim{args.trim_percent:g}" if args.trim_percent else "raw"
+    columns = [*PLOT_CONFIGURATION_COLUMNS, "backend", "compiler_tag"]
+    figures = []
+    kernel_name = "+".join(args.kernels)
+    for values, runs in results.groupby(columns, sort=True, dropna=False):
+        configuration = dict(zip(columns, values))
+        parts = [f"compare-kernels-{reduction}-{args.stat}",
+                 _file_part(configuration["compiler_tag"]),
+                 f"x-{x_parameter}-{_joined_values(runs[x_parameter])}"]
+        parts.extend(f"{parameter}-{_joined_values(runs[parameter])}"
+                     for parameter in parameters if parameter != x_parameter)
+        parts.extend([f"backend-{configuration['backend']}",
+                      f"b{configuration['blocks']}", f"t{_joined_values(runs['threads'])}",
+                      f"s{configuration['samples']}", f"w{configuration['warmups']}"])
+        directory = args.output / _file_part(configuration["architecture"]) / _file_part(kernel_name) / "_".join(parts)
+        directory.mkdir(parents=True, exist_ok=True)
+        for metric in args.metric or METRICS:
+            selected = retain_q1_q3(runs, metric) if args.q1q3 else trim_farthest_from_median(runs, metric, args.trim_percent)
+            figure = summary_plot(selected, kernel_name, configuration, x_parameter,
+                                  metric, args.stat, args.trim_percent, args.q1q3,
+                                  comparison_kernels=args.kernels, reference_results=runs)
+            _save_figure(figure, directory / f"{metric}.{args.format}",
+                         args.show, figures, pyplot)
+    return figures
+
+
 def _render_traces(
     results: pd.DataFrame,
     args: argparse.Namespace,
@@ -356,6 +400,12 @@ def _render_traces(
 def main(argv: list[str] | None = None) -> None:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "compare-kernels":
+            args.kernel = [name.strip() for token in args.kernel
+                           for name in token.split(",") if name.strip()]
+            if len(args.kernel) < 2 or len(set(args.kernel)) != len(args.kernel):
+                raise ValueError("--kernel requires at least two distinct kernel names")
+            args.kernels = args.kernel
         if args.command == "compare-versions":
             if len(args.compiler) != 1:
                 raise ValueError("compare-versions requires exactly one compiler family")
@@ -373,7 +423,9 @@ def main(argv: list[str] | None = None) -> None:
         if args.command == "compare-versions":
             results = _filter_versions(results, args.versions)
         args.output.mkdir(parents=True, exist_ok=True)
-        if args.command in {"summary", "compare-versions"}:
+        if args.command == "compare-kernels":
+            figures = _render_kernel_comparisons(results, args, summary_plot, plt)
+        elif args.command in {"summary", "compare-versions"}:
             figures = _render_summaries(
                 results, args, summary_plot, plt
             )

@@ -16,13 +16,16 @@ function(_benchmark_compiler_slug out_var compiler_id)
 endfunction()
 
 function(_benchmark_common_target target kernel backend compiler_id compiler_version compiler_path)
+  file(APPEND "${CMAKE_BINARY_DIR}/benchmark-targets.txt" "${target}\n")
   _benchmark_compiler_slug(compiler_slug "${compiler_id}")
   set(compiler_tag "${compiler_slug}-${compiler_version}")
 
   target_include_directories(${target} PRIVATE
     "${PROJECT_SOURCE_DIR}/common"
     "${PROJECT_SOURCE_DIR}/runner")
-  target_compile_options(${target} PRIVATE ${BENCH_FLAGS})
+  set(compile_flags ${BENCH_FLAGS})
+  list(FILTER compile_flags EXCLUDE REGEX "^(-L|-Wl,)")
+  target_compile_options(${target} PRIVATE ${compile_flags})
   target_link_options(${target} PRIVATE ${BENCH_FLAGS})
   target_compile_definitions(${target} PRIVATE
     BENCH_KERNEL_NAME="${kernel}"
@@ -36,18 +39,24 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
     OUTPUT_NAME "${kernel}__${backend}__${compiler_tag}__sm${BENCH_GPU_ARCH}")
 
   if(backend STREQUAL "openmp" AND compiler_id STREQUAL "GNU")
+    set(runtime_compiler "${compiler_path}")
+    set(runtime_libraries libstdc++.so libgomp.so libgcc_s.so.1 libgomp-plugin-nvptx.so)
+  elseif(backend STREQUAL "cuda" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    set(runtime_compiler "${CMAKE_CXX_COMPILER}")
+    set(runtime_libraries libstdc++.so libgcc_s.so.1)
+  endif()
+  if(runtime_libraries)
     set(runtime_dirs)
-    foreach(library IN ITEMS libstdc++.so libgomp.so libgcc_s.so.1
-        libgomp-plugin-nvptx.so)
+    foreach(library IN LISTS runtime_libraries)
       execute_process(
-        COMMAND "${compiler_path}" "-print-file-name=${library}"
+        COMMAND "${runtime_compiler}" "-print-file-name=${library}"
         RESULT_VARIABLE lookup_status
         OUTPUT_VARIABLE library_path
         OUTPUT_STRIP_TRAILING_WHITESPACE)
       if(NOT lookup_status EQUAL 0 OR NOT IS_ABSOLUTE "${library_path}"
           OR NOT EXISTS "${library_path}")
         message(FATAL_ERROR
-          "Could not locate ${library} for ${target} using ${compiler_path}: ${library_path}")
+          "Could not locate ${library} for ${target} using ${runtime_compiler}: ${library_path}")
       endif()
       get_filename_component(runtime_dir "${library_path}" DIRECTORY)
       get_filename_component(runtime_dir "${runtime_dir}" REALPATH)
@@ -57,7 +66,9 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
     set_target_properties(${target} PROPERTIES BUILD_RPATH "${runtime_dirs}")
     # libgomp loads its NVPTX plugin with dlopen. DT_RPATH also applies to that
     # indirect lookup and takes precedence over a conflicting LD_LIBRARY_PATH.
-    target_link_options(${target} PRIVATE "-Wl,--disable-new-dtags")
+    target_link_options(${target} PRIVATE
+      "$<$<LINK_LANGUAGE:CUDA>:-Xlinker=--disable-new-dtags>"
+      "$<$<NOT:$<LINK_LANGUAGE:CUDA>>:-Wl,--disable-new-dtags>")
   endif()
 endfunction()
 

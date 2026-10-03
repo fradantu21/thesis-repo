@@ -72,6 +72,7 @@ def summary_plot(
     q1q3: bool = False,
     comparison_versions: list[str] | None = None,
     reference_results: pd.DataFrame | None = None,
+    comparison_kernels: list[str] | None = None,
 ) -> Figure:
     reference = results if reference_results is None else reference_results
     if reference.empty:
@@ -83,7 +84,16 @@ def summary_plot(
             raise ValueError("Comparison requires at least two distinct compiler versions")
         if reference["implementation"].nunique() != 1 or reference["backend"].nunique() != 1:
             raise ValueError("Compare one compiler family and backend per figure")
-    series_column = "compiler_version" if comparison_versions else "implementation"
+    if comparison_kernels:
+        if len(comparison_kernels) < 2 or len(set(comparison_kernels)) != len(comparison_kernels):
+            raise ValueError("Comparison requires at least two distinct kernel names")
+        if comparison_versions:
+            raise ValueError("Compare kernels or compiler versions separately")
+        if reference["compiler_tag"].nunique() != 1 or reference["backend"].nunique() != 1:
+            raise ValueError("Compare kernels with one compiler version and backend per figure")
+    comparison_keys = comparison_versions or comparison_kernels
+    series_column = ("kernel" if comparison_kernels else
+                     "compiler_version" if comparison_versions else "implementation")
     group_columns = ["threads", x_parameter, series_column]
     run_counts = reference.groupby(group_columns, sort=True)["run_id"].nunique()
     duplicates = run_counts[run_counts > 1]
@@ -104,8 +114,8 @@ def summary_plot(
 
     threads = sorted(int(value) for value in reference["threads"].unique())
     x_values = sorted(reference[x_parameter].unique())
-    series_keys = comparison_versions or sorted(reference["implementation"].unique())
-    if comparison_versions:
+    series_keys = comparison_keys or sorted(reference["implementation"].unique())
+    if comparison_keys:
         family = reference["implementation"].iloc[0]
         base_color = to_rgb(_color(family))
         series_colors = {
@@ -113,7 +123,11 @@ def summary_plot(
                            for channel in base_color)
             for index, version in enumerate(series_keys)
         }
-        series_labels = {version: f"{_label(family)} {version}" for version in series_keys}
+        series_labels = (
+            {name: f"{name} — {_legend_label(family, reference)}" for name in series_keys}
+            if comparison_kernels else
+            {version: f"{_label(family)} {version}" for version in series_keys}
+        )
     else:
         series_colors = {key: _color(key) for key in series_keys}
     figure, grid = plt.subplots(
@@ -133,7 +147,7 @@ def summary_plot(
             handles = []
             for index, key in enumerate(series_keys):
                 values = panel.loc[panel[series_column] == key, "value"]
-                if comparison_versions:
+                if comparison_keys:
                     label = series_labels[key]
                 else:
                     if values.empty:
@@ -181,7 +195,7 @@ def summary_plot(
         f"{name}={value}" for name, value in configuration.items()
     )
     title = (
-        f"{kernel}: {'Compiler version comparison, ' if comparison_versions else ''}"
+        f"{kernel}: {'Kernel comparison, ' if comparison_kernels else 'Compiler version comparison, ' if comparison_versions else ''}"
         f"{statistic.title()} {metric}{trim_label}\n{config_label}"
         f"\nIndependent scales per {x_parameter} column"
     )

@@ -105,8 +105,10 @@ public:
 
     check_cuda(cudaMemcpy(d_A, h_A, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(A, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(A host-to-device)");
     check_cuda(cudaMemcpy(d_B, h_B, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(B, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(B host-to-device)");
 
     naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size, element_count);
     check_cuda(cudaGetLastError(), "naive_gemm launch");
