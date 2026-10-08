@@ -1,0 +1,4 @@
+Job 720391 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/transfer_kernel_a30.yaml
+Started: 2026-10-08T16:42:14+02:00
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/cuda-nvcc-13.3.73/size-6174015488_b1_t1_s10_w1.csv

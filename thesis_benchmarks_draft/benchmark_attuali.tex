@@ -1,0 +1,188 @@
+\documentclass[12pt]{report}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[top=2.5cm, bottom=2.5cm, left=4cm, right=4cm, centering]{geometry}
+\linespread{1.5}
+\usepackage[utf8]{inputenc} % codifica UTF-8
+
+\title{Benchmark}
+\author{Francesco D'Antuono}
+
+\begin{document}
+
+\maketitle
+
+\section{Benchmark attualmente implementati}
+\subsection{Vector add}
+\texttt{vector\_add} calcola $c_i=a_i+b_i$ su tre vettori di float. \texttt{size} conta gli elementi di ogni vettore; ogni vettore occupa $4\,\texttt{size}$ byte. Il lavoro per elemento è limitato, quindi il kernel permette di confrontare il comportamento delle toolchain in un'operazione semplice con un elevato volume di accessi rispetto all'aritmetica.
+
+La configurazione A30 usa 16.777.216, 33.554.432 e 67.108.864 elementi, 56 oppure 128 blocchi/team, 128 oppure 256 thread, 100 campioni e 10 warmup. Il grafico riportato conserva il precedente insieme da 1000 campioni; i nuovi riepiloghi da 100 campioni sono disponibili nel progetto, con GCC 14/16 e Clang 14/22 separati per versione. Il confronto fra 56 e 128 verifica l'effetto della scelta del numero di blocchi, senza assumere che un blocco per SM sia sempre ottimale.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/vector_add_kernel.png}
+\caption{Vector add: riepilogo del tempo del kernel con 128 blocchi/team. Grafico esistente del progetto.}
+\label{fig:vector}
+\end{figure}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/vector_add_summary_gcc_clang.png}
+\end{center}
+
+\subsection{Trasferimento di dati}
+\texttt{transfer\_kernel} alloca un buffer, lo copia host--device e poi device--host, senza una moltiplicazione di matrici. Serve a isolare allocazione e comunicazione, evitando di confondere queste fasi con il costo del GEMM.
+
+Anche qui \texttt{size} conta float, non byte. La configurazione principale usa 6.174.015.488 elementi: ogni trasferimento muove 24.696.061.952 byte, cioè 23 GiB. Usa un blocco, un thread, 10 campioni e un warmup. L'assenza di calcolo utile rende \texttt{kernel\_ms} una metrica poco significativa per questo benchmark. Un tempo di allocazione arrotondato a zero non dimostra un'allocazione fisica gratuita o asincrona: sarebbe necessario osservare il runtime per stabilirne la causa.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/transfer_htod.png}
+\caption{Transfer kernel: tempo host--device per un buffer di 23 GiB.}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{GEMM naive}
+\texttt{naive\_gemm} calcola $C=AB$ con matrici row-major e un ciclo esterno appiattito su tutti gli $N^2$ elementi di C. Ogni iterazione ricava riga e colonna dall'indice, quindi esegue sequenzialmente il prodotto scalare di lunghezza $N$.
+\begin{verbatim}
+#pragma omp target teams distribute parallel for ...
+for (index = 0; index < N*N; ++index) {
+    row = index / N;
+    column = index % N;
+    sum = 0;
+    for (k = 0; k < N; ++k)
+        sum += A[row*N+k] * B[k*N+column];
+    C[index] = sum;
+}
+\end{verbatim}
+È il riferimento semplice per misurare quanto cambiano i tempi con direttive o riuso dei dati. L'implementazione CUDA assegna gli stessi elementi a thread tramite un ciclo grid-stride.
+\begin{center}
+\includegraphics[width=\linewidth]{plots/naive_gemm_summary_gcc_clang.png}
+\end{center}
+
+\subsection{GEMM con SIMD esterno}
+\texttt{gemm\_simd} mantiene l'algoritmo naive, aggiungendo \texttt{simd} al ciclo sugli elementi di output:
+\begin{verbatim}
+#pragma omp target teams distribute parallel for simd ...
+\end{verbatim}
+Il prodotto scalare interno resta sequenziale: non introduce una riduzione SIMD su $k$. Il benchmark misura l'effetto dell'indicazione esplicita di concorrenza delle iterazioni di output. Con GCC questa direttiva ha prodotto un miglioramento particolarmente evidente nelle matrici grandi. Il miglioramento è osservato nei dati e non è una proprietà garantita della direttiva.
+
+Il file CUDA include intenzionalmente il GEMM naive, cambiandone il nome del benchmark. CUDA non esegue quindi un'ottimizzazione specifica della direttiva OpenMP; differenze temporali fra queste due etichette CUDA non dimostrano l'effetto di SIMD.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/gemm_simd_summary_gcc_clang.png}
+\end{center}
+
+\subsection{GEMM con loop}
+\texttt{loop\_gemm} usa \texttt{target teams loop} al posto di \texttt{target teams distribute parallel for}. Mantiene una iterazione per output e lo stesso prodotto scalare, lasciando al compilatore la scelta della distribuzione prevista dal costrutto. Serve a confrontare una descrizione più generale del parallelismo con le direttive esplicite.
+
+Clang 14.0.0 non supera nel progetto la prova di compilazione e linking del costrutto combinato \texttt{target teams loop}, eseguita con warning trattati come errori. CMake segnala il target non disponibile; non inserisce un algoritmo sostitutivo.
+
+GCC 14/16, Clang 22 e NVHPC dispongono di risultati per questa variante, ma il supporto sintattico non garantisce prestazioni. 
+\begin{center}
+\includegraphics[width=\linewidth]{plots/loop_gemm_summary_gcc_clang.png}
+\end{center}
+
+\subsection{GEMM tiled con allocator}
+\texttt{tiled\_gemm} suddivide l'output in tile $16\times16$. Il team carica tile di A e B, aggiorna 256 somme e ripete lungo la dimensione interna. Tre buffer contengono A, B e le somme; le barriere impediscono l'uso di input incompleti e la loro sovrascrittura prima del termine del calcolo. Le condizioni sui bordi inseriscono zeri quando $N$ non è multiplo di 16.
+
+CUDA dichiara esplicitamente i tre array con \texttt{\_\_shared\_\_}. La versione OpenMP corrente usa un allocator nello spazio \texttt{omp\_low\_lat\_mem\_space}, con accesso del gruppo e fallback nullo. Richiede \texttt{dynamic\_allocators}; il fallimento dell'allocazione viene riportato, senza sostituire silenziosamente memoria ordinaria.
+
+Il benchmark serve a valutare riuso cooperativo e sincronizzazione, distinti dal SIMD esterno. Non tutte le toolchain supportano questa implementazione corrente: NVHPC 26.5 viene escluso esplicitamente per il requisito \texttt{dynamic\_allocators}. 
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/tiled_gemm_summary_gcc_clang.png}
+\end{center}
+
+\subsection{GEMM tiled con array condivisi}
+\texttt{tiled\_gemm\_shared} conserva tile $16\times16$, somme condivise e barriere, ma usa array dichiarati nel team e condivisi nella regione parallela OpenMP. Non chiama l'allocator dinamico. La condivisione OpenMP indica chi vede il buffer, mentre il posizionamento fisico in memoria shared GPU dipende dal compilatore; non è garantito dalla sola clausola \texttt{shared}.
+
+Questa variante permette di confrontare una formulazione più portabile con quella a allocator. Il lato CUDA include il tiled originale, senza introdurre una diversa strategia di memoria. 
+\begin{center}
+\includegraphics[width=\linewidth]{plots/tiled_gemm_shared_summary_gcc_clang.png}
+\end{center}
+
+\subsection{GEMM con tile privato di due output}
+\texttt{register\_gemm} assegna a ogni iterazione due colonne adiacenti di C nella stessa riga. Mantiene due somme scalari private e riusa ciascun valore di A per due prodotti:
+\begin{verbatim}
+float sum0 = 0, sum1 = 0;
+for (k = 0; k < N; ++k) {
+    float a = A[row*N+k];
+    sum0 += a * B[k*N+column];
+    sum1 += a * B[k*N+column+1];
+}
+\end{verbatim}
+Il codice reale controlla la presenza della seconda colonna per le dimensioni dispari. OpenMP usa il SIMD esterno; CUDA implementa esplicitamente la stessa coppia di output. Non sono presenti tile di input cooperativi, allocator o barriere di team. Il nome suggerisce l'intenzione di mantenere le somme in registri, senza certificare il posizionamento effettivo a livello di codice macchina.
+
+L'esperimento verifica se il riuso locale di A compensa la maggiore pressione sui registri e il diverso accesso a B. Per GCC 14 a $N=2048$, 128 team e 256 thread, registra 41,461 ms: meglio del naive (1026,699 ms), ma peggio di \texttt{gemm\_simd} (35,174 ms). Non segue quindi che elaborare più colonne sia sempre conveniente.
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/register_gemm_summary_gcc_clang.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=\linewidth]{plots/nvhpc_naive_simd_tiled_shared_register_comparison.png}
+\end{center}
+
+\section{Confronti fra versioni dei compilatori}
+\subsection{GCC 16 rispetto a GCC 14}
+Nel GEMM naive con 128 team e 256 thread si osserva:
+\begin{center}
+\small
+\begin{tabular}{r|r|r|r}
+$N$ & GCC 14 (ms) & GCC 16 (ms) & $T_{16}/T_{14}$ \\
+\hline
+256  & 2,652 & 4,457 & 1,681 \\
+512  & 15,307 & 18,185 & 1,188 \\
+1024 & 117,533 & 117,636 & 1,001 \\
+2048 & 1026,699 & 1101,190 & 1,073 \\
+\end{tabular}
+\end{center}
+GCC 16 è più lento in questi run, e la perdita di performance è minimale.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/naive_gcc_versions.png}
+\caption{GEMM naive: confronto fra GCC 14.2.1 e 16.2.0, 128 blocchi/team e 128/256 thread.}
+\label{fig:gcc}
+\end{figure}
+
+Il fenomeno compare anche con SIMD. A 128 thread, per $N=256$, GCC 14 impiega 0,860 ms e GCC 16 2,950 ms; a $N=2048$ i tempi sono 35,101 e 39,989 ms. Tuttavia una versione più recente non è sempre peggiore: in \texttt{register\_gemm} con $N=1024$ e 256 thread, GCC 16 impiega 4,821 ms contro 4,886 ms di GCC 14. Le conclusioni sono quindi specifiche per kernel e configurazione.
+
+La documentazione GCC NVPTX aiuta a motivare lo studio di SIMD e della distribuzione del lavoro, ma non identifica da sola la causa delle differenze fra queste versioni. Pressione sui registri, accessi alla memoria e costi del runtime sono ipotesi da verificare con codice generato o profiling.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/gcc14_tiled_comparison.png}
+\par\medskip
+\includegraphics[width=\linewidth]{plots/gcc14_naive_simd_loop_comparison.png}
+\caption{Confronto dei kernel GEMM per GCC 14. I casi privi di dati non costituiscono tempi nulli.}
+\label{fig:gcckernels}
+\end{figure}
+
+\subsection{Clang 14 rispetto a Clang 22}
+Per il naive, con 128 team e 256 thread, i dati mostrano:
+\begin{center}
+\small
+\begin{tabular}{r|r|r|r}
+$N$ & Clang 14 (ms) & Clang 22 (ms) & $T_{14}/T_{22}$ \\
+\hline
+256  & 0,192 & 0,109 & 1,764 \\
+512  & 1,040 & 0,438 & 2,373 \\
+1024 & 7,662 & 3,081 & 2,487 \\
+2048 & 133,312 & 47,442 & 2,810 \\
+\end{tabular}
+\end{center}
+Il divario aumenta in questi casi: a $N=2048$ Clang 14 richiede circa 2,81 volte il tempo di Clang 22.
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/naive_clang_versions.png}
+\caption{GEMM naive: confronto fra Clang 14.0.0 e 22.1.8.}
+\label{fig:clang}
+\end{figure}
+
+Clang 22 accetta \texttt{target teams loop}, ma il relativo GEMM è molto più lento del suo naive nei casi disponibili. La versione del compilatore e il supporto di una direttiva sono dunque due informazioni distinte dalla qualità del codice generato.
+
+\begin{figure}[ht]
+\includegraphics[width=\linewidth]{plots/clang22_naive_loop_comparison.png}
+\par\medskip
+\includegraphics[width=\linewidth]{plots/clang22_other_kernels_comparison.png}
+\caption{Kernel GEMM per Clang 22. Il caso loop a dimensione 2048 non è disponibile nei dati locali. I valori tiled allocator sono storici e non verificano il supporto del sorgente corrente.}
+\label{fig:clang22kernels}
+\end{figure}
+
+\section{Conclusioni}
+Gli esperimenti disponibili mostrano che il semplice SIMD esterno può ridurre fortemente il costo del GEMM GCC, mentre un tiling cooperativo non è automaticamente efficace. Il riuso locale di due output e la condivisione cooperativa di tile sono strategie diverse: introducono costi differenti e non hanno una graduatoria universale.
+\end{document}
+
+% Aggiornamento copertura: tutti gli otto kernel attivi hanno CSV.
+% Configurazioni A30 mancanti: loop_gemm Clang 14 (tutte), Clang 22 N=2048 t128/t256.

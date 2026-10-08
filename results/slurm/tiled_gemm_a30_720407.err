@@ -1,0 +1,6 @@
+srun: Job step aborted: Waiting up to 62 seconds for job step to finish.
+slurmstepd: error: *** STEP 720407.0 ON node09 CANCELLED AT 2026-10-08T19:57:20 DUE TO JOB REQUEUE ***
+slurmstepd: error: *** JOB 720407 ON node09 CANCELLED AT 2026-10-08T19:57:20 DUE TO JOB REQUEUE ***
+error: No executable found for kernel=tiled_gemm, backend=openmp, compiler=clang-22.1.8, architecture=sm_80
+srun: error: node09: task 0: Exited with exit code 1
+Config failed with exit status 1: /home/f.dantuono1/personal/thesis-environment/configs/tiled_gemm_a30.yaml

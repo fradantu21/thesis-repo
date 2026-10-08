@@ -1,0 +1,3 @@
+srun: Job step aborted: Waiting up to 62 seconds for job step to finish.
+slurmstepd: error: *** STEP 720376.0 ON node09 CANCELLED AT 2026-10-08T15:40:58 ***
+slurmstepd: error: *** JOB 720376 ON node09 CANCELLED AT 2026-10-08T15:40:58 ***

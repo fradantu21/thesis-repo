@@ -1,8 +1,9 @@
 kernel: loop_gemm
 backends: [cuda, openmp]
 compilers:
-  cuda: [nvcc]
-  openmp: [gcc-14.2.1, gcc-16.2.0, clang-14.0.0, clang-22.1.8, nvhpc]
+  cuda: [nvcc-13.3.73]
+  # Clang 14 does not support the target teams loop construct used here.
+  openmp: [gcc-14.2.1, gcc-16.2.0, clang-22.1.8, nvhpc]
 architectures:
   cuda: sm_80
   openmp: sm_80

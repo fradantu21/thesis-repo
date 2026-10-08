@@ -6,6 +6,7 @@ import math
 import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 from .executables import BenchmarkExecutable
@@ -187,5 +188,17 @@ def run_experiment(
         executable.metadata["kernel"],
         executable.metadata["backend"],
     )
-    csv_path.write_text(_format_csv(process.stdout), encoding="utf-8")
+    # Publish only complete CSVs: a requeued job must not skip a partial write.
+    temporary_path = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=csv_path.parent,
+            prefix=f".{csv_path.name}.", suffix=".tmp", delete=False,
+        ) as temporary:
+            temporary_path = Path(temporary.name)
+            temporary.write(_format_csv(process.stdout))
+        temporary_path.replace(csv_path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
     return csv_path

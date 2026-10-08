@@ -56,8 +56,8 @@ private:
     const int team_count = blocks;
     int ran_on_device = 0;
     int allocation_failed = 0;
-#pragma omp target teams device(device) is_device_ptr(A, B, C) \
-    num_teams(team_count) thread_limit(thread_count) map(from: ran_on_device) map(tofrom: allocation_failed) \
+#pragma omp target teams device(device) is_device_ptr(A, B, C)                                                 \
+    num_teams(team_count) thread_limit(thread_count) map(from : ran_on_device) map(tofrom : allocation_failed) \
     shared(ran_on_device, allocation_failed)
     {
       // One low-latency allocation per team, shared by all its threads.
@@ -77,6 +77,7 @@ private:
             tile_allocator = omp_init_allocator(omp_low_lat_mem_space, 2, traits);
             if (tile_allocator != omp_null_allocator)
               tile_storage = static_cast<float *>(
+                  /* 3: 16x16 tiles */
                   omp_alloc(3 * 256 * sizeof(float), tile_allocator));
             if (!tile_storage) {
 #pragma omp atomic write
@@ -92,7 +93,7 @@ private:
             const int thread_stride = omp_get_num_threads();
             const std::size_t team_id = omp_get_team_num();
             const std::size_t team_stride = omp_get_num_teams();
-            const std::size_t tiles_per_side = N / 16 + (N % 16 != 0);
+            const std::size_t tiles_per_side = N / 16 + (N % 16 != 0); // ceil(N/16)
             const std::size_t tile_count = tiles_per_side * tiles_per_side;
             for (std::size_t tile = team_id; tile < tile_count; tile += team_stride) {
               const std::size_t row_base = (tile / tiles_per_side) * 16;

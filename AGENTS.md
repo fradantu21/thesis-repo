@@ -67,6 +67,9 @@ result.kernel_timings.push_back(elapsed_ms(start, end));
 
 - Add a sweep YAML under `configs/` using the existing schema: kernel, backends,
   compilers, architectures, parameters, blocks, threads, samples, and warmups.
+- Every CUDA sweep config must explicitly select `cuda: [nvcc-13.3.73]`
+  under `compilers`, including future configs. Do not use the unversioned
+  `nvcc` selector or NVCC 13.2.78 unless the user changes this requirement.
 - For GEMM comparisons, use matching sizes and launch settings. Preserve each
   compiler version's separate build directory and matching runtime library
   paths; avoid global library-path changes that mix compiler runtimes.

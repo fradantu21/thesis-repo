@@ -1,0 +1,7 @@
+copied_plot,original_project_path
+plots/naive_gcc_versions.png,results/plots/sm80/naive_gemm/compare-versions-q1q3-mean_gcc-14.2.1+gcc-16.2.0_x-size-256+512+1024+2048_backend-openmp_b128_t128+256_s100_w10/kernel_ms.png
+plots/naive_clang_versions.png,results/plots/sm80/naive_gemm/compare-versions-q1q3-mean_clang-14.0.0+clang-22.1.8_x-size-256+512+1024+2048_backend-openmp_b128_t128+256_s100_w10/kernel_ms.png
+plots/vector_add_kernel.png,results/plots/sm80/vector_add/summary-q1q3-mean_clang-14.0.0+gcc-14.2.1+nvcc-13.3.73+nvhpc-26.5.0_x-size-16777216+33554432+67108864_b128_t128+256_s1000_w10/kernel_ms.png
+plots/transfer_htod.png,results/plots/sm80/transfer_kernel/summary-q1q3-mean_clang-14.0.0+gcc-14.2.1+nvcc-13.3.73+nvhpc-26.5.0_x-size-6174015488_b1_t1_s10_w1/htod_ms.png
+plots/gcc14_kernel_comparison.png,results/plots/sm80/naive_gemm+gemm_simd+loop_gemm+register_gemm+tiled_gemm+tiled_gemm_shared/compare-kernels-q1q3-mean_gcc-14.2.1_x-size-256+512+1024+2048_backend-openmp_b128_t128+256_s100_w10/kernel_ms.png
+plots/clang22_kernel_comparison.png,results/plots/sm80/naive_gemm+gemm_simd+loop_gemm+register_gemm+tiled_gemm+tiled_gemm_shared/compare-kernels-q1q3-mean_clang-22.1.8_x-size-256+512+1024+2048_backend-openmp_b128_t128+256_s100_w10/kernel_ms.png

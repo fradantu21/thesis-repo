@@ -1,0 +1,11 @@
+Job 720385 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/naive_gemm_a30.yaml
+Started: 2026-10-08T16:41:36+02:00
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-256_b128_t128_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-512_b128_t128_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-1024_b128_t128_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-2048_b128_t128_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-256_b128_t256_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-512_b128_t256_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-1024_b128_t256_s100_w10.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/naive_gemm/cuda-nvcc-13.3.73/size-2048_b128_t256_s100_w10.csv

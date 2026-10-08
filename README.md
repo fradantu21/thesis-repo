@@ -92,6 +92,55 @@ cmake --preset openmp-clang-sm80 -DCMAKE_CXX_COMPILER=/path/to/clang++
 
 ## Run benchmarks
 
+### Queue configs on node09
+
+Use the existing executables and submit one Slurm job per A30 config from the
+cluster login node:
+
+```bash
+cd ~/personal/thesis-environment
+./submit_node09.sh
+```
+
+By default this selects `configs/*_a30.yaml` in filename order. To choose
+configs and their execution order explicitly:
+
+```bash
+./submit_node09.sh configs/gemm_simd_a30.yaml configs/register_gemm_a30.yaml
+```
+
+Each job requests partition `gpu-excl`, node `node09`, and exclusive node use.
+Jobs are chained with `afterany`: the next config is released when the previous
+job finally ends, including failure or cancellation. Submission returns immediately;
+there is no interactive `salloc` session and no build step. Each job loads
+`setup_env.sh` and runs `srun python3 -u -m bench sweep --skip-existing` for its
+config. `--skip-existing` is used on the first run and every restart. Missing
+executables fail explicitly. CSVs are published through an atomic rename, so
+an interrupted write does not publish an incomplete final CSV.
+
+Slurm sends the batch shell `USR1` about 60 seconds before the allocation's
+deadline. The shell calls `scontrol requeue` to return the same job to the
+queue, retaining its dependencies. On restart, completed CSVs are skipped;
+the interrupted benchmark starts again. Stdout/stderr logs append across
+restarts and identify the restart count. This requires the cluster to permit
+job-owner requeueing; rejection is reported explicitly. Normal benchmark
+failures are not retried automatically. A single benchmark must fit within
+one allocation's usable time, because individual samples are not checkpointed.
+
+No time or memory requests are specified. Slurm's partition defaults and
+administrative limits still apply; queueing separately does not make an
+individual config unlimited. Check the partition settings with
+`scontrol show partition gpu-excl`.
+
+Logs are stored separately for each config/job under `results/slurm/` and are
+included by `./fetch_results`. Inspect queued jobs with:
+
+```bash
+squeue -u "$USER"
+```
+
+### Kernel variants
+
 `register_gemm` applies register tiling to the `gemm_simd` computation. Each
 OpenMP SIMD iteration or CUDA thread computes two adjacent output columns
 in one row. Two scalar accumulators retain partial sums across the full inner
