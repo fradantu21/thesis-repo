@@ -1,0 +1,19 @@
+Job 720575 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/transfer_kernel_a30.yaml
+Started: 2026-10-13T19:07:16+02:00
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/cuda-nvcc-13.3.73/size-134217728_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/cuda-nvcc-13.3.73/size-268435456_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/cuda-nvcc-13.3.73/size-6174015488_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-clang-22.1.8/size-134217728_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-clang-22.1.8/size-268435456_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-clang-22.1.8/size-6174015488_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-nvhpc-26.5.0/size-134217728_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-nvhpc-26.5.0/size-268435456_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-nvhpc-26.5.0/size-6174015488_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-14.2.1/size-134217728_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-14.2.1/size-268435456_b1_t1_s10_w1.csv
+Skipping existing result: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-14.2.1/size-6174015488_b1_t1_s10_w1.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-16.2.0/size-134217728_b1_t1_s10_w1.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-16.2.0/size-268435456_b1_t1_s10_w1.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel/openmp-gcc-16.2.0/size-6174015488_b1_t1_s10_w1.csv
+Config completed: /home/f.dantuono1/personal/thesis-environment/configs/transfer_kernel_a30.yaml

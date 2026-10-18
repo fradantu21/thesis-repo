@@ -1,0 +1,11 @@
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+transfer_kernel,cuda,true,0,0.000000,230.094116,160.925949,0.997797
+transfer_kernel,cuda,true,1,0.000000,173.639771,160.966400,1.040717
+transfer_kernel,cuda,true,2,0.000000,173.770859,166.376358,1.045707
+transfer_kernel,cuda,true,3,0.000000,246.770325,161.066071,1.043462
+transfer_kernel,cuda,true,4,0.000000,173.650986,160.891312,1.054252
+transfer_kernel,cuda,true,5,0.000000,173.657501,160.906967,1.041499
+transfer_kernel,cuda,true,6,0.000000,236.080688,160.887100,0.729345
+transfer_kernel,cuda,true,7,0.000000,173.732635,160.854507,1.052279
+transfer_kernel,cuda,true,8,0.000000,173.652390,160.839828,1.042040
+transfer_kernel,cuda,true,9,0.000000,240.713501,160.870331,1.042070

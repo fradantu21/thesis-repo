@@ -1,0 +1,3 @@
+error: No executable found for kernel=vector_add_gcc, vector_add, backend=openmp, compiler=gcc-14.2.1, architecture=sm_80
+srun: error: node09: task 0: Exited with exit code 1
+Config failed with exit status 1: /home/f.dantuono1/personal/thesis-environment/configs/vector_add_gcc_a30.yaml

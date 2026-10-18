@@ -2,12 +2,13 @@ kernel: transfer_kernel
 backends: [cuda,openmp]
 compilers:
   cuda: [nvcc-13.3.73]
-  openmp: [clang, nvhpc, gcc]
+  openmp: [clang-22.1.8, nvhpc-26.5.0, gcc-14.2.1, gcc-16.2.0]
 architectures:
   cuda: sm_80
   openmp: sm_80
 parameters:
-  size: [6174015488] #23 GB
+  # Counts float elements (4 bytes each): 512 MiB, 1 GiB, and 23 GiB.
+  size: [134217728, 268435456, 6174015488]
 blocks: [1]
 threads: [1]
 samples: 10

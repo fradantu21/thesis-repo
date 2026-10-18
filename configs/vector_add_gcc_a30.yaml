@@ -1,0 +1,14 @@
+kernel: vector_add_gcc
+backends: [openmp]
+compilers:
+  openmp: [gcc-14.2.1, gcc-16.2.0]
+architectures:
+  openmp: sm_80
+parameters:
+  # Float element counts, as in vector_add_a30.yaml.
+  size: [16777216, 33554432, 67108864]
+blocks: [56, 128]
+# OpenMP workers: 128/32 and 256/32; no further division in the kernel.
+threads: [4, 8]
+samples: 100
+warmups: 10

@@ -1,0 +1,28 @@
+Job 720828 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/vector_add_gcc_a30.yaml
+Started: 2026-10-15T18:06:03+02:00
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-16777216_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-33554432_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-67108864_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-16777216_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-33554432_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-67108864_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-16777216_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-33554432_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-67108864_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-16777216_b128_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-33554432_b128_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-14.2.1/size-67108864_b128_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-16777216_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-33554432_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-67108864_b56_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-16777216_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-33554432_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-67108864_b56_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-16777216_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-33554432_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-67108864_b128_t4_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-16777216_b128_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-33554432_b128_t8_s100_w10.csv
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add_gcc/openmp-gcc-16.2.0/size-67108864_b128_t8_s100_w10.csv
+Config completed: /home/f.dantuono1/personal/thesis-environment/configs/vector_add_gcc_a30.yaml

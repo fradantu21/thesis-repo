@@ -2,7 +2,7 @@ kernel: transfer_kernel
 backends: [cuda, openmp]
 compilers:
   cuda: [nvcc-13.3.73]
-  openmp: [clang]
+  openmp: [clang-22.1.8]
 architectures:
   cuda: sm_75
   openmp: sm_75

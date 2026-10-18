@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import argparse
 import re
+import tempfile
+from io import BytesIO
 from numbers import Real
 from pathlib import Path
 
@@ -75,6 +77,7 @@ def _parser() -> argparse.ArgumentParser:
 
     for command, help_text in (
         ("summary", "Plot run comparisons"),
+        ("stddev", "Plot standard deviation across all recorded samples in the summary grid"),
         ("compare-versions", "Compare versions of one compiler side by side"),
         ("compare-kernels", "Compare kernels with matching compiler versions"),
     ):
@@ -85,6 +88,13 @@ def _parser() -> argparse.ArgumentParser:
         if comparison:
             summary.add_argument("--versions", nargs="+", required=True,
                                  help="at least two exact compiler versions, in bar order")
+        if command == "stddev":
+            summary.set_defaults(stat="stddev", trim_percent=0.0, q1q3=False)
+            summary.add_argument(
+                "--x-parameter",
+                help="kernel parameter for the x-axis (default: size or the only parameter)",
+            )
+            continue
         selection = summary.add_mutually_exclusive_group()
         selection.add_argument("--trim-percent", type=float, default=0.0)
         selection.add_argument(
@@ -216,7 +226,32 @@ def _save_figure(
     figures: list[object],
     pyplot: object,
 ) -> None:
-    figure.savefig(path, dpi=300, bbox_inches="tight")
+    # Finish rendering before creating any output directories.
+    with BytesIO() as buffer:
+        figure.savefig(
+            buffer, format=path.suffix.lstrip("."), dpi=300, bbox_inches="tight"
+        )
+        missing_directories = []
+        directory = path.parent
+        while not directory.exists():
+            missing_directories.append(directory)
+            directory = directory.parent
+        temporary_path = None
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as output:
+                temporary_path = Path(output.name)
+                output.write(buffer.getbuffer())
+            temporary_path.replace(path)
+        except OSError:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+            for directory in missing_directories:
+                try:
+                    directory.rmdir()
+                except OSError:
+                    pass
+            raise
     print(path)
     if show:
         figures.append(figure)
@@ -265,7 +300,7 @@ def _render_summaries(
             ]
             if comparison:
                 control_parts.insert(0, f"backend-{_file_part(configuration['backend'])}")
-            plot_type = "compare-versions" if comparison else "summary"
+            plot_type = args.command
             plot_name = "_".join(
                 [
                     f"{plot_type}-{reduction}-{args.stat}",
@@ -280,7 +315,6 @@ def _render_summaries(
                 / _file_part(kernel)
                 / plot_name
             )
-            plot_directory.mkdir(parents=True, exist_ok=True)
             for metric in args.metric or METRICS:
                 if args.q1q3:
                     metric_results = retain_q1_q3(configuration_results, metric)
@@ -335,7 +369,6 @@ def _render_kernel_comparisons(results, args, summary_plot, pyplot):
                       f"b{configuration['blocks']}", f"t{_joined_values(runs['threads'])}",
                       f"s{configuration['samples']}", f"w{configuration['warmups']}"])
         directory = args.output / _file_part(configuration["architecture"]) / _file_part(kernel_name) / "_".join(parts)
-        directory.mkdir(parents=True, exist_ok=True)
         for metric in args.metric or METRICS:
             selected = retain_q1_q3(runs, metric) if args.q1q3 else trim_farthest_from_median(runs, metric, args.trim_percent)
             figure = summary_plot(selected, kernel_name, configuration, x_parameter,
@@ -382,7 +415,6 @@ def _render_traces(
                 / _file_part(kernel)
                 / plot_name
             )
-            plot_directory.mkdir(parents=True, exist_ok=True)
             for metric in args.metric or METRICS:
                 figure = trace_plot(
                     configuration_results, kernel, configuration, metric
@@ -422,10 +454,9 @@ def main(argv: list[str] | None = None) -> None:
         results = _filter_results(load_results(args.input), args)
         if args.command == "compare-versions":
             results = _filter_versions(results, args.versions)
-        args.output.mkdir(parents=True, exist_ok=True)
         if args.command == "compare-kernels":
             figures = _render_kernel_comparisons(results, args, summary_plot, plt)
-        elif args.command in {"summary", "compare-versions"}:
+        elif args.command in {"summary", "stddev", "compare-versions"}:
             figures = _render_summaries(
                 results, args, summary_plot, plt
             )

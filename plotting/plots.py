@@ -74,6 +74,8 @@ def summary_plot(
     reference_results: pd.DataFrame | None = None,
     comparison_kernels: list[str] | None = None,
 ) -> Figure:
+    if statistic == "stddev" and (trim_percent or q1q3):
+        raise ValueError("Standard deviation requires all samples without trimming or Q1-Q3 filtering")
     reference = results if reference_results is None else reference_results
     if reference.empty:
         raise ValueError(f"Cannot plot an empty summary for {kernel}")
@@ -108,9 +110,13 @@ def summary_plot(
         summary = grouped.median().rename("value")
     elif statistic == "mean":
         summary = grouped.mean().rename("value")
+    elif statistic == "stddev":
+        # Describe the complete recorded run; a singleton has zero deviation.
+        summary = grouped.std(ddof=0).rename("value")
     else:
         raise ValueError(f"Unknown summary statistic: {statistic}")
     summary = summary.reset_index()
+    unit = "ms"
 
     threads = sorted(int(value) for value in reference["threads"].unique())
     x_values = sorted(reference[x_parameter].unique())
@@ -165,7 +171,7 @@ def summary_plot(
                 bars = axis.bar(
                     position, float(values.iloc[0]), width=bar_width,
                     color=series_colors[key],
-                    label=f"{label}: {float(values.iloc[0]):.6g} ms",
+                    label=f"{label}: {float(values.iloc[0]):.6g} {unit}",
                 )
                 handles.append(bars)
             axis.set_ylim(0, upper_limit)
@@ -190,16 +196,17 @@ def summary_plot(
     elif trim_percent:
         trim_label = f", {trim_percent:g}% trimmed"
     else:
-        trim_label = ", raw samples"
+        trim_label = ", all samples (population standard deviation, divisor N)" if statistic == "stddev" else ", raw samples"
     config_label = ", ".join(
         f"{name}={value}" for name, value in configuration.items()
     )
     title = (
         f"{kernel}: {'Kernel comparison, ' if comparison_kernels else 'Compiler version comparison, ' if comparison_versions else ''}"
-        f"{statistic.title()} {metric}{trim_label}\n{config_label}"
+        f"{'Standard deviation' if statistic == 'stddev' else statistic.title()} {metric}{trim_label}\n{config_label}"
         f"\nIndependent scales per {x_parameter} column"
     )
-    return _finish(figure, list(grid.flat), title, f"{metric} (ms)")
+    ylabel = f"Standard deviation of {metric} ({unit})" if statistic == "stddev" else f"{metric} ({unit})"
+    return _finish(figure, list(grid.flat), title, ylabel)
 
 
 def trace_plot(

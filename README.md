@@ -18,7 +18,8 @@ The same list is passed during compilation and linking.
 
 The implemented kernels are `vector_add`, `transfer_kernel`, `naive_gemm`,
 `gemm_simd`, `loop_gemm`, `tiled_gemm`, `tiled_gemm_shared`,
-and `register_gemm`.
+`register_gemm`, `tiled_gemm_gcc`, `heat_diffusion`, `heat_diffusion_gcc`,
+and `vector_add_gcc`.
 `transfer_kernel` measures one device allocation and one transfer in each
 direction without launching computation; its `kernel_ms` value is always zero.
 
@@ -141,6 +142,137 @@ squeue -u "$USER"
 
 ### Kernel variants
 
+`vector_add_gcc` computes `c[i] = a[i] + b[i]` with
+`target teams distribute parallel for simd`. The OpenMP target is restricted
+to GCC; other compiler builds report it as unavailable. Initialization probes
+for GPU execution and rejects host fallback. It uses the existing four host
+timing stages, allocation/transfer error checks, and complete output validation.
+`size` counts float elements, with overflow checked before allocation.
+
+The new variant uses deterministic varied inputs with exactly representable
+FP32 sums: `a[i]=((i%257)-128)/16` and `b[i]=((i%31)-15)/8`, with signed
+subtraction. Validation compares every result against a double-precision sum
+and rejects nonfinite values. Its CUDA reference performs the same addition
+on identical inputs, with synchronization after each launch and individual
+transfer, including warmups; it does not implement an OpenMP SIMD optimization.
+The original `vector_add` retains its constant inputs of 1 and 2, so a
+comparison also changes input values as well as the directive/worker settings.
+No speedup is claimed.
+
+The GCC 14/16 config uses the baseline sizes, 56/128 blocks, 100 samples, and
+10 warmups. Its thread counts are four/eight OpenMP workers, corresponding
+to 128/32 and 256/32 hardware threads under GCC's warp mapping. The kernel
+receives these counts directly and does not divide again. No explicit schedule
+or SIMD width is added.
+
+Build and run on node09:
+
+```bash
+cmake --preset openmp-gcc14-sm80
+cmake --build --preset openmp-gcc14-sm80 --target vector_add_gcc_openmp --parallel 4
+cmake --preset openmp-gcc16-sm80
+cmake --build --preset openmp-gcc16-sm80 --target vector_add_gcc_openmp --parallel 4
+python3 -m bench sweep --config configs/vector_add_gcc_a30.yaml --skip-existing
+```
+
+`heat_diffusion` implements the fixed-step heat evolution selected from the
+[ENCCS mini-app](https://enccs.github.io/openmp-gpu/miniapp/), using FP64,
+two device-resident fields, a five-point stencil, and fixed boundary cells.
+The paper's Laplace application instead uses Jacobi iteration to find a steady
+state with convergence reductions; this kernel does not reproduce that case.
+At equilibrium, the heat equation reduces to the Laplace equation.
+
+`--size N` is the interior dimension of a square grid; storage is `(N+2)^2`
+doubles per field. `--steps K` is a positive number of time steps (default
+1000). Initial interior temperatures are 5 in a centered disk of radius `N/6`
+and 65 elsewhere. The top, bottom, left, and right halo temperatures are 85,
+5, 70, and 20; top/bottom values take precedence at corners. These assignments
+define this project's ENCCS-inspired input, not a claimed exact copy of its
+source initialization. Diffusivity is 0.5, grid spacing is 0.01 in both
+directions, and the time step is the stability limit
+`dx²*dy² / (2*alpha*(dx²+dy²))`.
+
+Every sample allocates two fields, initializes both on the device, performs
+the complete `steps` loop, and copies back the final field. `kernel_ms` measures
+the whole evolution; it is not the duration of a single step. Host-to-device
+time covers two field copies; device-to-host time covers one.
+
+Both backends use host-controlled time-step loops with fields kept on the GPU,
+following the ENCCS execution pattern. CUDA launches one stencil kernel per
+step, checks the launch, synchronizes its completion, and swaps host pointer
+roles. Every individual transfer is also synchronized, including warmups.
+OpenMP uses synchronous `target teams distribute parallel for collapse(2)`
+regions, with no explicit schedule or SIMD policy. An initialization probe
+rejects host fallback. `kernel_ms` includes the complete step loop, launches,
+completion waits, and host pointer swaps. No full-grid transfer occurs between
+steps. The temporary cooperative CUDA implementation has been removed; no
+cooperative-launch support or resident-grid restriction is required.
+
+`validate()` evolves an independent CPU reference for the same number of steps
+and checks every final value. Boundary values must match exactly; interior
+values use tolerance `1e-9 * max(1, abs(expected))`, with nonfinite results
+rejected. CPU validation is outside measured stages and can take substantial
+time for large grids and many steps. No plotting, image output, convergence
+test, or max/add reduction is part of this mini-app.
+
+After syncing, build on node09 and run:
+
+```bash
+./build_sm80.sh
+python3 -m bench sweep --config configs/heat_diffusion_a30.yaml --skip-existing
+```
+
+The example A30 sweep uses four sizes, 1000 steps, 128 blocks, 128/256 threads,
+20 samples, and one warmup. These are project sweep choices, not the paper's
+experimental parameters. For queued execution:
+
+```bash
+./submit_node09.sh configs/heat_diffusion_a30.yaml
+```
+
+`heat_diffusion_gcc` distributes rows between OpenMP teams/workers and applies
+SIMD to the inner column loop:
+
+```cpp
+#pragma omp target teams distribute parallel for ...
+for (std::size_t row = 1; row <= N; ++row) {
+  #pragma omp simd
+  for (std::size_t column = 1; column <= N; ++column) {
+    // Update one cell from the previous field.
+  }
+}
+```
+
+This exposes neighboring columns to SIMD within each time step, with no
+`collapse` clause. The
+host-controlled step loop, FP64 arithmetic, initial/boundary temperatures,
+device-resident grids, validation, and timing remain those of `heat_diffusion`.
+`kernel_ms` still records the total time for all steps. The requested thread
+count is passed directly to OpenMP. The GCC 14/16 config requests four and eight
+workers, representing 128/32 and 256/32 hardware threads under GCC's warp
+mapping; the kernel does not divide these values again. No explicit schedule
+or SIMD width is added. The OpenMP target is restricted to GCC,
+with explicit build warnings for other compilers. Its optional CUDA reference
+includes the base CUDA implementation under the new benchmark name; CUDA does
+not implement the OpenMP-specific SIMD directive. No speedup is established.
+
+Build and benchmark on node09:
+
+```bash
+cmake --preset openmp-gcc14-sm80
+cmake --build --preset openmp-gcc14-sm80 --target heat_diffusion_gcc_openmp --parallel 4
+cmake --preset openmp-gcc16-sm80
+cmake --build --preset openmp-gcc16-sm80 --target heat_diffusion_gcc_openmp --parallel 4
+python3 -m bench sweep --config configs/heat_diffusion_gcc_a30.yaml --skip-existing
+```
+
+Compare with the baseline:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel heat_diffusion heat_diffusion_gcc --compiler-tag gcc-14.2.1 --q1q3
+```
+
 `register_gemm` applies register tiling to the `gemm_simd` computation. Each
 OpenMP SIMD iteration or CUDA thread computes two adjacent output columns
 in one row. Two scalar accumulators retain partial sums across the full inner
@@ -233,6 +365,57 @@ Compare the collected data with:
 ```bash
 python3 -m plotting compare-kernels \
   --kernel naive_gemm gemm_simd tiled_gemm --q1q3
+```
+
+### GCC-specific tiled GEMM
+
+`tiled_gemm_gcc` retains the 16×16 tiles, three team-accessible buffers,
+low-latency allocator with null fallback, and barriers of `tiled_gemm`.
+For GCC NVPTX, the requested `--threads` count is divided by 32 before
+`thread_limit` and `num_threads`: 128 requests four OpenMP workers and 256
+requests eight. The CSV retains the original requested count. Counts below 32
+or not divisible by 32 are rejected. `size` is the square matrix dimension.
+
+The 256 elements of each tile are split into eight contiguous groups of 32.
+Worker `tid` owns groups `tid`, `tid + actual_worker_count`, and so on, with
+`omp simd` over the 32 neighboring elements in each group. Four workers own two
+groups each; eight workers own one each. Initialization, input loading,
+computation, and output storage all use this ownership and SIMD structure.
+The inner 16-term dot product stays sequential. No explicit OpenMP schedule or
+`simdlen` is added. Inputs, full-output validation, barriers, and host timing
+remain the same as `tiled_gemm`.
+
+This tests whether contiguous SIMD access reduces the shared-memory conflicts
+observed in the earlier worker-stride version. Memory-barrier stalls and local
+memory traffic also require profiling; this change is not a proven fix for them.
+The ignored `references.md` records the motivation and complete before/after
+tile-phase code. Existing CSVs describe the earlier implementation; preserve
+them by collecting this experiment in a separate results root:
+
+```bash
+python3 -m bench --results-root results/raw-contiguous \
+  sweep --config configs/tiled_gemm_gcc_a30.yaml
+```
+
+The OpenMP target is built only with GCC; other compilers receive an explicit
+configuration warning. The CUDA reference reuses the original tiled CUDA
+implementation and does not apply the GCC worker conversion. The sweep below
+requests only GCC 14 and GCC 16, using their existing separate build directories
+and runtime library paths. No performance improvement is established yet.
+
+Build and run on node09:
+
+```bash
+cmake --preset openmp-gcc14-sm80
+cmake --build --preset openmp-gcc14-sm80 --target tiled_gemm_gcc_openmp --parallel 4
+cmake --preset openmp-gcc16-sm80
+cmake --build --preset openmp-gcc16-sm80 --target tiled_gemm_gcc_openmp --parallel 4
+python3 -m bench sweep --config configs/tiled_gemm_gcc_a30.yaml --skip-existing
+```
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel tiled_gemm tiled_gemm_gcc --compiler-tag gcc-14.2.1 --q1q3
 ```
 
 `loop_gemm` uses `target teams loop` for the outer output-element loop in
@@ -436,6 +619,22 @@ The x-axis defaults to `size`, or to the kernel's only filename parameter. Use
 `--x-parameter NAME` when a kernel has multiple parameters. Any other varying
 parameters must be selected with `--param NAME=VALUE` so configurations are not
 silently combined.
+
+To plot standard deviation over all recorded samples using the same summary grid:
+
+```bash
+python3 -m plotting stddev --kernel naive_gemm --metric kernel_ms
+```
+
+The command accepts the summary data filters and output options. It calculates
+population standard deviation, `sqrt(sum((x - mean(x))**2) / N)`, separately
+for each run, including all outliers. Values are in ms; a one-sample run has
+zero standard deviation.
+Rows represent thread counts and columns represent sizes, with the same colors
+and independent column scales as summary. Trimming and Q1-Q3 filtering are not
+available. Output directories start with `stddev-raw-stddev`.
+If multiple versions of a compiler are present, select one with
+`--compiler-tag` as for summary to avoid combining separate runs.
 
 Plots are also separated by architecture, blocks, requested samples, and
 warmups. These values appear in each title and configuration directory. This

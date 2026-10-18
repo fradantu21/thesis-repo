@@ -1,0 +1,210 @@
+#include "kernel_interface.hpp"
+#include "parse.hpp"
+#include <omp.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstddef>
+#include <limits>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+// Fixed-step, double-precision heat diffusion inspired by the ENCCS mini-app.
+// The grids include a fixed one-cell halo. No image generation is included.
+class HeatDiffusionOpenMP : public Kernel {
+private:
+  std::size_t size = 0;
+  std::size_t steps = 1000;
+  std::size_t pitch = 0;
+  std::size_t element_count = 0;
+  int threads = 0;
+  int blocks = 0;
+  int device = 0;
+  double *initial = nullptr;
+  double *output = nullptr;
+  double *d_a = nullptr;
+  double *d_b = nullptr;
+
+  static float elapsed_ms(const std::chrono::high_resolution_clock::time_point &start,
+                          const std::chrono::high_resolution_clock::time_point &end) {
+    return std::chrono::duration<float, std::milli>(end - start).count();
+  }
+
+  void free_device() {
+    if (d_a) omp_target_free(d_a, device);
+    if (d_b) omp_target_free(d_b, device);
+    d_a = nullptr;
+    d_b = nullptr;
+  }
+
+  double *evolve() {
+    double *previous = d_a;
+    double *next = d_b;
+    const std::size_t N = size;
+    const std::size_t row_pitch = pitch;
+    const double alpha = 0.5;
+    const double dx2 = 0.01 * 0.01;
+    const double dy2 = dx2;
+    const double dt = dx2 * dy2 / (2.0 * alpha * (dx2 + dy2));
+    const double alpha_dt = alpha * dt;
+    const int thread_count = threads;
+    const int team_count = blocks;
+    for (std::size_t step = 0; step < steps; ++step) {
+#pragma omp target teams distribute parallel for collapse(2) device(device) \
+    is_device_ptr(previous, next) num_teams(team_count) thread_limit(thread_count)
+      for (std::size_t row = 1; row <= N; ++row) {
+        for (std::size_t column = 1; column <= N; ++column) {
+          const std::size_t index = row * row_pitch + column;
+          const double center = previous[index];
+          next[index] = center + alpha_dt *
+              ((previous[index + row_pitch] - 2.0 * center + previous[index - row_pitch]) / dx2 +
+               (previous[index + 1] - 2.0 * center + previous[index - 1]) / dy2);
+        }
+      }
+      // Completed steps exchange roles; no whole-field copy between steps.
+      std::swap(previous, next);
+    }
+    return previous;
+  }
+
+  void execute(BenchmarkResult *result) {
+    using clock = std::chrono::high_resolution_clock;
+    const std::size_t bytes = element_count * sizeof(double);
+    auto start = clock::now();
+    d_a = static_cast<double *>(omp_target_alloc(bytes, device));
+    d_b = static_cast<double *>(omp_target_alloc(bytes, device));
+    if (!d_a || !d_b) throw std::bad_alloc();
+    auto end = clock::now();
+    if (result) result->alloc_times.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    const int host = omp_get_initial_device();
+    if (omp_target_memcpy(d_a, initial, bytes, 0, 0, device, host) != 0)
+      throw std::runtime_error("heat_diffusion initial-to-a copy failed");
+    if (omp_target_memcpy(d_b, initial, bytes, 0, 0, device, host) != 0)
+      throw std::runtime_error("heat_diffusion initial-to-b copy failed");
+    end = clock::now();
+    if (result) result->kernel_HtoD.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    double *final_field = evolve();
+    end = clock::now();
+    if (result) result->kernel_timings.push_back(elapsed_ms(start, end));
+
+    start = clock::now();
+    if (omp_target_memcpy(output, final_field, bytes, 0, 0, host, device) != 0)
+      throw std::runtime_error("heat_diffusion final-field copy failed");
+    end = clock::now();
+    if (result) result->kernel_DtoH.push_back(elapsed_ms(start, end));
+    free_device();
+  }
+
+public:
+  void initialize(const BenchmarkArgs &benchmark_args,
+                  const KernelArgs &kernel_args) override {
+    device = omp_get_default_device();
+    if (device < 0 || device >= omp_get_num_devices())
+      throw std::runtime_error("heat_diffusion requires an OpenMP target device");
+    int on_device = 0;
+#pragma omp target device(device) map(from: on_device)
+    { on_device = !omp_is_initial_device(); }
+    if (!on_device)
+      throw std::runtime_error("heat_diffusion rejects OpenMP host fallback");
+    threads = benchmark_args.thread_count;
+    blocks = benchmark_args.block_count;
+    const auto size_arg = kernel_args.values.find("size");
+    if (size_arg == kernel_args.values.end())
+      throw std::invalid_argument("Missing --size");
+    size = parse_positive_size(size_arg->second, "--size");
+    const auto steps_arg = kernel_args.values.find("steps");
+    if (steps_arg != kernel_args.values.end())
+      steps = parse_positive_size(steps_arg->second, "--steps");
+    if (size > std::numeric_limits<std::size_t>::max() - 2)
+      throw std::invalid_argument("--size is too large");
+    pitch = size + 2;
+    if (pitch > std::numeric_limits<std::size_t>::max() / pitch)
+      throw std::invalid_argument("--size is too large");
+    element_count = pitch * pitch;
+    if (element_count > std::numeric_limits<std::size_t>::max() / sizeof(double))
+      throw std::invalid_argument("--size is too large");
+
+    initial = new double[element_count];
+    output = new double[element_count];
+    // ENCCS-inspired cold disk in a warm field and four fixed boundaries.
+    // These side assignments and the radius define this project's initial data.
+    const double center = (static_cast<double>(size) + 1.0) / 2.0;
+    const double radius = static_cast<double>(size) / 6.0;
+    for (std::size_t row = 0; row < pitch; ++row) {
+      for (std::size_t column = 0; column < pitch; ++column) {
+        double temperature;
+        if (row == 0)
+          temperature = 85.0;
+        else if (row == pitch - 1)
+          temperature = 5.0;
+        else if (column == 0)
+          temperature = 70.0;
+        else if (column == pitch - 1)
+          temperature = 20.0;
+        else {
+          const double x = static_cast<double>(row) - center;
+          const double y = static_cast<double>(column) - center;
+          temperature = x * x + y * y < radius * radius ? 5.0 : 65.0;
+        }
+        initial[row * pitch + column] = temperature;
+        output[row * pitch + column] = std::numeric_limits<double>::quiet_NaN();
+      }
+    }
+  }
+
+  void run_warmup() override { execute(nullptr); }
+  void run_sample(BenchmarkResult &result) override { execute(&result); }
+
+  bool validate() override {
+    // Independently evolve the full initial field on the CPU, outside timing.
+    // Keep the halo fixed and check every output element, including the halo.
+    std::vector<double> previous(initial, initial + element_count);
+    std::vector<double> next(previous);
+    const double alpha = 0.5;
+    const double dx2 = 0.01 * 0.01;
+    const double dy2 = dx2;
+    const double dt = dx2 * dy2 / (2.0 * alpha * (dx2 + dy2));
+    for (std::size_t step = 0; step < steps; ++step) {
+      for (std::size_t row = 1; row <= size; ++row) {
+        for (std::size_t column = 1; column <= size; ++column) {
+          const std::size_t index = row * pitch + column;
+          const double center = previous[index];
+          const double vertical =
+              (previous[index - pitch] - 2.0 * center + previous[index + pitch]) / dx2;
+          const double horizontal =
+              (previous[index - 1] - 2.0 * center + previous[index + 1]) / dy2;
+          next[index] = center + alpha * dt * (vertical + horizontal);
+        }
+      }
+      previous.swap(next);
+    }
+    for (std::size_t index = 0; index < element_count; ++index) {
+      const double expected = previous[index];
+      const double actual = output[index];
+      const bool halo = index / pitch == 0 || index / pitch == pitch - 1 ||
+                        index % pitch == 0 || index % pitch == pitch - 1;
+      if (!std::isfinite(actual) || !std::isfinite(expected))
+        return false;
+      if (halo ? actual != expected
+               : std::abs(actual - expected) > 1e-9 * std::max(1.0, std::abs(expected)))
+        return false;
+    }
+    return true;
+  }
+
+  const char *name() const override { return "heat_diffusion"; }
+
+  ~HeatDiffusionOpenMP() override {
+    free_device();
+    delete[] initial;
+    delete[] output;
+  }
+};
+
+Kernel *create_kernel() { return new HeatDiffusionOpenMP(); }
