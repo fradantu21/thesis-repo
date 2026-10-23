@@ -2,7 +2,7 @@ kernel: gemm_simd
 backends: [cuda, openmp]
 compilers:
   cuda: [nvcc-13.3.73]
-  openmp: [gcc-14.2.1, gcc-16.2.0, clang-22.1.8, nvhpc-26.5.0]
+  openmp: [gcc-14.2.1, gcc-16.2.0, clang-14.0.0, clang-22.1.8, nvhpc-26.5.0]
 architectures:
   cuda: sm_80
   openmp: sm_80
@@ -11,4 +11,5 @@ parameters:
 blocks: [128]
 threads: [128, 256, 512, 1024]
 samples: 100
+batch_size: 20
 warmups: 10

@@ -34,6 +34,8 @@ def validate_csv(
     if len(rows) != expected_samples:
         raise ValueError(f"Expected {expected_samples} samples, received {len(rows)}")
     for index, row in enumerate(rows):
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f"Malformed CSV row at sample {index}")
         if row["benchmark"] != expected_kernel or row["backend"] != expected_backend:
             raise ValueError(
                 f"Unexpected benchmark identity at sample {index}: "
@@ -63,12 +65,10 @@ def _gnu_runtime_library_dirs(executable: BenchmarkExecutable) -> list[str]:
         raise RuntimeError("GCC executable metadata does not contain its compiler path")
 
     directories: list[str] = []
-    for library in (
-        "libstdc++.so",
-        "libgcc_s.so.1",
-        "libgomp.so",
-        "libgomp-plugin-nvptx.so",
-    ):
+    libraries = ["libstdc++.so", "libgcc_s.so.1", "libgomp.so"]
+    if executable.metadata["backend"] == "openmp":
+        libraries.append("libgomp-plugin-nvptx.so")
+    for library in libraries:
         try:
             result = subprocess.run(
                 [str(compiler_path), f"-print-file-name={library}"],
@@ -107,6 +107,9 @@ def experiment_csv_path(
     samples: int,
     warmups: int,
     kernel_parameters: dict[str, str],
+    *,
+    batch_index: int | None = None,
+    batch_size: int = 20,
 ) -> Path:
     """Return the exact result destination without creating directories."""
     architecture = executable.metadata["gpu_architecture"].replace("_", "")
@@ -128,6 +131,8 @@ def experiment_csv_path(
         f"s{samples}",
         f"w{warmups}",
     ]
+    if batch_index is not None:
+        name_parts.extend([f"batch-{batch_index}", f"batchsize-{batch_size}"])
     return result_dir / ("_".join(name_parts) + ".csv")
 
 
@@ -140,9 +145,15 @@ def run_experiment(
     samples: int,
     warmups: int,
     kernel_parameters: dict[str, str],
+    *,
+    batch_index: int | None = None,
+    batch_size: int = 20,
+    total_samples: int | None = None,
 ) -> Path:
     csv_path = experiment_csv_path(
-        executable, results_root, blocks, threads, samples, warmups, kernel_parameters
+        executable, results_root, blocks, threads,
+        samples if total_samples is None else total_samples, warmups, kernel_parameters,
+        batch_index=batch_index, batch_size=batch_size,
     )
     csv_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -157,8 +168,38 @@ def run_experiment(
         command.extend([f"--{key}", str(value)])
 
     environment = os.environ.copy()
-    if executable.metadata["backend"] == "openmp":
+    backend = executable.metadata["backend"]
+    if backend == "openmp" and "host_threads" in kernel_parameters:
+        host_workers = int(kernel_parameters["host_threads"])
+        if host_workers <= 0:
+            raise ValueError("host_threads must be positive")
+        allocated = environment.get("SLURM_CPUS_PER_TASK")
+        if allocated and host_workers > int(allocated):
+            raise ValueError(
+                f"GPU task benchmark requests {host_workers} host workers but Slurm "
+                f"allocated {allocated} CPUs per task; submit the matching config "
+                "with ./submit_node09.sh or request enough CPUs"
+            )
+    if backend == "openmp":
         environment["OMP_TARGET_OFFLOAD"] = "MANDATORY"
+    elif backend == "openmp-cpu":
+        environment.pop("OMP_TARGET_OFFLOAD", None)
+        environment["OMP_NUM_THREADS"] = str(threads)
+        environment["OMP_DYNAMIC"] = "FALSE"
+        thread_limit = environment.get("OMP_THREAD_LIMIT")
+        if thread_limit and threads > int(thread_limit):
+            raise ValueError(
+                f"CPU benchmark requests {threads} workers but OMP_THREAD_LIMIT={thread_limit}; "
+                "raise or unset that limit before running"
+            )
+        allocated = environment.get("SLURM_CPUS_PER_TASK")
+        if allocated and threads > int(allocated):
+            raise ValueError(
+                f"CPU benchmark requests {threads} workers but Slurm allocated "
+                f"{allocated} CPUs per task; request --cpus-per-task={threads} "
+                "or submit the CPU config with ./submit_node09.sh"
+            )
+    if backend in {"openmp", "openmp-cpu"}:
         runtime_dirs = _gnu_runtime_library_dirs(executable)
         if runtime_dirs:
             inherited_dirs = environment.get("LD_LIBRARY_PATH", "").split(os.pathsep)
@@ -202,3 +243,17 @@ def run_experiment(
         if temporary_path is not None:
             temporary_path.unlink(missing_ok=True)
     return csv_path
+
+
+def existing_batch_is_complete(
+    path: Path, samples: int, executable: BenchmarkExecutable
+) -> bool:
+    if not path.is_file():
+        return False
+    try:
+        validate_csv(path.read_text(encoding="utf-8"), samples,
+                     executable.metadata["kernel"], executable.metadata["backend"])
+    except (ValueError, OSError):
+        print(f"Incomplete or invalid batch will be rerun: {path}", flush=True)
+        return False
+    return True

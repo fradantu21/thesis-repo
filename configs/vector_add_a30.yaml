@@ -9,6 +9,7 @@ architectures:
 parameters:
   size: [16777216, 33554432, 67108864]
 blocks: [56,128]
-threads: [128, 256]
+threads: [128, 256, 8]
 samples: 100
+batch_size: 20
 warmups: 10

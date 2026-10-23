@@ -82,3 +82,35 @@ result.kernel_timings.push_back(elapsed_ms(start, end));
   the server; provide commands for the user to execute manually on node09.
 - Report what changed and which builds, tests, or measurements were actually
   performed. Do not claim a speedup without measurements.
+
+## Batched measurements
+
+- Run measurements in batches of 20 samples by default. Preserve the requested
+  total sample count and record batch identity so completed batches can be
+  resumed independently with `--skip-existing`.
+- For matching launch settings and kernel parameters, rotate through compilers
+  after each batch, rather than collecting every batch of one compiler first.
+- Plot the median of the batch medians. Summary error bars span the 25th to
+  75th percentiles of those batch medians; these are not confidence intervals.
+- Preserve raw timings. Do not relabel historical unbatched measurements as
+  independently collected batches or pool them with the new protocol.
+
+## Explicit asynchronous and CPU variants
+
+- `heat_diffusion_async` is the user-requested exception to synchronization
+  after every CUDA kernel launch: enqueue ordered steps on one stream, check
+  launch errors, and synchronize once after the final step. Memory transfers
+  retain their individual completion checks.
+- Its OpenMP steps use `target nowait` with dependencies to preserve step
+  order, followed by a final `taskwait` before timing ends or output is read.
+- For this variant only, `allocation_ms` records host enqueue duration;
+  `kernel_ms` records the full enqueue-to-completion duration. These intervals
+  overlap and must not be added. Document this meaning when comparing metrics.
+- CPU OpenMP implementations live in `kernel_cpu.cpp` alongside GPU sources.
+  Use distinct CPU backend/architecture metadata and actual CPU worker counts;
+  do not apply the GCC GPU warp conversion or require GPU offload for CPU runs.
+- `heat_diffusion_task` uses explicit dependent CPU tasks, each containing a
+  synchronous GPU target step. Its CUDA reference intentionally reuses
+  `heat_diffusion_async`, including that variant's synchronization exception
+  and overlapping enqueue/total timing fields. Keep `host_threads` distinct
+  from GPU `threads` and request sufficient Slurm CPUs for the host team.

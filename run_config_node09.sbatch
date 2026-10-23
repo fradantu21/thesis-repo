@@ -7,7 +7,9 @@ project_root="$1"
 config="$2"
 cd "$project_root"
 source "$project_root/setup_env.sh"
-export OMP_TARGET_OFFLOAD=MANDATORY
+# bench selects mandatory offload only for GPU OpenMP executables, and clears
+# it for CPU runs. CPU jobs receive their configured worker allocation.
+unset OMP_TARGET_OFFLOAD
 export PYTHONUNBUFFERED=1
 
 requeue_before_timeout() {

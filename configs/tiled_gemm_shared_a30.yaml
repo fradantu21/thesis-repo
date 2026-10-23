@@ -11,4 +11,5 @@ parameters:
 blocks: [128]
 threads: [128, 256]
 samples: 100
+batch_size: 20
 warmups: 10

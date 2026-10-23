@@ -18,10 +18,31 @@ The same list is passed during compilation and linking.
 
 The implemented kernels are `vector_add`, `transfer_kernel`, `naive_gemm`,
 `gemm_simd`, `loop_gemm`, `tiled_gemm`, `tiled_gemm_shared`,
-`register_gemm`, `tiled_gemm_gcc`, `heat_diffusion`, `heat_diffusion_gcc`,
+`tiled_gemm_gcc`, `heat_diffusion_double`,
+`heat_diffusion_float`, `heat_diffusion_async`, `heat_diffusion_task`, `heat_diffusion_gcc`,
 and `vector_add_gcc`.
 `transfer_kernel` measures one device allocation and one transfer in each
 direction without launching computation; its `kernel_ms` value is always zero.
+
+`naive_gemm` uses three explicit loops in `i`, `j`, `k` order in both OpenMP
+and CUDA. Each output element uses a local `float` accumulator over k and is
+written once, so C needs no zero initialization. OpenMP uses `collapse(2)` to
+parallelize the i and j loops. CUDA distributes rows across blocks and columns
+across threads, with strides to cover arbitrary matrix sizes. A, B, and C are
+allocated per warmup/sample; all three allocations count toward `allocation_ms`.
+The CUDA references for `gemm_simd` and `loop_gemm` include this implementation
+and inherit the change. Existing CSVs are not regenerated; use a separate
+results root for new runs to avoid mixing code versions or skipping them with
+`--skip-existing`.
+
+`gemm_simd` preserves its flattened output loop: `index` identifies one
+output, with row `index / N` and column `index % N`. OpenMP applies
+`target teams distribute parallel for simd` to that loop, without `collapse`.
+Each output uses a scalar accumulator over the sequential `k` loop.
+`loop_gemm` uses the same flattened output loop with `target teams loop`,
+also without `collapse`.
+Both warmups use the same computation as measured samples. Recollect
+measurements after rebuilding if existing data came from a different version.
 
 ## A30 build (`sm_80`)
 
@@ -107,7 +128,7 @@ By default this selects `configs/*_a30.yaml` in filename order. To choose
 configs and their execution order explicitly:
 
 ```bash
-./submit_node09.sh configs/gemm_simd_a30.yaml configs/register_gemm_a30.yaml
+./submit_node09.sh configs/gemm_simd_a30.yaml configs/loop_gemm_a30.yaml
 ```
 
 Each job requests partition `gpu-excl`, node `node09`, and exclusive node use.
@@ -122,11 +143,13 @@ an interrupted write does not publish an incomplete final CSV.
 Slurm sends the batch shell `USR1` about 60 seconds before the allocation's
 deadline. The shell calls `scontrol requeue` to return the same job to the
 queue, retaining its dependencies. On restart, completed CSVs are skipped;
-the interrupted benchmark starts again. Stdout/stderr logs append across
+the interrupted batch starts again; completed batches remain available. Stdout/stderr logs append across
 restarts and identify the restart count. This requires the cluster to permit
 job-owner requeueing; rejection is reported explicitly. Normal benchmark
-failures are not retried automatically. A single benchmark must fit within
-one allocation's usable time, because individual samples are not checkpointed.
+failures are not retried automatically. A single batch, including startup, warmups, validation and cleanup, must fit
+within one allocation's usable time. A sample interrupted inside a batch is
+not checkpointed. Smaller batches improve restart granularity; they do not
+change Slurm's partition limits or requeue permissions.
 
 No time or memory requests are specified. Slurm's partition defaults and
 administrative limits still apply; queueing separately does not make an
@@ -175,7 +198,7 @@ cmake --build --preset openmp-gcc16-sm80 --target vector_add_gcc_openmp --parall
 python3 -m bench sweep --config configs/vector_add_gcc_a30.yaml --skip-existing
 ```
 
-`heat_diffusion` implements the fixed-step heat evolution selected from the
+`heat_diffusion_double` implements the fixed-step heat evolution selected from the
 [ENCCS mini-app](https://enccs.github.io/openmp-gpu/miniapp/), using FP64,
 two device-resident fields, a five-point stencil, and fixed boundary cells.
 The paper's Laplace application instead uses Jacobi iteration to find a steady
@@ -183,8 +206,8 @@ state with convergence reductions; this kernel does not reproduce that case.
 At equilibrium, the heat equation reduces to the Laplace equation.
 
 `--size N` is the interior dimension of a square grid; storage is `(N+2)^2`
-doubles per field. `--steps K` is a positive number of time steps (default
-1000). Initial interior temperatures are 5 in a centered disk of radius `N/6`
+values per field (8 bytes each for FP64, 4 bytes for FP32). `--steps K` is a
+positive number of time steps (default 1000). Initial interior temperatures are 5 in a centered disk of radius `N/6`
 and 65 elsewhere. The top, bottom, left, and right halo temperatures are 85,
 5, 70, and 20; top/bottom values take precedence at corners. These assignments
 define this project's ENCCS-inspired input, not a claimed exact copy of its
@@ -219,16 +242,33 @@ After syncing, build on node09 and run:
 
 ```bash
 ./build_sm80.sh
-python3 -m bench sweep --config configs/heat_diffusion_a30.yaml --skip-existing
+python3 -m bench sweep --config configs/heat_diffusion_double_a30.yaml --skip-existing
 ```
 
-The example A30 sweep uses four sizes, 1000 steps, 128 blocks, 128/256 threads,
-20 samples, and one warmup. These are project sweep choices, not the paper's
-experimental parameters. For queued execution:
+`heat_diffusion_float` uses the same stencil, initialization, launch settings,
+and host timing with FP32 fields and FP32 stencil coefficients/arithmetic.
+The disk geometry is computed identically for both precisions, so every grid
+starts with the same temperatures. Its independent CPU reference still uses
+FP64. FP32 interior results use tolerance `1e-4 * max(1, abs(expected))`;
+FP64 retains `1e-9`. Both reject nonfinite values and require exact boundaries.
+These are numerical validation tolerances, not bitwise equality guarantees.
+
+The FP32 and FP64 A30 sweeps use four sizes, 1000 steps, 128 blocks,
+128/256 threads, and 100 measured executions split into five batches of 20.
+Each batch starts a new executable and performs one warmup. These are project
+sweep choices, not the paper's experimental parameters. For queued execution:
 
 ```bash
-./submit_node09.sh configs/heat_diffusion_a30.yaml
+./submit_node09.sh configs/heat_diffusion_double_a30.yaml configs/heat_diffusion_float_a30.yaml
 ```
+
+The original `heat_diffusion` sources/config are now named
+`heat_diffusion_double`. Existing raw CSVs were moved to that directory and
+their benchmark column renamed without changing measurements. They remain
+historical single-run measurements; they are not five-batch measurements.
+Existing plots and Slurm logs under the old name are preserved as historical
+artifacts, including the original plot titles. Regenerate plots from the raw
+CSVs to obtain current labels. No existing data is relabeled as FP32.
 
 `heat_diffusion_gcc` distributes rows between OpenMP teams/workers and applies
 SIMD to the inner column loop:
@@ -246,7 +286,7 @@ for (std::size_t row = 1; row <= N; ++row) {
 This exposes neighboring columns to SIMD within each time step, with no
 `collapse` clause. The
 host-controlled step loop, FP64 arithmetic, initial/boundary temperatures,
-device-resident grids, validation, and timing remain those of `heat_diffusion`.
+device-resident grids, validation, and timing remain those of `heat_diffusion_double`.
 `kernel_ms` still records the total time for all steps. The requested thread
 count is passed directly to OpenMP. The GCC 14/16 config requests four and eight
 workers, representing 128/32 and 256/32 hardware threads under GCC's warp
@@ -270,31 +310,7 @@ Compare with the baseline:
 
 ```bash
 python3 -m plotting compare-kernels \
-  --kernel heat_diffusion heat_diffusion_gcc --compiler-tag gcc-14.2.1 --q1q3
-```
-
-`register_gemm` applies register tiling to the `gemm_simd` computation. Each
-OpenMP SIMD iteration or CUDA thread computes two adjacent output columns
-in one row. Two scalar accumulators retain partial sums across the full inner
-loop, and each loaded A value is reused for both outputs. Odd matrix sizes
-are supported by guarding the second column. There are no cooperative shared
-tiles, device allocators, or team barriers in this variant. It retains the
-outer `target teams distribute parallel for simd` directive in OpenMP, without
-an explicit schedule or inner-loop reduction. Register allocation and SIMD
-lowering remain compiler decisions; neither acceptance nor naming proves a
-speedup. Adjacent output pairing also changes lane memory-access patterns.
-
-Both backends preserve the existing inputs, full-output validation, host timing,
-and CUDA synchronization. OpenMP host fallback is explicitly rejected. The
-config covers GCC 14/16, Clang 14/22, NVHPC, and NVCC with the usual sizes,
-128 blocks, and 128/256 requested threads. It does not need the unsupported
-NVHPC dynamic allocator directive used by the cooperative tiled variants.
-
-```bash
-./build_sm80.sh
-python3 -m bench sweep --config configs/register_gemm_a30.yaml
-python3 -m plotting compare-kernels \
-  --kernel gemm_simd register_gemm naive_gemm --q1q3
+  --kernel heat_diffusion_double heat_diffusion_gcc --compiler-tag gcc-14.2.1 --q1q3
 ```
 
 `tiled_gemm_shared` preserves the earlier team-shared-array implementation as
@@ -487,7 +503,7 @@ python3 -m bench sweep \
   --skip-existing
 ```
 
-Use `--skip-existing` to run only combinations whose destination CSV is missing:
+Use `--skip-existing` to resume only missing or invalid batches:
 
 ```bash
 python3 -m bench sweep \
@@ -497,8 +513,10 @@ python3 -m bench sweep \
 
 The check uses the exact result path, including architecture, kernel, backend,
 compiler version, kernel parameters, blocks, threads, samples, and warmups.
-It checks for an existing file only; CSV contents are not revalidated.
-Skipped combinations print `Skipping existing result: <path>`.
+It also includes batch index and batch size. Existing batch CSV contents are
+validated for row count, sample indices, identity, correctness and finite timings.
+Skipped batches print `Skipping existing batch: <path>`. Historical CSVs without
+batch metadata do not satisfy this check and remain separate from new results.
 To use another destination, pass `--results-root /path/to/results` before `sweep`.
 
 Install the optional command name in a virtual environment with:
@@ -509,13 +527,71 @@ python3 -m venv .venv
 .venv/bin/kernel-bench list
 ```
 
+## Batched execution and compiler rotation
+
+All shipped sweep configs explicitly request `samples: 100` and
+`batch_size: 20`, giving five batches per compiler and configuration. General
+kernel configs select NVCC 13.3.73, GCC 14.2.1/16.2.0, Clang 14.0.0/22.1.8,
+and NVHPC 26.5.0. `tiled_gemm` excludes NVHPC and `loop_gemm` excludes Clang 14.
+The three kernels restricted to GCC in CMake (`tiled_gemm_gcc`,
+`heat_diffusion_gcc`, and `vector_add_gcc`) retain GCC 14/16 configs.
+Local configs retain architecture `sm_75`; their selected compiler versions
+require matching builds for that architecture. Config filenames are preserved,
+including older names referring to individual compiler families.
+
+`samples` remains the total number of measured samples per compiler and
+configuration. `batch_size` defaults to 20; set it in YAML or override it with
+`python3 -m bench sweep --config CONFIG --batch-size 20 --skip-existing`.
+`bench run` also accepts `--batch-size`. For example:
+
+```yaml
+samples: 100
+batch_size: 20
+warmups: 10
+```
+
+This launches five separate processes per compiler, each with 20 measured
+samples and its own 10 warmups. For each size/blocks/threads configuration,
+the sweep runs batch 1 with compiler A, then B, then C (including CUDA),
+then batch 2 with A, B, C, and so on, in the config's backend/compiler order.
+On resume, completed batches are skipped in that rotation. Each invocation is
+announced before launch and its published file is printed immediately afterward.
+A total below 20 produces one shorter batch; a nonmultiple of 20 ends with a
+shorter batch. Every batch median has equal weight, including a shorter last
+batch; use totals divisible by the batch size for equally sized batches.
+
+For each timing metric, the new summary bar is the median of the batch medians:
+`median(median(batch_1), ..., median(batch_5))`. Error bars span the 25th to
+75th percentiles of those batch medians (linear interpolation). They describe
+variation between batches, not confidence intervals. One batch gives a zero
+width interval and cannot measure variation between batches. All raw samples
+are retained in their batch files. Each executable still receives an ordinary
+`--samples 20`; no C++ runner or timing changes are needed.
+
+Plot commands automatically use this statistic for batch data, including
+compiler-version and kernel comparisons. Older `--stat`, `--q1q3` and
+`--trim-percent` settings apply only to legacy CSVs; a notice explains this
+when batch data is selected. Legacy single-run CSVs are plotted separately and
+are never retroactively split into batches. Select new data with
+`--batch-size 20`, or legacy data with `--batch-size 0`. Summary output names
+include the protocol and batch size to prevent overwriting legacy plots.
+`stddev` remains a legacy raw-run command; use `summary` for batch data.
+
+A summary requires all batches of each selected run; it reports incomplete
+series and asks you to resume rather than presenting a partial estimate as the
+final result. Traces can show incomplete runs, label their completed batch
+count, and offset sample indices by batch position. Changing batch size starts
+a different result series. When benchmark code changes, use a fresh results
+root or remove its previous batch files; `--skip-existing` cannot detect source
+changes.
+
 ## Results
 
-Each configuration is stored as one CSV under:
+Each completed batch is stored as one CSV under:
 
 ```text
 results/raw/<architecture>/<kernel>/<backend>-<compiler>/
-  <kernel-parameters>_bN_tN_sN_wN.csv
+  <kernel-parameters>_bN_tN_sN_wN_batch-I_batchsize-B.csv
 ```
 
 All four timing columns use fixed-point notation with exactly six decimal
@@ -527,7 +603,7 @@ for samples, and `w` for warmups. For example:
 
 ```text
 results/raw/sm80/naive_gemm/openmp-clang-14.0.0/
-  size-256_b128_t256_s100_w10.csv
+  size-256_b128_t256_s100_w10_batch-0_batchsize-20.csv
 ```
 
 `--blocks` controls CUDA launch blocks and OpenMP `num_teams`. It defaults to
@@ -545,13 +621,17 @@ Rebuild the executables to use these inputs; existing CSVs keep their old data.
 With `--warmups 0`, no preliminary OpenMP target region or data transfer
 executes before sample zero.
 
-Running the same configuration again replaces that CSV unless the sweep uses
-`--skip-existing`. Failed runs print an error and do not create a result file.
+Running the same configuration again replaces its batch CSVs unless the sweep
+uses `--skip-existing`. Failed batches print an error and publish no final CSV.
+Completed batches from earlier invocations are retained.
 
 ## Plot results
 
 Summary and trace legends include the compiler version, for example
-`OpenMP GCC 16.2.0`. Implementation colors and plot layouts are retained.
+`OpenMP GCC 16.2.0`. Summary figures show the compiler/color legend once at
+the top. Below each subplot, colored dots identify the corresponding timing
+values in milliseconds. Kernel and compiler-version comparisons use the same
+arrangement, with their compared series in the shared legend.
 
 The `--input` directory is the raw-results root (`results/raw` by default).
 Plotting reads the architecture-first layout documented above, including compact
@@ -763,3 +843,190 @@ ctest --test-dir build/openmp-clang-sm80 --output-on-failure
 ```
 
 GPU tests require compatible hardware and reject OpenMP host fallback.
+
+## Asynchronous FP32 heat diffusion
+
+`heat_diffusion_async` uses the same FP32 stencil, fixed halo, initial field,
+steps, and full FP64 reference validation as `heat_diffusion_float`. CUDA submits
+all steps to the same default stream, checks each launch, and synchronizes once
+after the final submission. Each step therefore consumes the completed output
+of the preceding step. OpenMP submits `target ... nowait` tasks with a shared
+`depend(inout: dependency_token)` chain and finishes with one `taskwait`.
+Pointer values are captured for each task before exchanging the two buffer
+roles. Transfers retain the synchronous timing and completion rules.
+
+For this kernel only, **`allocation_ms` means the host duration of submitting
+all time steps**, including launch checks or OpenMP task creation. Physical
+buffer allocation is performed before the timed transfers and is excluded from
+this field. `kernel_ms` measures the full host interval from starting evolution
+through final completion; it includes the enqueue interval. These two fields
+overlap and must not be added together. `htod_ms` and `dtoh_ms` retain their
+usual meanings. Warmups follow the same submission and final completion path.
+
+A CUDA stream can apply submission backpressure, and OpenMP permits target
+tasks to execute immediately even with `nowait`. Consequently, the enqueue
+measurement can include runtime waits or actual execution; it is not a promise
+that the host queued every step before the device started. The steps remain
+sequential because each depends on the preceding field. Removing intermediate
+host waits does not permit independent execution of dependent stencil steps.
+Unsupported compiler directives remain build errors, and OpenMP initialization
+rejects host fallback.
+
+On node09, build existing presets and submit the matching GPU sweep:
+
+```bash
+./build_sm80.sh
+./submit_node09.sh configs/heat_diffusion_async_a30.yaml
+```
+
+The config requests 256, 512, 1024, and 2048 interior cells per side, 1000 steps,
+128 blocks, 128/256 threads, all configured GPU compiler versions, and 100
+samples in batches of 20. Plot with:
+
+```bash
+python3 -m plotting summary --kernel heat_diffusion_async --batch-size 20
+```
+
+### CPU GEMM and heat diffusion
+
+`naive_gemm` and `heat_diffusion_float` also provide `kernel_cpu.cpp` sources,
+selected by the `openmp-cpu` backend and `cpu` architecture. Their CPU configs
+are `configs/naive_gemm_cpu.yaml` and `configs/heat_diffusion_float_cpu.yaml`.
+Each requests 32 and 64 actual OpenMP workers, `blocks: [1]`, and 100 samples
+in batches of 20, using only GCC 16.2.0. These worker
+counts are not divided by the GPU warp size. `size` remains the square matrix
+or interior grid dimension; heat diffusion retains its fixed one-cell halo
+and 1000 steps per sample.
+
+CPU GEMM uses explicit `i-k-j` loops. Threads own distinct output rows; the
+innermost `j` loop uses `omp simd`, traversing contiguous rows of B and C.
+Each sample clears C before timing the multiplication so repeated samples do
+not accumulate previous results. This loop order differs from the GPU naive
+implementation's `i-j-k` output accumulation and should be considered when
+comparing their execution times.
+
+CPU heat diffusion uses one parallel region for the whole evolution. An
+`omp for` distributes interior rows and `omp simd` handles contiguous columns.
+The implicit barrier at the end of each row loop completes a time step before
+the next one reads its results. Each worker swaps its private input/output
+pointers after that barrier, so pointer swapping needs no extra shared update
+or barrier. The initial field, FP32 update, fixed boundaries, and full FP64
+reference validation match the GPU float implementation.
+
+CPU `allocation_ms` measures allocating the per-sample output/work buffers.
+Input creation, field restoration, and GEMM output zeroing happen outside both
+allocation and computation timing. Kernel timing includes the complete
+parallel multiplication or all heat time steps, including required barriers.
+Both transfer metrics are zero because these implementations use host memory.
+Validation runs outside timing. No CPU performance improvement is assumed
+without measurements.
+
+
+### Building, running, and plotting CPU benchmarks
+
+CPU OpenMP uses GCC 16.2.0 through the `openmp-cpu-gcc16` preset,
+with its own build directory and matching host runtime libraries. Build and
+queue the CPU configurations with:
+
+```bash
+./build_cpu.sh
+./submit_node09.sh configs/naive_gemm_cpu.yaml configs/heat_diffusion_float_cpu.yaml
+```
+
+The preset enables host OpenMP with `-O3`, `-DNDEBUG`, `-fopenmp`, and
+`-ffp-contract=fast`, without CUDA detection or NVIDIA offload probes.
+The default build loads `setup_env.sh`. Both CPU configs select only
+`gcc-16.2.0`; GPU compiler selections are configured separately.
+
+CPU runs set `OMP_NUM_THREADS` to the selected worker count, disable dynamic
+team sizing, and clear `OMP_TARGET_OFFLOAD` for that process. An inherited
+`OMP_THREAD_LIMIT` below the requested count produces an explicit error.
+
+`submit_node09.sh` selects CPU configs only when explicitly passed; the
+no-argument default remains `configs/*_a30.yaml`. A CPU config requests its
+largest worker count as Slurm `--cpus-per-task` (64 for the supplied configs).
+Slurm must expose enough CPUs on node09, including hardware threads if needed.
+A machine with 32 physical cores and 64 hardware threads does not by itself
+guarantee that Slurm advertises 64 allocatable CPUs. If the scheduler rejects
+that request, check the node/partition CPU configuration with the administrator
+or first run a config restricted to 32 workers. The runner rejects a CPU
+experiment requesting more workers than `SLURM_CPUS_PER_TASK`; it does not
+silently execute 64 workers in a one-CPU allocation.
+
+CPU raw CSVs are saved under
+`results/raw/cpu/<kernel>/openmp-cpu-<compiler-version>/` using the same
+batch naming and resume protocol. The existing metadata field
+`gpu_architecture` contains `cpu` for CPU executables, preserving the result
+schema. Plot CPU data with:
+
+```bash
+python3 -m plotting summary --kernel naive_gemm --architecture cpu \
+  --backend openmp-cpu --batch-size 20
+python3 -m plotting summary --kernel heat_diffusion_float --architecture cpu \
+  --backend openmp-cpu --batch-size 20
+```
+
+Existing traces and kernel/version comparisons also accept `--backend openmp-cpu`.
+CPU and GPU data remain separated by architecture in summaries, with the same
+median of batch medians and quartile error bars.
+
+## Heat diffusion with explicit host tasks
+
+`heat_diffusion_task` is an FP32 experiment inspired by Valero-Lara et al.,
+*OpenMP Target Task: Tasking and Target Offloading on Heterogeneous Systems*
+([chapter](https://doi.org/10.1007/978-3-031-06156-1_35),
+[author manuscript](https://www.osti.gov/servlets/purl/1885285)). The paper
+uses TRSM and proposes a combined target-task construct. This benchmark
+adapts its explicit-host-task/offload approach to the existing heat stencil;
+it does not implement TRSM or assume the paper's speedups apply to heat.
+
+A host `parallel` region contains one `single` producer. It creates one
+`omp task` per complete heat step, with `depend(inout: dependency_token)`.
+All tasks are siblings and share the dependency location. Each task captures
+its input/output pointers and calls a host function that launches one
+synchronous GPU target region. This keeps target outlining separate from
+the task capture environment; it is a workaround candidate for the reported
+NVHPC 26.5 launch abort, pending a successful node09 run.
+The host task therefore completes only after the GPU step completes, allowing
+the next dependent task to consume its output. A final `taskwait` and the
+parallel-region completion finish all work before copying the result.
+
+The two GPU grids remain allocated throughout evolution. Pointer roles
+alternate without per-step grid transfers. The FP32 stencil, fixed halo,
+initial field, size checks and full FP64 reference validation match
+`heat_diffusion_float`. `threads` still selects GPU workers; `host_threads`
+is a separate required parameter for the CPU task-scheduling team. The config
+sets `host_threads: [2]` and requests two Slurm CPUs; CUDA retains its original
+single-threaded host submission loop and ignores this OpenMP-only parameter. Dynamic
+host team sizing is disabled, and initialization rejects a smaller team.
+No explicit schedule, task priority, or task chunking is introduced. Steps
+remain dependent and cannot execute concurrently on this single field.
+
+CUDA intentionally includes `heat_diffusion_async/kernel.cu` under the new
+benchmark name: same default stream, per-launch error checks and one final
+completion synchronization, without host OpenMP tasks. Each CUDA transfer
+still has its individual completion synchronization.
+
+Timing follows `heat_diffusion_async`: `allocation_ms` is host task creation
+time (CUDA submission time), excluding actual buffer allocation. The runtime
+may execute tasks during creation, so this interval can include execution
+or waits. `kernel_ms` covers the complete evolution through final completion,
+including CPU parallel-region overhead in OpenMP. These intervals overlap;
+do not add them. HtoD and DtoH remain separately timed. Warmups use the same
+completion paths. Compiler warnings about unsupported directives remain
+build errors, and host fallback is rejected.
+
+Build on node09 with `./build_sm80.sh`; submit
+`./submit_node09.sh configs/heat_diffusion_task_a30.yaml`. The submitter
+reserves the CPU workers requested by `host_threads`. Direct sweeps inside
+a Slurm allocation reject insufficient `SLURM_CPUS_PER_TASK`.
+
+After collecting results, compare kernel execution times with:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel heat_diffusion_float heat_diffusion_async heat_diffusion_task \
+  --compiler-tag clang-22.1.8 --backend openmp --batch-size 20 --metric kernel_ms
+```
+
+No performance claim is made until these variants have been measured.

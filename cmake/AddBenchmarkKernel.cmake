@@ -27,20 +27,30 @@ function(_benchmark_common_target target kernel backend compiler_id compiler_ver
   list(FILTER compile_flags EXCLUDE REGEX "^(-L|-Wl,)")
   target_compile_options(${target} PRIVATE ${compile_flags})
   target_link_options(${target} PRIVATE ${BENCH_FLAGS})
+  if(backend STREQUAL "openmp-cpu")
+    set(architecture "cpu")
+    set(architecture_suffix "cpu")
+  else()
+    set(architecture "sm_${BENCH_GPU_ARCH}")
+    set(architecture_suffix "sm${BENCH_GPU_ARCH}")
+  endif()
   target_compile_definitions(${target} PRIVATE
     BENCH_KERNEL_NAME="${kernel}"
     BENCH_BACKEND="${backend}"
     BENCH_COMPILER_ID="${compiler_id}"
     BENCH_COMPILER_VERSION="${compiler_version}"
     BENCH_COMPILER_PATH="${compiler_path}"
-    BENCH_GPU_ARCH="sm_${BENCH_GPU_ARCH}")
+    BENCH_GPU_ARCH="${architecture}")
   set_target_properties(${target} PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
-    OUTPUT_NAME "${kernel}__${backend}__${compiler_tag}__sm${BENCH_GPU_ARCH}")
+    OUTPUT_NAME "${kernel}__${backend}__${compiler_tag}__${architecture_suffix}")
 
-  if(backend STREQUAL "openmp" AND compiler_id STREQUAL "GNU")
+  if(backend MATCHES "^openmp" AND compiler_id STREQUAL "GNU")
     set(runtime_compiler "${compiler_path}")
-    set(runtime_libraries libstdc++.so libgomp.so libgcc_s.so.1 libgomp-plugin-nvptx.so)
+    set(runtime_libraries libstdc++.so libgomp.so libgcc_s.so.1)
+    if(backend STREQUAL "openmp")
+      list(APPEND runtime_libraries libgomp-plugin-nvptx.so)
+    endif()
   elseif(backend STREQUAL "cuda" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set(runtime_compiler "${CMAKE_CXX_COMPILER}")
     set(runtime_libraries libstdc++.so libgcc_s.so.1)
@@ -74,7 +84,7 @@ endfunction()
 
 function(add_benchmark_kernel)
   set(options)
-  set(one_value_args NAME CUDA_SOURCE OPENMP_SOURCE)
+  set(one_value_args NAME CUDA_SOURCE OPENMP_SOURCE CPU_SOURCE)
   cmake_parse_arguments(ARG "${options}" "${one_value_args}" "" ${ARGN})
 
   if(NOT ARG_NAME)
@@ -84,6 +94,16 @@ function(add_benchmark_kernel)
   set(common_sources
     "${PROJECT_SOURCE_DIR}/common/cli.cpp"
     "${PROJECT_SOURCE_DIR}/runner/run_benchmark.cpp")
+
+  if(BENCH_ENABLE_OPENMP_CPU AND ARG_CPU_SOURCE)
+    set(target "${ARG_NAME}_openmp_cpu")
+    add_executable(${target}
+      "${PROJECT_SOURCE_DIR}/runner/main_openmp.cpp"
+      "${ARG_CPU_SOURCE}"
+      ${common_sources})
+    _benchmark_common_target(${target} "${ARG_NAME}" "openmp-cpu"
+      "${CMAKE_CXX_COMPILER_ID}" "${CMAKE_CXX_COMPILER_VERSION}" "${CMAKE_CXX_COMPILER}")
+  endif()
 
   if(BENCH_ENABLE_CUDA AND ARG_CUDA_SOURCE)
     set(target "${ARG_NAME}_cuda")

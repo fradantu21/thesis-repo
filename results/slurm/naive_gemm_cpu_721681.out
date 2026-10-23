@@ -1,0 +1,84 @@
+Job 721681 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/naive_gemm_cpu.yaml
+Started: 2026-10-20T17:49:41+02:00
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '256'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t32_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '256'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t32_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '256'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t32_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '256'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t32_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '256'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t32_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '512'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t32_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '512'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t32_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '512'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t32_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '512'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t32_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '512'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t32_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '1024'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t32_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '1024'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t32_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '1024'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t32_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '1024'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t32_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '1024'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t32_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '2048'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t32_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '2048'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t32_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '2048'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t32_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '2048'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t32_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '2048'}, blocks=1, threads=32
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t32_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '256'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t64_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '256'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t64_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '256'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t64_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '256'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t64_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '256'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-256_b1_t64_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '512'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t64_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '512'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t64_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '512'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t64_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '512'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t64_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '512'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-512_b1_t64_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '1024'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t64_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '1024'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t64_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '1024'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t64_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '1024'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t64_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '1024'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-1024_b1_t64_s100_w10_batch-4_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 1/5 (20 samples): {'size': '2048'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t64_s100_w10_batch-0_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 2/5 (20 samples): {'size': '2048'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t64_s100_w10_batch-1_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 3/5 (20 samples): {'size': '2048'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t64_s100_w10_batch-2_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 4/5 (20 samples): {'size': '2048'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t64_s100_w10_batch-3_batchsize-20.csv
+Running openmp-cpu/gcc-16.2.0 batch 5/5 (20 samples): {'size': '2048'}, blocks=1, threads=64
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/cpu/naive_gemm/openmp-cpu-gcc-16.2.0/size-2048_b1_t64_s100_w10_batch-4_batchsize-20.csv
+Config completed: /home/f.dantuono1/personal/thesis-environment/configs/naive_gemm_cpu.yaml

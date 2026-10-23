@@ -31,7 +31,34 @@ done
 
 log_dir="$project_root/results/slurm"
 mkdir -p "$log_dir"
+# Request actual CPU workers for CPU configurations. The GPU-only default stays
+# at one host CPU; CPU configs are selected explicitly by their file paths.
+config_cpus=()
+for config in "${configs[@]}"; do
+  cpus="$(python3 -c '
+import sys, yaml
+with open(sys.argv[1]) as stream:
+    config = yaml.safe_load(stream)
+backends = config.get("backends", [])
+if isinstance(backends, str):
+    backends = [backends]
+workers = config.get("threads", 256)
+if not isinstance(workers, list):
+    workers = [workers]
+if not workers or any(int(value) <= 0 for value in workers):
+    raise SystemExit("threads must contain positive integers")
+cpus = max(int(value) for value in workers) if "openmp-cpu" in backends else 1
+host_workers = config.get("parameters", {}).get("host_threads", [1])
+if not isinstance(host_workers, list):
+    host_workers = [host_workers]
+if not host_workers or any(int(value) <= 0 for value in host_workers):
+    raise SystemExit("host_threads must contain positive integers")
+print(max(cpus, *(int(value) for value in host_workers)))
+' "$config")"
+  config_cpus+=("$cpus")
+done
 previous_job=""
+config_index=0
 for config in "${configs[@]}"; do
   config_path="$(cd -- "$(dirname -- "$config")" && pwd)/$(basename -- "$config")"
   config_name="$(basename -- "$config")"
@@ -42,7 +69,7 @@ for config in "${configs[@]}"; do
   fi
   submitted="$(sbatch --parsable \
     --partition=gpu-excl --nodelist=node09 --nodes=1 --ntasks=1 \
-    --cpus-per-task=1 --exclusive --requeue --signal=B:USR1@60 --open-mode=append \
+    --cpus-per-task="${config_cpus[$config_index]}" --exclusive --requeue --signal=B:USR1@60 --open-mode=append \
     --job-name="bench_$config_name" --chdir="$project_root" \
     --output="$log_dir/${config_name}_%j.out" \
     --error="$log_dir/${config_name}_%j.err" \
@@ -55,4 +82,5 @@ for config in "${configs[@]}"; do
   fi
   printf '\n'
   previous_job="$job_id"
+  config_index=$((config_index + 1))
 done

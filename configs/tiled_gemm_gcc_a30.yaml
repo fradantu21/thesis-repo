@@ -10,4 +10,5 @@ blocks: [128]
 # Requested physical threads: OpenMP launches 4 or 8 workers (warps).
 threads: [128, 256]
 samples: 100
+batch_size: 20
 warmups: 10

@@ -1,0 +1,14 @@
+kernel: naive_gemm
+backends: [openmp-cpu]
+compilers:
+  openmp-cpu: [gcc-16.2.0]
+architectures:
+  openmp-cpu: cpu
+parameters:
+  size: [256, 512, 1024, 2048]
+blocks: [1]
+# Actual CPU OpenMP workers: no division by the GPU warp size.
+threads: [32, 64]
+samples: 100
+batch_size: 20
+warmups: 10

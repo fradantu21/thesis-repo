@@ -102,16 +102,14 @@ public:
     const std::size_t count = element_count;
     const int thread_count = threads;
     const int team_count = blocks;
-#pragma omp target teams loop is_device_ptr(A, B, C) \
-    num_teams(team_count) thread_limit(thread_count)
+#pragma omp target teams loop \
+    is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
     for (std::size_t index = 0; index < count; ++index) {
       const std::size_t row = index / N;
       const std::size_t column = index % N;
       float sum = 0.0f;
-
       for (std::size_t k = 0; k < N; ++k)
         sum += A[row * N + k] * B[k * N + column];
-
       C[index] = sum;
     }
 
@@ -151,16 +149,13 @@ public:
 
     start = clock::now();
 #pragma omp target teams loop \
-is_device_ptr(A, B, C)        \
-    num_teams(team_count) thread_limit(thread_count)
+    is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
     for (std::size_t index = 0; index < count; ++index) {
       const std::size_t row = index / N;
       const std::size_t column = index % N;
       float sum = 0.0f;
-
       for (std::size_t k = 0; k < N; ++k)
         sum += A[row * N + k] * B[k * N + column];
-
       C[index] = sum;
     }
     end = clock::now();

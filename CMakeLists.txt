@@ -4,10 +4,11 @@ project(thesis_benchmarks LANGUAGES CXX)
 
 option(BENCH_ENABLE_CUDA "Build CUDA benchmark executables" OFF)
 option(BENCH_ENABLE_OPENMP "Build OpenMP target-offload executables" OFF)
+option(BENCH_ENABLE_OPENMP_CPU "Build CPU OpenMP executables" OFF)
 set(BENCH_GPU_ARCH "75" CACHE STRING "NVIDIA compute capability without punctuation (75, 80, ...)" )
 
-if(NOT BENCH_ENABLE_CUDA AND NOT BENCH_ENABLE_OPENMP)
-  message(FATAL_ERROR "Enable at least one backend with BENCH_ENABLE_CUDA or BENCH_ENABLE_OPENMP")
+if(NOT BENCH_ENABLE_CUDA AND NOT BENCH_ENABLE_OPENMP AND NOT BENCH_ENABLE_OPENMP_CPU)
+  message(FATAL_ERROR "Enable at least one backend with BENCH_ENABLE_CUDA, BENCH_ENABLE_OPENMP or BENCH_ENABLE_OPENMP_CPU")
 endif()
 
 set(CMAKE_CXX_STANDARD 17)
@@ -36,6 +37,22 @@ endif()
 if(BENCH_ENABLE_OPENMP)
   include(OpenMPOffload)
   benchmark_check_openmp_offload()
+endif()
+
+if(BENCH_ENABLE_OPENMP_CPU)
+  include(CheckCXXSourceCompiles)
+  string(JOIN " " CMAKE_REQUIRED_FLAGS ${BENCH_FLAGS})
+  check_cxx_source_compiles("#include <omp.h>
+    int main() {
+      int count = 0;
+      #pragma omp parallel reduction(+:count)
+      count += omp_get_num_threads() > 0;
+      return count == 0;
+    }" BENCH_OPENMP_CPU_COMPILES)
+  unset(CMAKE_REQUIRED_FLAGS)
+  if(NOT BENCH_OPENMP_CPU_COMPILES)
+    message(FATAL_ERROR "${CMAKE_CXX_COMPILER} cannot compile/link CPU OpenMP with the selected flags")
+  endif()
 endif()
 
 include(CTest)

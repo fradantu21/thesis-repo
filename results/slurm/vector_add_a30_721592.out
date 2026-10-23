@@ -1,0 +1,724 @@
+Job 721592 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/vector_add_a30.yaml
+Started: 2026-10-20T12:35:00+02:00
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=56, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b56_t256_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t128_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t128_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t128_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t128_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=128
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t128_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '16777216'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-16777216_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '33554432'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-33554432_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t256_s100_w10_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t256_s100_w10_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t256_s100_w10_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t256_s100_w10_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/cuda-nvcc-13.3.73/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-14.2.1/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-gcc-16.2.0/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-14.0.0/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-clang-22.1.8/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '67108864'}, blocks=128, threads=256
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/vector_add/openmp-nvhpc-26.5.0/size-67108864_b128_t256_s100_w10_batch-4_batchsize-20.csv
+Config completed: /home/f.dantuono1/personal/thesis-environment/configs/vector_add_a30.yaml

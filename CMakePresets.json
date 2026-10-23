@@ -130,6 +130,20 @@
         "BENCH_GPU_ARCH": "80",
         "CMAKE_CXX_COMPILER": "nvc++"
       }
+    },
+    {
+      "name": "openmp-cpu-gcc16",
+      "inherits": "base",
+      "displayName": "gcc16 CPU OpenMP",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-fopenmp;-ffp-contract=fast"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP_CPU": "ON",
+        "BENCH_ENABLE_OPENMP": "OFF",
+        "BENCH_ENABLE_CUDA": "OFF",
+        "CMAKE_CXX_COMPILER": "/usr/local/gcc-16.2.0/bin/g++"
+      }
     }
   ],
   "buildPresets": [
@@ -168,6 +182,10 @@
     {
       "name": "openmp-nvhpc-sm80",
       "configurePreset": "openmp-nvhpc-sm80"
+    },
+    {
+      "name": "openmp-cpu-gcc16",
+      "configurePreset": "openmp-cpu-gcc16"
     }
   ]
 }

@@ -12,21 +12,15 @@
 #include <stdexcept>
 
 __global__ void naive_gemm(const float *A, const float *B, float *C,
-                           std::size_t size, std::size_t element_count) {
-  const std::size_t stride =
-      static_cast<std::size_t>(blockDim.x) * gridDim.x;
-
-  for (std::size_t index =
-           static_cast<std::size_t>(blockIdx.x) * blockDim.x + threadIdx.x;
-       index < element_count; index += stride) {
-    const std::size_t row = index / size;
-    const std::size_t column = index % size;
-    float sum = 0.0f;
-
-    for (std::size_t k = 0; k < size; ++k)
-      sum += A[row * size + k] * B[k * size + column];
-
-    C[index] = sum;
+                           std::size_t N) {
+  // Blocks distribute rows; neighboring threads compute neighboring columns.
+  for (std::size_t i = blockIdx.x; i < N; i += gridDim.x) {
+    for (std::size_t j = threadIdx.x; j < N; j += blockDim.x) {
+      float sum = 0.0f;
+      for (std::size_t k = 0; k < N; ++k)
+        sum += A[i * N + k] * B[k * N + j];
+      C[i * N + j] = sum;
+    }
   }
 }
 
@@ -110,7 +104,7 @@ public:
                "cudaMemcpy(B, host-to-device)");
     check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(B host-to-device)");
 
-    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size, element_count);
+    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size);
     check_cuda(cudaGetLastError(), "naive_gemm launch");
     check_cuda(cudaDeviceSynchronize(), "naive_gemm warmup");
 
@@ -139,7 +133,7 @@ public:
     result.kernel_HtoD.push_back(elapsed_ms(start, end));
 
     start = clock::now();
-    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size, element_count);
+    naive_gemm<<<blocks, threads>>>(d_A, d_B, d_C, size);
     check_cuda(cudaGetLastError(), "naive_gemm launch");
     check_cuda(cudaDeviceSynchronize(), "naive_gemm sample");
     end = clock::now();

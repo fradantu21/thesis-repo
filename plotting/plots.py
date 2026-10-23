@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from math import ceil
 from numbers import Integral
 
 import matplotlib.pyplot as plt
@@ -7,19 +8,25 @@ import pandas as pd
 from matplotlib.axes import Axes
 from matplotlib.colors import to_rgb
 from matplotlib.figure import Figure
-from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
 
-from .data import add_implementation_columns
+from .data import add_implementation_columns, uses_batches, require_complete_batches
 
 
 IMPLEMENTATION_COLORS = {
     "cuda": "#2CA02C",
+    "openmp-cpu-clang": "#1F77B4",
+    "openmp-cpu-nvhpc": "#F2C14E",
+    "openmp-cpu-gcc": "#D62728",
     "openmp-clang": "#1F77B4",
     "openmp-nvhpc": "#F2C14E",
     "openmp-gcc": "#D62728",
 }
 IMPLEMENTATION_LABELS = {
     "cuda": "CUDA",
+    "openmp-cpu-clang": "CPU OpenMP Clang",
+    "openmp-cpu-nvhpc": "CPU OpenMP nvc++",
+    "openmp-cpu-gcc": "CPU OpenMP GCC",
     "openmp-clang": "OpenMP Clang",
     "openmp-nvhpc": "OpenMP nvc++",
     "openmp-gcc": "OpenMP GCC",
@@ -106,7 +113,18 @@ def summary_plot(
             "filter compiler versions or other run dimensions"
         )
     grouped = labeled.groupby(group_columns, sort=True)[metric]
-    if statistic == "median":
+    batched = uses_batches(reference)
+    if batched:
+        require_complete_batches(reference)
+        if reference["batch_size"].eq(0).any():
+            raise ValueError("Select legacy or batched results with --batch-size; do not pool protocols")
+        batch_medians = labeled.groupby([*group_columns, "batch_index"], sort=True)[metric].median()
+        medians = batch_medians.groupby(level=list(range(len(group_columns))))
+        summary = medians.median().rename("value").to_frame()
+        summary["lower"] = medians.quantile(0.25)
+        summary["upper"] = medians.quantile(0.75)
+        statistic = "median of batch medians"
+    elif statistic == "median":
         summary = grouped.median().rename("value")
     elif statistic == "mean":
         summary = grouped.mean().rename("value")
@@ -136,15 +154,25 @@ def summary_plot(
         )
     else:
         series_colors = {key: _color(key) for key in series_keys}
+        series_labels = {
+            key: _legend_label(key, reference[reference[series_column] == key])
+            for key in series_keys
+        }
+    figure_width = max(6.5, 4.5 * len(x_values))
+    label_width = 0.55 + 0.09 * max(len(label) for label in series_labels.values())
+    legend_columns = min(3, len(series_keys), max(1, int(figure_width / label_width)))
+    header_height = 1.1 + 0.28 * ceil(len(series_keys) / legend_columns)
+    panel_footer_height = 0.28 * ceil(len(series_keys) / 2)
+    figure_height = (3.8 + panel_footer_height) * len(threads) + header_height
     figure, grid = plt.subplots(
         len(threads), len(x_values),
-        figsize=(max(6.5, 4.5 * len(x_values)), 3.8 * len(threads) + 1),
+        figsize=(figure_width, figure_height),
         squeeze=False, sharey="col",
     )
     bar_width = 0.8 / len(series_keys)
     for column, x_value in enumerate(x_values):
         size_results = summary[summary[x_parameter] == x_value]
-        maximum = float(size_results["value"].max()) if not size_results.empty else 0.0
+        maximum = float(size_results["upper" if batched else "value"].max()) if not size_results.empty else 0.0
         upper_limit = maximum * 1.15 if maximum > 0 else 1.0
         x_label = f"{int(x_value):,}" if isinstance(x_value, Integral) else str(x_value)
         for row, thread_count in enumerate(threads):
@@ -153,45 +181,49 @@ def summary_plot(
             handles = []
             for index, key in enumerate(series_keys):
                 values = panel.loc[panel[series_column] == key, "value"]
-                if comparison_keys:
-                    label = series_labels[key]
-                else:
-                    if values.empty:
-                        continue
-                    source = reference[
-                        (reference["threads"] == thread_count)
-                        & (reference[x_parameter] == x_value)
-                        & (reference[series_column] == key)
-                    ]
-                    label = _legend_label(key, source)
+                dot = Line2D([], [], linestyle="none", marker="o",
+                             color=series_colors[key], markersize=6)
                 if values.empty:
-                    handles.append(Patch(facecolor=series_colors[key], label=f"{label}: no data"))
+                    dot.set_label("no data")
+                    handles.append(dot)
                     continue
                 position = -0.4 + bar_width / 2 + index * bar_width
-                bars = axis.bar(
+                error_options = {}
+                if batched:
+                    point = panel.loc[panel[series_column] == key].iloc[0]
+                    error_options = {"yerr": [[point["value"] - point["lower"]],
+                                               [point["upper"] - point["value"]]],
+                                     "capsize": 4, "ecolor": "black"}
+                axis.bar(
                     position, float(values.iloc[0]), width=bar_width,
                     color=series_colors[key],
-                    label=f"{label}: {float(values.iloc[0]):.6g} {unit}",
+                    **error_options,
                 )
-                handles.append(bars)
+                dot.set_label(f"{float(values.iloc[0]):.6g} {unit}")
+                handles.append(dot)
             axis.set_ylim(0, upper_limit)
             axis.set_xlim(-0.5, 0.5)
             axis.set_xticks([])
             if row == 0:
-                axis.set_title(f"{x_parameter.replace('_', ' ').title()} = {x_label}")
+                axis.set_title(f"{x_parameter.replace('_', ' ').title()} = {x_label}", fontsize=13)
             if column == 0:
                 axis.annotate(
                     f"{thread_count} threads", xy=(0, 0.5), xycoords="axes fraction",
                     xytext=(-70, 0), textcoords="offset points",
-                    rotation=90, ha="center", va="center", fontweight="bold",
+                    rotation=90, ha="center", va="center", fontweight="bold", fontsize=12,
                 )
             axis.set_axisbelow(True)
             if panel.empty:
-                axis.text(0.5, 0.5, "No data", transform=axis.transAxes, ha="center")
+                axis.text(0.5, 0.5, "No data", transform=axis.transAxes, ha="center", fontsize=12)
             if handles:
-                axis.legend(handles=handles, fontsize="small")
+                axis.legend(handles=handles, fontsize=11, frameon=False,
+                            loc="upper center", bbox_to_anchor=(0.5, -0.035),
+                            ncol=2, handlelength=0.8, handletextpad=0.4,
+                            columnspacing=1.0, borderaxespad=0)
 
-    if q1q3:
+    if batched:
+        trim_label = ", error bars: Q1–Q3 of batch medians"
+    elif q1q3:
         trim_label = ", Q1-Q3 samples"
     elif trim_percent:
         trim_label = f", {trim_percent:g}% trimmed"
@@ -206,7 +238,27 @@ def summary_plot(
         f"\nIndependent scales per {x_parameter} column"
     )
     ylabel = f"Standard deviation of {metric} ({unit})" if statistic == "stddev" else f"{metric} ({unit})"
-    return _finish(figure, list(grid.flat), title, ylabel)
+    for axis in grid.flat:
+        axis.set_ylabel(ylabel, fontsize=12)
+        axis.tick_params(labelsize=11)
+        axis.grid(axis="y", alpha=0.25)
+    heading = figure.suptitle(title, y=1 - 0.06 / figure_height, va="top", fontsize=14)
+    shared_legend = figure.legend(
+        handles=[Line2D([], [], linestyle="none", marker="o",
+                        color=series_colors[key], label=series_labels[key])
+                 for key in series_keys],
+        loc="upper center", bbox_to_anchor=(0.5, 1 - 0.9 / figure_height),
+        ncol=legend_columns, frameon=False, fontsize=11,
+    )
+    # The explicit header already reserves room for these figure-level artists.
+    # Letting tight_layout include them would reserve the title space twice.
+    heading.set_in_layout(False)
+    shared_legend.set_in_layout(False)
+    figure.tight_layout(rect=(0, 0, 1, 1 - header_height / figure_height), h_pad=2)
+    # Include both artists in savefig's tight bounding box after positioning axes.
+    heading.set_in_layout(True)
+    shared_legend.set_in_layout(True)
+    return figure
 
 
 def trace_plot(
@@ -235,14 +287,23 @@ def trace_plot(
             "sample", kind="stable"
         )
         label = _legend_label(implementation, run)
-        q1 = run[metric].quantile(0.25)
-        q3 = run[metric].quantile(0.75)
-        q1_q3_mean = run.loc[run[metric].between(q1, q3), metric].mean()
+        if uses_batches(run):
+            q1_q3_mean = run.groupby("batch_index")[metric].median().median()
+            completed = run["batch_index"].nunique()
+            expected = int(run["batch_count"].iloc[0])
+            statistic_label = f"median of batch medians ({completed}/{expected} batches)"
+            if completed != expected:
+                statistic_label = "partial " + statistic_label
+        else:
+            q1 = run[metric].quantile(0.25)
+            q3 = run[metric].quantile(0.75)
+            q1_q3_mean = run.loc[run[metric].between(q1, q3), metric].mean()
+            statistic_label = "Q1-Q3 mean"
         axis.scatter(
             run["sample"].to_numpy(),
             run[metric].to_numpy(),
             color=_color(implementation),
-            label=f"{label} — Q1-Q3 mean: {q1_q3_mean:.6g} ms",
+            label=f"{label} — {statistic_label}: {q1_q3_mean:.6g} ms",
             s=20 if len(run) == 1 else 7,
             alpha=0.85,
         )

@@ -11,4 +11,5 @@ blocks: [56, 128]
 # OpenMP workers: 128/32 and 256/32; no further division in the kernel.
 threads: [4, 8]
 samples: 100
+batch_size: 20
 warmups: 10

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -33,13 +34,26 @@ RESULT_METADATA_COLUMNS = {
     "compiler_tag",
     "architecture",
     "run_id",
+    "batch_index",
+    "batch_size",
+    "batch_count",
+    "batch_run_id",
     *RUN_CONTROLS,
 }
 
 
 def _parse_filename(path: Path) -> dict[str, object]:
     metadata: dict[str, object] = {}
-    sections = path.stem.rsplit("_", 4)
+    stem = path.stem
+    batch = re.fullmatch(r"(.+)_batch-(\d+)_batchsize-(\d+)", stem)
+    if batch:
+        stem, index, size = batch.groups()
+        metadata.update(batch_index=int(index), batch_size=int(size))
+        if int(size) <= 0:
+            raise ValueError(f"Invalid batch size in {path}")
+    else:
+        metadata.update(batch_index=0, batch_size=0)
+    sections = stem.rsplit("_", 4)
     if len(sections) == 5:
         parameter_parts = sections[0].split("+")
         parts = [*parameter_parts, *sections[1:]]
@@ -68,6 +82,11 @@ def _parse_filename(path: Path) -> dict[str, object]:
     missing = RUN_CONTROLS - metadata.keys()
     if missing:
         raise ValueError(f"Missing filename fields {sorted(missing)} in {path}")
+    batch_size = metadata["batch_size"]
+    metadata["batch_count"] = ((metadata["samples"] + batch_size - 1) // batch_size
+                               if batch_size else 1)
+    if metadata["batch_index"] >= metadata["batch_count"]:
+        raise ValueError(f"Batch index exceeds requested sample total in {path}")
     return metadata
 
 
@@ -82,8 +101,11 @@ def _parse_path(path: Path, input_root: Path) -> dict[str, object]:
             f"got {relative}"
         )
     architecture, kernel, implementation, _ = relative.parts
-    backend, separator, compiler_tag = implementation.partition("-")
-    if not separator or backend not in {"cuda", "openmp"}:
+    if implementation.startswith("openmp-cpu-"):
+        backend, separator, compiler_tag = "openmp-cpu", "-", implementation[len("openmp-cpu-"):]
+    else:
+        backend, separator, compiler_tag = implementation.partition("-")
+    if not separator or backend not in {"cuda", "openmp", "openmp-cpu"}:
         raise ValueError(f"Invalid implementation directory {implementation!r} in {path}")
     compiler, separator, compiler_version = compiler_tag.partition("-")
     if not separator:
@@ -103,9 +125,12 @@ def _parse_path(path: Path, input_root: Path) -> dict[str, object]:
 def _validate_frame(frame: pd.DataFrame, metadata: dict[str, object], path: Path) -> None:
     if list(frame.columns) != RAW_COLUMNS:
         raise ValueError(f"Unexpected CSV header in {path}: {list(frame.columns)}")
-    if len(frame) != metadata["samples"]:
+    expected_count = (min(metadata["batch_size"], metadata["samples"]
+                          - metadata["batch_index"] * metadata["batch_size"])
+                      if metadata["batch_size"] else metadata["samples"])
+    if len(frame) != expected_count:
         raise ValueError(
-            f"Expected {metadata['samples']} samples in {path}, received {len(frame)}"
+            f"Expected {expected_count} samples in {path}, received {len(frame)}"
         )
     if frame.empty:
         raise ValueError(f"Result file is empty: {path}")
@@ -170,6 +195,11 @@ def load_results(input_root: Path) -> pd.DataFrame:
         for column in ("sample", *TIMING_COLUMNS):
             frame[column] = pd.to_numeric(frame[column])
         frame["correct"] = True
+        metadata["batch_run_id"] = metadata["run_id"]
+        if metadata["batch_size"]:
+            metadata["run_id"] = re.sub(r"_batch-\d+_batchsize-\d+(?=\.csv$)",
+                                        f"_batchsize-{metadata['batch_size']}", metadata["run_id"])
+            frame["sample"] += metadata["batch_index"] * metadata["batch_size"]
         for name, value in metadata.items():
             frame[name] = value
         frames.append(frame)
@@ -200,7 +230,10 @@ def implementation_key(backend: str, compiler: str) -> str:
         "nvcpp": "openmp-nvhpc",
         "nvhpc": "openmp-nvhpc",
     }
-    return aliases.get(compiler, f"{backend}-{compiler}")
+    key = aliases.get(compiler, f"{backend}-{compiler}")
+    if backend == "openmp-cpu" and key.startswith("openmp-"):
+        key = key.replace("openmp-", "openmp-cpu-", 1)
+    return key
 
 
 def add_implementation_columns(results: pd.DataFrame) -> pd.DataFrame:
@@ -248,3 +281,18 @@ def retain_q1_q3(results: pd.DataFrame, metric: str) -> pd.DataFrame:
         q3 = group[metric].quantile(0.75)
         keep.loc[group.index] = group[metric].between(q1, q3)
     return results.loc[keep].copy()
+
+
+def require_complete_batches(results: pd.DataFrame) -> None:
+    """A summary must not silently estimate the final result from partial cohorts."""
+    if "batch_size" not in results:
+        return
+    for run_id, run in results[results["batch_size"].gt(0)].groupby("run_id"):
+        expected = int(run["batch_count"].iloc[0])
+        found = set(run["batch_index"].astype(int))
+        if found != set(range(expected)):
+            raise ValueError(f"Incomplete batch series {run_id}: {len(found)}/{expected} "
+                             "batches; resume the sweep with --skip-existing")
+
+def uses_batches(results: pd.DataFrame) -> bool:
+    return "batch_size" in results and results["batch_size"].gt(0).any()

@@ -1,8 +1,10 @@
 kernel: gemm_simd
-backends: [openmp]
+backends: [cuda, openmp]
 compilers:
-  openmp: [gcc-14.2.1, gcc-16.2.0]
+  cuda: [nvcc-13.3.73]
+  openmp: [gcc-14.2.1, gcc-16.2.0, clang-14.0.0, clang-22.1.8, nvhpc-26.5.0]
 architectures:
+  cuda: sm_80
   openmp: sm_80
 parameters:
   size: [256, 512, 1024, 2048]
@@ -11,4 +13,5 @@ blocks: [128]
 # gemm_simd receives these values directly; it does not divide them again.
 threads: [4, 8, 16, 32]
 samples: 100
+batch_size: 20
 warmups: 10

@@ -11,14 +11,16 @@ import pandas as pd
 
 from .data import (
     METRICS,
+    uses_batches,
+    require_complete_batches,
     kernel_parameter_columns,
     load_results,
     retain_q1_q3,
     trim_farthest_from_median,
 )
 
-PLOT_CONFIGURATION_COLUMNS = ["architecture", "blocks", "samples", "warmups"]
-TRACE_CONTROL_COLUMNS = ["blocks", "threads", "samples", "warmups"]
+PLOT_CONFIGURATION_COLUMNS = ["architecture", "blocks", "samples", "warmups", "batch_size"]
+TRACE_CONTROL_COLUMNS = ["blocks", "threads", "samples", "warmups", "batch_size"]
 
 
 def _parameter_filter(value: str) -> tuple[str, str]:
@@ -63,6 +65,8 @@ def _parser() -> argparse.ArgumentParser:
         subparser.add_argument("--blocks", action="append", type=int)
         subparser.add_argument("--threads", action="append", type=int)
         subparser.add_argument("--samples", action="append", type=int)
+        subparser.add_argument("--batch-size", action="append", type=int,
+                               help="filter batch size; 0 selects legacy single-run data")
         subparser.add_argument("--warmups", action="append", type=int)
         subparser.add_argument(
             "--param",
@@ -124,6 +128,7 @@ def _filter_results(results: pd.DataFrame, args: argparse.Namespace) -> pd.DataF
         "blocks": args.blocks,
         "threads": args.threads,
         "samples": args.samples,
+        "batch_size": args.batch_size,
         "warmups": args.warmups,
     }
     filtered = results
@@ -297,13 +302,16 @@ def _render_summaries(
                 f"t{_joined_values(configuration_results['threads'])}",
                 f"s{configuration['samples']}",
                 f"w{configuration['warmups']}",
+                f"batch{configuration['batch_size']}",
             ]
+            plot_reduction = "batch-medians-iqr" if configuration["batch_size"] else reduction
+            plot_statistic = "median" if configuration["batch_size"] else args.stat
             if comparison:
                 control_parts.insert(0, f"backend-{_file_part(configuration['backend'])}")
             plot_type = args.command
             plot_name = "_".join(
                 [
-                    f"{plot_type}-{reduction}-{args.stat}",
+                    f"{plot_type}-{plot_reduction}-{plot_statistic}",
                     compilers,
                     *parameter_parts,
                     *control_parts,
@@ -316,7 +324,9 @@ def _render_summaries(
                 / plot_name
             )
             for metric in args.metric or METRICS:
-                if args.q1q3:
+                if uses_batches(configuration_results):
+                    metric_results = configuration_results
+                elif args.q1q3:
                     metric_results = retain_q1_q3(configuration_results, metric)
                 else:
                     metric_results = trim_farthest_from_median(
@@ -360,17 +370,22 @@ def _render_kernel_comparisons(results, args, summary_plot, pyplot):
     kernel_name = "+".join(args.kernels)
     for values, runs in results.groupby(columns, sort=True, dropna=False):
         configuration = dict(zip(columns, values))
-        parts = [f"compare-kernels-{reduction}-{args.stat}",
+        plot_reduction = "batch-medians-iqr" if configuration["batch_size"] else reduction
+        plot_statistic = "median" if configuration["batch_size"] else args.stat
+        parts = [f"compare-kernels-{plot_reduction}-{plot_statistic}",
                  _file_part(configuration["compiler_tag"]),
                  f"x-{x_parameter}-{_joined_values(runs[x_parameter])}"]
         parts.extend(f"{parameter}-{_joined_values(runs[parameter])}"
                      for parameter in parameters if parameter != x_parameter)
         parts.extend([f"backend-{configuration['backend']}",
                       f"b{configuration['blocks']}", f"t{_joined_values(runs['threads'])}",
-                      f"s{configuration['samples']}", f"w{configuration['warmups']}"])
+                      f"s{configuration['samples']}", f"w{configuration['warmups']}",
+                      f"batch{configuration['batch_size']}"])
         directory = args.output / _file_part(configuration["architecture"]) / _file_part(kernel_name) / "_".join(parts)
         for metric in args.metric or METRICS:
-            selected = retain_q1_q3(runs, metric) if args.q1q3 else trim_farthest_from_median(runs, metric, args.trim_percent)
+            selected = (runs if uses_batches(runs) else
+                        retain_q1_q3(runs, metric) if args.q1q3 else
+                        trim_farthest_from_median(runs, metric, args.trim_percent))
             figure = summary_plot(selected, kernel_name, configuration, x_parameter,
                                   metric, args.stat, args.trim_percent, args.q1q3,
                                   comparison_kernels=args.kernels, reference_results=runs)
@@ -405,6 +420,7 @@ def _render_traces(
                 f"t{configuration['threads']}",
                 f"s{configuration['samples']}",
                 f"w{configuration['warmups']}",
+                f"batch{configuration['batch_size']}",
             ]
             plot_name = "_".join(
                 ["trace", compilers, *parameter_parts, *control_parts]
@@ -454,6 +470,15 @@ def main(argv: list[str] | None = None) -> None:
         results = _filter_results(load_results(args.input), args)
         if args.command == "compare-versions":
             results = _filter_versions(results, args.versions)
+        if args.command != "trace":
+            require_complete_batches(results)
+            if args.command == "stddev" and uses_batches(results):
+                raise ValueError("stddev describes legacy raw runs; use --batch-size 0 for legacy "
+                                 "data or summary for median-of-medians with IQR error bars")
+            if uses_batches(results) and (args.q1q3 or args.trim_percent or args.stat != "median"):
+                import sys
+                print("Batched results use the median of batch medians and IQR error bars; "
+                      "--stat/--q1q3/--trim-percent apply only to legacy data.", file=sys.stderr)
         if args.command == "compare-kernels":
             figures = _render_kernel_comparisons(results, args, summary_plot, plt)
         elif args.command in {"summary", "stddev", "compare-versions"}:
