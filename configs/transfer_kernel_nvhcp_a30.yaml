@@ -1,0 +1,14 @@
+kernel: transfer_kernel_nvhcp
+backends: [openmp]
+compilers:
+  openmp: [nvhpc-26.5.0]
+architectures:
+  openmp: sm_80
+parameters:
+  # Counts float elements (4 bytes each): 512 MiB, 1 GiB, and 23 GiB.
+  size: [134217728, 268435456, 6174015488]
+blocks: [1]
+threads: [1]
+samples: 100
+batch_size: 20
+warmups: 1

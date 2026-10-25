@@ -1,5 +1,7 @@
 add_subdirectory(vector_add)
 add_subdirectory(transfer_kernel)
+add_subdirectory(transfer_kernel_nvhcp)
+add_subdirectory(transfer_kernel_pinned)
 add_subdirectory(naive_gemm)
 add_subdirectory(gemm_simd)
 add_subdirectory(loop_gemm)

@@ -3,6 +3,8 @@
 #include "parse.hpp"
 
 #include <chrono>
+#include <cmath>
+#include <limits>
 #include <cstddef>
 #include <stdexcept>
 
@@ -29,8 +31,10 @@ private:
     check_cuda(cudaMalloc(&d_data, bytes), "cudaMalloc(data)");
     check_cuda(cudaMemcpy(d_data, h_data, bytes, cudaMemcpyHostToDevice),
                "cudaMemcpy(data, host-to-device)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(data host-to-device)");
     check_cuda(cudaMemcpy(h_data, d_data, bytes, cudaMemcpyDeviceToHost),
                "cudaMemcpy(data, device-to-host)");
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize(data device-to-host)");
     free_device();
   }
 
@@ -42,9 +46,11 @@ public:
       throw std::invalid_argument("Missing --size");
 
     size = parse_positive_size(it->second, "--size");
+    if (size > std::numeric_limits<std::size_t>::max() / sizeof(float))
+      throw std::invalid_argument("--size is too large (counts float elements)");
     h_data = new float[size];
     for (std::size_t i = 0; i < size; ++i)
-      h_data[i] = 1.0f;
+      h_data[i] = static_cast<float>(static_cast<int>(i % 251) - 125) / 128.0f;
   }
 
   void run_warmup() override { run_round_trip(); }
@@ -77,7 +83,15 @@ public:
     free_device();
   }
 
-  bool validate() override { return true; }
+  bool validate() override {
+    for (std::size_t i = 0; i < size; ++i) {
+      const float expected =
+          static_cast<float>(static_cast<int>(i % 251) - 125) / 128.0f;
+      if (!std::isfinite(h_data[i]) || h_data[i] != expected)
+        return false;
+    }
+    return true;
+  }
 
   const char *name() const override { return "transfer_kernel"; }
 

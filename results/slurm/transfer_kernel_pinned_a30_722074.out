@@ -1,0 +1,72 @@
+Job 722074 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/transfer_kernel_pinned_a30.yaml
+Started: 2026-10-25T15:21:41+01:00
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-134217728_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-134217728_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-134217728_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-134217728_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-134217728_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-134217728_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-134217728_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-134217728_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-134217728_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-134217728_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-134217728_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-134217728_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-134217728_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-134217728_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-134217728_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-134217728_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-134217728_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-134217728_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-134217728_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-134217728_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-134217728_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-134217728_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-134217728_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-134217728_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-134217728_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-268435456_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-268435456_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-268435456_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-268435456_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-268435456_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-268435456_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-268435456_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-268435456_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-268435456_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-268435456_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-268435456_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-268435456_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-268435456_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-268435456_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-268435456_b1_t1_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-268435456_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-268435456_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-268435456_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-268435456_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-268435456_b1_t1_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-268435456_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-268435456_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-268435456_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-268435456_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-268435456_b1_t1_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-6174015488_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-6174015488_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-6174015488_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-6174015488_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-6174015488_b1_t1_s100_w1_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/cuda-nvcc-13.3.73/size-6174015488_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-14.2.1 batch 2/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-14.2.1/size-6174015488_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-gcc-16.2.0/size-6174015488_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-14.0.0 batch 2/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-14.0.0/size-6174015488_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/transfer_kernel_pinned/openmp-clang-22.1.8/size-6174015488_b1_t1_s100_w1_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '6174015488'}, blocks=1, threads=1
+
+Time limit approaching: requeueing job 722074 with --skip-existing.

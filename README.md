@@ -16,7 +16,7 @@ Flags use CMake's semicolon-separated list syntax. To add a flag, append it to
 
 The same list is passed during compilation and linking.
 
-The implemented kernels are `vector_add`, `transfer_kernel`, `naive_gemm`,
+The implemented kernels are `vector_add`, `transfer_kernel`, `transfer_kernel_nvhcp`, `transfer_kernel_pinned`, `naive_gemm`,
 `gemm_simd`, `loop_gemm`, `tiled_gemm`, `tiled_gemm_shared`,
 `tiled_gemm_gcc`, `heat_diffusion_double`,
 `heat_diffusion_float`, `heat_diffusion_async`, `heat_diffusion_task`, `heat_diffusion_gcc`,
@@ -1030,3 +1030,105 @@ python3 -m plotting compare-kernels \
 ```
 
 No performance claim is made until these variants have been measured.
+
+## Transfers with pinned host memory
+
+`transfer_kernel_pinned` repeats the `transfer_kernel` round trip using a
+pinned host buffer. OpenMP creates a host allocator in `omp_default_mem_space`
+with `omp_atk_pinned=omp_atv_true` and `omp_atk_fallback=omp_atv_null_fb`,
+then uses `omp_alloc`/`omp_free` for the buffer. The fallback setting forbids
+substitution of an ordinary allocator when the requested allocation cannot
+be satisfied. This uses the OpenMP runtime's pinning implementation; it does
+not call CUDA allocation APIs from the OpenMP kernel. CUDA allocates its
+corresponding host buffer with `cudaMallocHost` and releases it with
+`cudaFreeHost`. Both pinned variants use identical deterministic varied
+FP32 inputs: `(int(i % 251) - 125) / 128.0f`. These values are exactly
+representable, including negative values and zero. The pageable
+`transfer_kernel` uses the same pattern for matching comparisons. Historical
+baseline CSVs used constant `1.0f` values; recollect the baseline with the
+updated executable for a strict comparison with the pinned variant.
+
+Host allocation/pinning and initial filling happen once in `initialize()`,
+outside all recorded stages. Each warmup or sample performs one fresh device
+allocation, HtoD copy, DtoH copy, and device free. `allocation_ms` still
+measures only device allocation, so it has the same meaning as the baseline.
+Transfers are synchronous; CUDA checks a `cudaDeviceSynchronize()` after
+each individual copy in measured and warmup paths. There is no computation
+launch, so `kernel_ms` is zero. The final returned buffer is checked in full
+for finite values and exact equality to that input pattern in `validate()`,
+outside timing.
+
+The matching config is `configs/transfer_kernel_pinned_a30.yaml`: 512 MiB,
+1 GiB and 23 GiB (the `size` parameter counts 4-byte float elements), one
+block/thread, 100 samples in batches of 20 and one warmup. It explicitly
+requests NVCC 13.3.73 plus GCC 14/16, Clang 14/22 and NVHPC.
+A compile/link capability probe reports a missing target if an OpenMP
+compiler cannot provide the allocator API. Successful compilation does not
+prove runtime support: initialization reports an error if the pinned
+allocator or requested pinned buffer cannot be obtained. No pageable-memory
+substitute is used. NVHPC's published documentation lists the allocator
+creation/destruction routines as unsupported; the probe/runtime will make
+that limitation visible for the installed version.
+
+The host pinning contract and its implementation are runtime dependent;
+OpenMP API success is not an independent physical-page-lock or CUDA-DMA
+registration check. Pinning can fail because of runtime support, locked
+memory limits, or available memory, especially at 23 GiB. This benchmark
+measures the runtime's pinned-allocation path; it does not establish a speedup
+or promise identical pinning mechanisms across compilers.
+
+After syncing, build and submit on node09:
+
+```bash
+./build_sm80.sh
+./submit_node09.sh configs/transfer_kernel_pinned_a30.yaml
+```
+
+A comparison with the existing pageable-host baseline can be plotted after
+collecting matching results, for example:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel transfer_kernel transfer_kernel_pinned \
+  --compiler-tag gcc-16.2.0 --backend openmp --batch-size 20 \
+  --metric htod_ms --metric dtoh_ms
+```
+
+## NVHPC transfer allocation flag experiment
+
+`transfer_kernel_nvhcp` keeps the requested name and is a literal copy of the
+OpenMP `transfer_kernel` source apart from its reported benchmark name. Its
+NVHPC-only OpenMP target adds `-gpu=mem:separate:pinnedalloc` during both
+compilation and linking. This flag is local to the new target; the baseline
+target keeps its preset flags. The code still allocates its host buffer with
+`new[]` and releases it with `delete[]`. It does not use the explicit OpenMP
+pinned allocator from `transfer_kernel_pinned`. This experiment relies on
+the compiler flag to change host allocation behavior; source validation does
+not independently verify physical page locking.
+
+Inputs, host timing boundaries, device allocation, synchronous transfers,
+full final-output validation, and the zero `kernel_ms` metric match the
+baseline. Host allocation happens once during initialization, outside recorded
+metrics; `allocation_ms` remains device allocation time.
+The config `configs/transfer_kernel_nvhcp_a30.yaml` selects NVHPC 26.5.0,
+512 MiB/1 GiB/23 GiB, 100 samples in batches of 20, and one warmup.
+No CUDA or CPU target is added for this compiler-flag-specific experiment.
+
+Build and submit on node09 after syncing:
+
+```bash
+cmake --preset openmp-nvhpc-sm80
+cmake --build --preset openmp-nvhpc-sm80 --target transfer_kernel_nvhcp_openmp --parallel 4
+./submit_node09.sh configs/transfer_kernel_nvhcp_a30.yaml
+```
+
+Compare measured transfer times after collecting both variants:
+
+```bash
+python3 -m plotting compare-kernels \
+  --kernel transfer_kernel transfer_kernel_nvhcp \
+  --compiler-tag nvhpc-26.5.0 --backend openmp --batch-size 20 \
+  --metric htod_ms --metric dtoh_ms
+```
+
+No speedup or runtime pinning result has been established by adding this flag.

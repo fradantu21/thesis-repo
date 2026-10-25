@@ -4,6 +4,8 @@
 #include <omp.h>
 
 #include <chrono>
+#include <cmath>
+#include <limits>
 #include <cstddef>
 #include <stdexcept>
 
@@ -60,10 +62,12 @@ public:
       throw std::invalid_argument("Missing --size");
 
     size = parse_positive_size(it->second, "--size");
+    if (size > std::numeric_limits<std::size_t>::max() / sizeof(float))
+      throw std::invalid_argument("--size is too large (counts float elements)");
     device = omp_get_default_device();
     h_data = new float[size];
     for (std::size_t i = 0; i < size; ++i)
-      h_data[i] = 1.0f;
+      h_data[i] = static_cast<float>(static_cast<int>(i % 251) - 125) / 128.0f;
   }
 
   void run_warmup() override { run_round_trip(); }
@@ -93,6 +97,12 @@ public:
   }
 
   bool validate() override {
+    for (std::size_t i = 0; i < size; ++i) {
+      const float expected =
+          static_cast<float>(static_cast<int>(i % 251) - 125) / 128.0f;
+      if (!std::isfinite(h_data[i]) || h_data[i] != expected)
+        return false;
+    }
     return true;
   }
 
