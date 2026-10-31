@@ -12,6 +12,14 @@
   metadata, configuration, and documentation.
 - Reuse the existing runner, argument parsing, CUDA error helper, and result
   format. Avoid adding extra headers or abstractions for a simple kernel.
+- Every variant of an existing kernel or mini-app must preserve the base
+  implementation byte for byte wherever possible. Change only the code needed
+  for the requested variant and its required names or registration. This applies
+  to inputs, initialization, allocation, transfers, warmups, synchronization,
+  error checks, timing boundaries, validation, and cleanup. Preserve the base's
+  exact input values even when they are constant, unless the user requests
+  different inputs. Do not introduce unrelated improvements, refactoring, or
+  formatting changes into a variant.
 - A CUDA variant may reuse another kernel's implementation when the computation
   is intentionally identical. Document this clearly; do not imply that it
   implements an OpenMP-specific optimization.
@@ -75,6 +83,14 @@ result.kernel_timings.push_back(elapsed_ms(start, end));
   paths; avoid global library-path changes that mix compiler runtimes.
 - Update README usage. Add useful authoritative technical links to the ignored
   `references.md` and distinguish documented behavior from performance guesses.
+- Keep `README.md` focused on the current implementation, supported commands,
+  configuration, and data format. Update the relevant descriptions whenever
+  code or configuration changes, and remove inaccurate or obsolete text.
+- Do not put implementation history, older file formats, rename or migration
+  accounts, superseded code, debugging narratives, or before/after descriptions
+  in the README. Describe how the project works directly, without phrasing
+  such as "previously it did X, now it does Y". Technical history and experiment
+  notes belong in `references.md` when useful.
 - Ask the user before significantly changing plot layouts.
 - Ask before choosing performance policies such as explicit loop schedules or
   chunk sizes that the user has not requested.
@@ -103,14 +119,18 @@ result.kernel_timings.push_back(elapsed_ms(start, end));
   retain their individual completion checks.
 - Its OpenMP steps use `target nowait` with dependencies to preserve step
   order, followed by a final `taskwait` before timing ends or output is read.
-- For this variant only, `allocation_ms` records host enqueue duration;
-  `kernel_ms` records the full enqueue-to-completion duration. These intervals
-  overlap and must not be added. Document this meaning when comparing metrics.
+- Only async variants append `enqueue_ms` to their CSVs. `allocation_ms`
+  measures physical allocation; `enqueue_ms` measures host submission, and
+  `kernel_ms` measures the full enqueue-to-completion interval. Enqueue and
+  kernel intervals overlap and must not be added. Normal kernels keep their
+  existing CSV schema. Historical async CSVs migrated from the overloaded
+  allocation field use zero for unmeasured allocation; do not treat it as a
+  physical allocation measurement.
 - CPU OpenMP implementations live in `kernel_cpu.cpp` alongside GPU sources.
   Use distinct CPU backend/architecture metadata and actual CPU worker counts;
   do not apply the GCC GPU warp conversion or require GPU offload for CPU runs.
 - `heat_diffusion_task` uses explicit dependent CPU tasks, each containing a
   synchronous GPU target step. Its CUDA reference intentionally reuses
   `heat_diffusion_async`, including that variant's synchronization exception
-  and overlapping enqueue/total timing fields. Keep `host_threads` distinct
+  and the optional `enqueue_ms` column. Keep `host_threads` distinct
   from GPU `threads` and request sufficient Slurm CPUs for the host team.

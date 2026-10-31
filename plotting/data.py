@@ -19,7 +19,9 @@ RAW_COLUMNS = [
     "allocation_ms",
 ]
 TIMING_COLUMNS = ["htod_ms", "allocation_ms", "dtoh_ms", "kernel_ms"]
-METRICS = [*TIMING_COLUMNS]
+OPTIONAL_TIMING_COLUMNS = ["enqueue_ms"]
+METRICS = [*TIMING_COLUMNS, *OPTIONAL_TIMING_COLUMNS]
+ASYNC_KERNELS = {"heat_diffusion_async", "heat_diffusion_task"}
 RUN_CONTROLS = {"blocks", "threads", "samples", "warmups"}
 RUN_CONTROL_PREFIXES = {
     "b": "blocks",
@@ -123,7 +125,11 @@ def _parse_path(path: Path, input_root: Path) -> dict[str, object]:
 
 
 def _validate_frame(frame: pd.DataFrame, metadata: dict[str, object], path: Path) -> None:
-    if list(frame.columns) != RAW_COLUMNS:
+    columns = list(frame.columns)
+    allowed_headers = [RAW_COLUMNS]
+    if metadata["kernel"] in ASYNC_KERNELS:
+        allowed_headers.append([*RAW_COLUMNS, *OPTIONAL_TIMING_COLUMNS])
+    if columns not in allowed_headers:
         raise ValueError(f"Unexpected CSV header in {path}: {list(frame.columns)}")
     expected_count = (min(metadata["batch_size"], metadata["samples"]
                           - metadata["batch_index"] * metadata["batch_size"])
@@ -147,7 +153,9 @@ def _validate_frame(frame: pd.DataFrame, metadata: dict[str, object], path: Path
     if not samples.equals(expected_samples):
         raise ValueError(f"Sample indices are not sequential in {path}")
 
-    for column in TIMING_COLUMNS:
+    for column in METRICS:
+        if column not in frame:
+            continue
         values = pd.to_numeric(frame[column], errors="raise")
         if values.lt(0).any() or not values.map(math.isfinite).all():
             raise ValueError(f"Invalid {column} value in {path}")
@@ -192,7 +200,12 @@ def load_results(input_root: Path) -> pd.DataFrame:
         metadata = _parse_path(path, input_root)
         frame = pd.read_csv(path)
         _validate_frame(frame, metadata, path)
-        for column in ("sample", *TIMING_COLUMNS):
+        # Read old async files without mistaking their enqueue measurements for
+        # physical allocation time. On-disk migration is a separate operation.
+        if metadata["kernel"] in ASYNC_KERNELS and "enqueue_ms" not in frame:
+            frame["enqueue_ms"] = frame["allocation_ms"]
+            frame["allocation_ms"] = 0.0
+        for column in ("sample", *(metric for metric in METRICS if metric in frame)):
             frame[column] = pd.to_numeric(frame[column])
         frame["correct"] = True
         metadata["batch_run_id"] = metadata["run_id"]
@@ -209,7 +222,7 @@ def load_results(input_root: Path) -> pd.DataFrame:
 
 def kernel_parameter_columns(results: pd.DataFrame) -> list[str]:
     """Return filename-derived kernel parameter columns present in a result set."""
-    excluded = set(RAW_COLUMNS) | RESULT_METADATA_COLUMNS
+    excluded = set(RAW_COLUMNS) | set(OPTIONAL_TIMING_COLUMNS) | RESULT_METADATA_COLUMNS
     return [
         column
         for column in results.columns

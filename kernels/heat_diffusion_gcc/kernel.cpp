@@ -11,7 +11,7 @@
 #include <utility>
 #include <vector>
 
-// Fixed-step, double-precision heat diffusion inspired by the ENCCS mini-app.
+// Fixed-step, single-precision heat diffusion inspired by the ENCCS mini-app.
 // The grids include a fixed one-cell halo. No image generation is included.
 class HeatDiffusionGccOpenMP : public Kernel {
 private:
@@ -22,10 +22,10 @@ private:
   int threads = 0;
   int blocks = 0;
   int device = 0;
-  double *initial = nullptr;
-  double *output = nullptr;
-  double *d_a = nullptr;
-  double *d_b = nullptr;
+  float *initial = nullptr;
+  float *output = nullptr;
+  float *d_a = nullptr;
+  float *d_b = nullptr;
 
   static float elapsed_ms(const std::chrono::high_resolution_clock::time_point &start,
                           const std::chrono::high_resolution_clock::time_point &end) {
@@ -39,16 +39,16 @@ private:
     d_b = nullptr;
   }
 
-  double *evolve() {
-    double *previous = d_a;
-    double *next = d_b;
+  float *evolve() {
+    float *previous = d_a;
+    float *next = d_b;
     const std::size_t N = size;
     const std::size_t row_pitch = pitch;
-    const double alpha = 0.5;
-    const double dx2 = 0.01 * 0.01;
-    const double dy2 = dx2;
-    const double dt = dx2 * dy2 / (2.0 * alpha * (dx2 + dy2));
-    const double alpha_dt = alpha * dt;
+    const float alpha = 0.5f;
+    const float dx2 = 0.01f * 0.01f;
+    const float dy2 = dx2;
+    const float dt = dx2 * dy2 / (2.0f * alpha * (dx2 + dy2));
+    const float alpha_dt = alpha * dt;
     const int thread_count = threads;
     const int team_count = blocks;
     for (std::size_t step = 0; step < steps; ++step) {
@@ -58,10 +58,10 @@ private:
 #pragma omp simd
         for (std::size_t column = 1; column <= N; ++column) {
           const std::size_t index = row * row_pitch + column;
-          const double center = previous[index];
+          const float center = previous[index];
           next[index] = center + alpha_dt *
-              ((previous[index + row_pitch] - 2.0 * center + previous[index - row_pitch]) / dx2 +
-               (previous[index + 1] - 2.0 * center + previous[index - 1]) / dy2);
+              ((previous[index + row_pitch] - 2.0f * center + previous[index - row_pitch]) / dx2 +
+               (previous[index + 1] - 2.0f * center + previous[index - 1]) / dy2);
         }
       }
       // Completed steps exchange roles; no whole-field copy between steps.
@@ -72,10 +72,10 @@ private:
 
   void execute(BenchmarkResult *result) {
     using clock = std::chrono::high_resolution_clock;
-    const std::size_t bytes = element_count * sizeof(double);
+    const std::size_t bytes = element_count * sizeof(float);
     auto start = clock::now();
-    d_a = static_cast<double *>(omp_target_alloc(bytes, device));
-    d_b = static_cast<double *>(omp_target_alloc(bytes, device));
+    d_a = static_cast<float *>(omp_target_alloc(bytes, device));
+    d_b = static_cast<float *>(omp_target_alloc(bytes, device));
     if (!d_a || !d_b) throw std::bad_alloc();
     auto end = clock::now();
     if (result) result->alloc_times.push_back(elapsed_ms(start, end));
@@ -90,7 +90,7 @@ private:
     if (result) result->kernel_HtoD.push_back(elapsed_ms(start, end));
 
     start = clock::now();
-    double *final_field = evolve();
+    float *final_field = evolve();
     end = clock::now();
     if (result) result->kernel_timings.push_back(elapsed_ms(start, end));
 
@@ -128,11 +128,11 @@ public:
     if (pitch > std::numeric_limits<std::size_t>::max() / pitch)
       throw std::invalid_argument("--size is too large");
     element_count = pitch * pitch;
-    if (element_count > std::numeric_limits<std::size_t>::max() / sizeof(double))
+    if (element_count > std::numeric_limits<std::size_t>::max() / sizeof(float))
       throw std::invalid_argument("--size is too large");
 
-    initial = new double[element_count];
-    output = new double[element_count];
+    initial = new float[element_count];
+    output = new float[element_count];
     // ENCCS-inspired cold disk in a warm field and four fixed boundaries.
     // These side assignments and the radius define this project's initial data.
     const double center = (static_cast<double>(size) + 1.0) / 2.0;
@@ -154,7 +154,7 @@ public:
           temperature = x * x + y * y < radius * radius ? 5.0 : 65.0;
         }
         initial[row * pitch + column] = temperature;
-        output[row * pitch + column] = std::numeric_limits<double>::quiet_NaN();
+        output[row * pitch + column] = std::numeric_limits<float>::quiet_NaN();
       }
     }
   }
@@ -163,7 +163,8 @@ public:
   void run_sample(BenchmarkResult &result) override { execute(&result); }
 
   bool validate() override {
-    // Independently evolve the full initial field on the CPU, outside timing.
+    // Independently evolve the full initial field in FP64 on the CPU, outside timing.
+    // FP32 evolution is compared with a 1e-4 relative / absolute floor tolerance.
     // Keep the halo fixed and check every output element, including the halo.
     std::vector<double> previous(initial, initial + element_count);
     std::vector<double> next(previous);
@@ -193,7 +194,7 @@ public:
       if (!std::isfinite(actual) || !std::isfinite(expected))
         return false;
       if (halo ? actual != expected
-               : std::abs(actual - expected) > 1e-9 * std::max(1.0, std::abs(expected)))
+               : std::abs(actual - expected) > 1e-4 * std::max(1.0, std::abs(expected)))
         return false;
     }
     return true;

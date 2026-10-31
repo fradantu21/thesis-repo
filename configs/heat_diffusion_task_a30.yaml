@@ -18,4 +18,5 @@ threads: [128, 256]
 samples: 100
 batch_size: 20
 warmups: 1
-# allocation_ms is enqueue duration; kernel_ms includes enqueue plus final completion.
+# enqueue_ms is submission duration; kernel_ms includes enqueue plus final completion.
+# allocation_ms measures physical device-buffer allocation.

@@ -86,7 +86,9 @@ def summary_plot(
     reference = results if reference_results is None else reference_results
     if reference.empty:
         raise ValueError(f"Cannot plot an empty summary for {kernel}")
-    labeled = add_implementation_columns(results)
+    if metric not in results or not results[metric].notna().any():
+        raise ValueError(f"No {metric} measurements for {kernel}")
+    labeled = add_implementation_columns(results[results[metric].notna()])
     reference = add_implementation_columns(reference)
     if comparison_versions:
         if len(comparison_versions) < 2 or len(set(comparison_versions)) != len(comparison_versions):
@@ -184,7 +186,7 @@ def summary_plot(
                 dot = Line2D([], [], linestyle="none", marker="o",
                              color=series_colors[key], markersize=6)
                 if values.empty:
-                    dot.set_label("no data")
+                    dot.set_label("n/a" if metric == "enqueue_ms" else "no data")
                     handles.append(dot)
                     continue
                 position = -0.4 + bar_width / 2 + index * bar_width
@@ -271,7 +273,9 @@ def trace_plot(
     if results.empty:
         raise ValueError(f"Cannot plot an empty trace for {kernel}")
 
-    labeled = add_implementation_columns(results)
+    if metric not in results or not results[metric].notna().any():
+        raise ValueError(f"No {metric} measurements for {kernel}")
+    labeled = add_implementation_columns(results[results[metric].notna()])
     run_counts = labeled.groupby("implementation", sort=True)["run_id"].nunique()
     duplicates = run_counts[run_counts > 1]
     if not duplicates.empty:

@@ -99,18 +99,19 @@ public:
     float *B = d_B;
     float *C = d_C;
     const std::size_t N = size;
-    const std::size_t count = element_count;
     const int thread_count = threads;
     const int team_count = blocks;
-#pragma omp target teams distribute parallel for simd \
+
+#pragma omp target teams distribute parallel for \
     is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
-    for (std::size_t index = 0; index < count; ++index) {
-      const std::size_t row = index / N;
-      const std::size_t column = index % N;
-      float sum = 0.0f;
-      for (std::size_t k = 0; k < N; ++k)
-        sum += A[row * N + k] * B[k * N + column];
-      C[index] = sum;
+    for (std::size_t i = 0; i < N; ++i) {
+#pragma omp simd
+      for (std::size_t j = 0; j < N; ++j) {
+        float sum = 0.0f;
+        for (std::size_t k = 0; k < N; ++k)
+          sum += A[i * N + k] * B[k * N + j];
+        C[i * N + j] = sum;
+      }
     }
 
     free_device();
@@ -143,20 +144,20 @@ public:
     float *B = d_B;
     float *C = d_C;
     const std::size_t N = size;
-    const std::size_t count = element_count;
     const int thread_count = threads;
     const int team_count = blocks;
 
     start = clock::now();
-#pragma omp target teams distribute parallel for simd \
+#pragma omp target teams distribute parallel for \
     is_device_ptr(A, B, C) num_teams(team_count) thread_limit(thread_count)
-    for (std::size_t index = 0; index < count; ++index) {
-      const std::size_t row = index / N;
-      const std::size_t column = index % N;
-      float sum = 0.0f;
-      for (std::size_t k = 0; k < N; ++k)
-        sum += A[row * N + k] * B[k * N + column];
-      C[index] = sum;
+    for (std::size_t i = 0; i < N; ++i) {
+#pragma omp simd
+      for (std::size_t j = 0; j < N; ++j) {
+        float sum = 0.0f;
+        for (std::size_t k = 0; k < N; ++k)
+          sum += A[i * N + k] * B[k * N + j];
+        C[i * N + j] = sum;
+      }
     }
     end = clock::now();
     result.kernel_timings.push_back(elapsed_ms(start, end));

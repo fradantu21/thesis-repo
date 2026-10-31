@@ -43,6 +43,7 @@ int run_benchmark(int argc, char **argv, const BackendHooks &backend) {
     result.benchmark = kernel->name();
     result.backend = BENCH_BACKEND;
     result.alloc_times.reserve(args.benchmark.samples);
+    result.enqueue_times.reserve(args.benchmark.samples);
     result.kernel_HtoD.reserve(args.benchmark.samples);
     result.kernel_timings.reserve(args.benchmark.samples);
     result.kernel_DtoH.reserve(args.benchmark.samples);

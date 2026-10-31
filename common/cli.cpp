@@ -74,10 +74,12 @@ ParsedArgs parse_arguments(int argc, char **argv) {
 
 void print_result(const BenchmarkResult &result) {
   const std::size_t n = result.kernel_timings.size();
+  const bool has_enqueue = !result.enqueue_times.empty();
 
   if (result.kernel_HtoD.size() != n ||
       result.kernel_DtoH.size() != n ||
-      result.alloc_times.size() != n) {
+      result.alloc_times.size() != n ||
+      (has_enqueue && result.enqueue_times.size() != n)) {
     throw std::runtime_error(
         "BenchmarkResult timing vectors have different sizes");
   }
@@ -91,7 +93,10 @@ void print_result(const BenchmarkResult &result) {
       << "kernel_ms,"
       << "htod_ms,"
       << "dtoh_ms,"
-      << "allocation_ms\n";
+      << "allocation_ms";
+  if (has_enqueue)
+    std::cout << ",enqueue_ms";
+  std::cout << "\n";
 
   // Sets precision for floating on std::out
   std::cout << std::fixed << std::setprecision(6);
@@ -106,7 +111,9 @@ void print_result(const BenchmarkResult &result) {
         << result.kernel_timings[i] << ","
         << result.kernel_HtoD[i] << ","
         << result.kernel_DtoH[i] << ","
-        << result.alloc_times[i]
-        << "\n";
+        << result.alloc_times[i];
+    if (has_enqueue)
+      std::cout << "," << result.enqueue_times[i];
+    std::cout << "\n";
   }
 }

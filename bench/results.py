@@ -22,14 +22,17 @@ CSV_COLUMNS = [
     "dtoh_ms",
     "allocation_ms",
 ]
+ASYNC_KERNELS = {"heat_diffusion_async", "heat_diffusion_task"}
 
 
 def validate_csv(
     output: str, expected_samples: int, expected_kernel: str, expected_backend: str
 ) -> None:
     reader = csv.DictReader(io.StringIO(output))
-    if reader.fieldnames != CSV_COLUMNS:
-        raise ValueError(f"Unexpected CSV header: {reader.fieldnames}")
+    expected_columns = CSV_COLUMNS + (["enqueue_ms"] if expected_kernel in ASYNC_KERNELS else [])
+    if reader.fieldnames != expected_columns:
+        raise ValueError(f"Unexpected CSV header: {reader.fieldnames}; expected {expected_columns}. "
+                         "Rebuild executables after changing timing columns.")
     rows = list(reader)
     if len(rows) != expected_samples:
         raise ValueError(f"Expected {expected_samples} samples, received {len(rows)}")
@@ -45,7 +48,7 @@ def validate_csv(
             raise ValueError(f"Unexpected sample index {row['sample']} at row {index}")
         if row["correct"] != "true":
             raise ValueError(f"Incorrect result reported at sample {index}")
-        for column in CSV_COLUMNS[4:]:
+        for column in expected_columns[4:]:
             timing = float(row[column])
             if not math.isfinite(timing) or timing < 0:
                 raise ValueError(f"Invalid {column} value at sample {index}: {timing}")
@@ -90,10 +93,12 @@ def _gnu_runtime_library_dirs(executable: BenchmarkExecutable) -> list[str]:
 
 def _format_csv(output: str) -> str:
     formatted = io.StringIO()
-    writer = csv.DictWriter(formatted, fieldnames=CSV_COLUMNS, lineterminator="\n")
+    reader = csv.DictReader(io.StringIO(output))
+    columns = reader.fieldnames or CSV_COLUMNS
+    writer = csv.DictWriter(formatted, fieldnames=columns, lineterminator="\n")
     writer.writeheader()
-    for row in csv.DictReader(io.StringIO(output)):
-        for column in CSV_COLUMNS[4:]:
+    for row in reader:
+        for column in columns[4:]:
             row[column] = f"{float(row[column]):.6f}"
         writer.writerow(row)
     return formatted.getvalue()

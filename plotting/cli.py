@@ -45,7 +45,7 @@ def _parser() -> argparse.ArgumentParser:
             "--metric",
             choices=METRICS,
             action="append",
-            help="metric to plot; repeat as needed (default: all metrics)",
+            help="metric to plot; repeat as needed (default: all available metrics; enqueue_ms is async-only)",
         )
         if kernel_comparison:
             subparser.add_argument(
@@ -192,6 +192,12 @@ def _compiler_signature(results: pd.DataFrame) -> str:
     return "+".join(sorted(_file_part(value) for value in compiler_tags))
 
 
+def _available_metrics(results: pd.DataFrame, requested: list[str] | None) -> list[str]:
+    """Optional metrics are rendered only where measurements actually exist."""
+    return [metric for metric in requested or METRICS
+            if metric in results and results[metric].notna().any()]
+
+
 def _select_x_parameter(results: pd.DataFrame, requested: str | None) -> str:
     parameters = kernel_parameter_columns(results)
     if requested:
@@ -323,7 +329,7 @@ def _render_summaries(
                 / _file_part(kernel)
                 / plot_name
             )
-            for metric in args.metric or METRICS:
+            for metric in _available_metrics(configuration_results, args.metric):
                 if uses_batches(configuration_results):
                     metric_results = configuration_results
                 elif args.q1q3:
@@ -382,10 +388,11 @@ def _render_kernel_comparisons(results, args, summary_plot, pyplot):
                       f"s{configuration['samples']}", f"w{configuration['warmups']}",
                       f"batch{configuration['batch_size']}"])
         directory = args.output / _file_part(configuration["architecture"]) / _file_part(kernel_name) / "_".join(parts)
-        for metric in args.metric or METRICS:
-            selected = (runs if uses_batches(runs) else
-                        retain_q1_q3(runs, metric) if args.q1q3 else
-                        trim_farthest_from_median(runs, metric, args.trim_percent))
+        for metric in _available_metrics(runs, args.metric):
+            metric_runs = runs[runs[metric].notna()]
+            selected = (metric_runs if uses_batches(metric_runs) else
+                        retain_q1_q3(metric_runs, metric) if args.q1q3 else
+                        trim_farthest_from_median(metric_runs, metric, args.trim_percent))
             figure = summary_plot(selected, kernel_name, configuration, x_parameter,
                                   metric, args.stat, args.trim_percent, args.q1q3,
                                   comparison_kernels=args.kernels, reference_results=runs)
@@ -431,7 +438,7 @@ def _render_traces(
                 / _file_part(kernel)
                 / plot_name
             )
-            for metric in args.metric or METRICS:
+            for metric in _available_metrics(configuration_results, args.metric):
                 figure = trace_plot(
                     configuration_results, kernel, configuration, metric
                 )
@@ -470,6 +477,11 @@ def main(argv: list[str] | None = None) -> None:
         results = _filter_results(load_results(args.input), args)
         if args.command == "compare-versions":
             results = _filter_versions(results, args.versions)
+        if args.metric:
+            unavailable = set(args.metric) - set(_available_metrics(results, args.metric))
+            if unavailable:
+                raise ValueError(f"No measurements for requested metrics: {', '.join(sorted(unavailable))}; "
+                                 "enqueue_ms is available only for asynchronous mini-apps")
         if args.command != "trace":
             require_complete_batches(results)
             if args.command == "stddev" and uses_batches(results):

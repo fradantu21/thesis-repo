@@ -87,17 +87,19 @@ private:
   void execute(BenchmarkResult *result) {
     using clock = std::chrono::high_resolution_clock;
     const std::size_t bytes = element_count * sizeof(float);
-    // Physical buffer allocation is deliberately outside the reported timing fields.
+    auto start = clock::now();
     check_cuda(cudaMalloc(&d_a, bytes), "heat_diffusion_async cudaMalloc(a)");
     check_cuda(cudaMalloc(&d_b, bytes), "heat_diffusion_async cudaMalloc(b)");
-    auto start = clock::now();
+    auto end = clock::now();
+    if (result) result->alloc_times.push_back(elapsed_ms(start, end));
+    start = clock::now();
     check_cuda(cudaMemcpy(d_a, initial, bytes, cudaMemcpyHostToDevice),
                "heat_diffusion_async copy initial to a");
     check_cuda(cudaDeviceSynchronize(), "heat_diffusion_async initial-to-a completion");
     check_cuda(cudaMemcpy(d_b, initial, bytes, cudaMemcpyHostToDevice),
                "heat_diffusion_async copy initial to b");
     check_cuda(cudaDeviceSynchronize(), "heat_diffusion_async initial-to-b completion");
-    auto end = clock::now();
+    end = clock::now();
     if (result) result->kernel_HtoD.push_back(elapsed_ms(start, end));
 
     start = clock::now();
@@ -105,8 +107,8 @@ private:
     float *final_field = evolve(enqueue_ms);
     end = clock::now();
     if (result) {
-      // Special metric: allocation_ms reports submission time, overlapping kernel_ms.
-      result->alloc_times.push_back(enqueue_ms);
+      // Submission is part of the complete evolution measured by kernel_ms.
+      result->enqueue_times.push_back(enqueue_ms);
       result->kernel_timings.push_back(elapsed_ms(start, end));
     }
 

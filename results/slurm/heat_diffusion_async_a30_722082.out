@@ -1,0 +1,555 @@
+Job 722082 (restart 0) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/heat_diffusion_async_a30.yaml
+Started: 2026-10-26T17:28:57+01:00
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '256', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '512', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '1024', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 1/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 1/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 1/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 1/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 2/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+
+Time limit approaching: requeueing job 722082 with --skip-existing.
+Job 722082 (restart 1) on node09
+Config: /home/f.dantuono1/personal/thesis-environment/configs/heat_diffusion_async_a30.yaml
+Started: 2026-10-26T18:00:32+01:00
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t128_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t256_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-256+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-512+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-1024+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-0_batchsize-20.csv
+Skipping existing batch: /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 2/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 2/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 2/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-1_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 3/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 3/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 3/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 3/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-2_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 4/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 4/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 4/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 4/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-3_batchsize-20.csv
+Running cuda/nvcc-13.3.73 batch 5/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/cuda-nvcc-13.3.73/size-2048+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/gcc-16.2.0 batch 5/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-gcc-16.2.0/size-2048+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/clang-22.1.8 batch 5/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-clang-22.1.8/size-2048+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Running openmp/nvhpc-26.5.0 batch 5/5 (20 samples): {'size': '2048', 'steps': '1000'}, blocks=128, threads=512
+Results saved to /home/f.dantuono1/personal/thesis-environment/results/raw/sm80/heat_diffusion_async/openmp-nvhpc-26.5.0/size-2048+steps-1000_b128_t512_s100_w1_batch-4_batchsize-20.csv
+Config completed: /home/f.dantuono1/personal/thesis-environment/configs/heat_diffusion_async_a30.yaml

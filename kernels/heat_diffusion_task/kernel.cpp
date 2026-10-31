@@ -106,17 +106,19 @@ private:
   void execute(BenchmarkResult *result) {
     using clock = std::chrono::high_resolution_clock;
     const std::size_t bytes = element_count * sizeof(float);
-    // Physical buffer allocation is deliberately outside the reported timing fields.
+    auto start = clock::now();
     d_a = static_cast<float *>(omp_target_alloc(bytes, device));
     d_b = static_cast<float *>(omp_target_alloc(bytes, device));
     if (!d_a || !d_b) throw std::bad_alloc();
-    auto start = clock::now();
+    auto end = clock::now();
+    if (result) result->alloc_times.push_back(elapsed_ms(start, end));
+    start = clock::now();
     const int host = omp_get_initial_device();
     if (omp_target_memcpy(d_a, initial, bytes, 0, 0, device, host) != 0)
       throw std::runtime_error("heat_diffusion_task initial-to-a copy failed");
     if (omp_target_memcpy(d_b, initial, bytes, 0, 0, device, host) != 0)
       throw std::runtime_error("heat_diffusion_task initial-to-b copy failed");
-    auto end = clock::now();
+    end = clock::now();
     if (result) result->kernel_HtoD.push_back(elapsed_ms(start, end));
 
     start = clock::now();
@@ -124,8 +126,8 @@ private:
     float *final_field = evolve(enqueue_ms);
     end = clock::now();
     if (result) {
-      // Special metric: allocation_ms reports submission time, overlapping kernel_ms.
-      result->alloc_times.push_back(enqueue_ms);
+      // Submission is part of the complete evolution measured by kernel_ms.
+      result->enqueue_times.push_back(enqueue_ms);
       result->kernel_timings.push_back(elapsed_ms(start, end));
     }
 

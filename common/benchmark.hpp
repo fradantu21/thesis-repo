@@ -31,6 +31,8 @@ struct BenchmarkResult : public BenchmarkArgs {
     std::vector<float> kernel_HtoD;
     std::vector<float> kernel_DtoH;
     std::vector<float> alloc_times;
+    // Optional: only asynchronous mini-apps populate this per-sample metric.
+    std::vector<float> enqueue_times;
 
     BenchmarkResult(const BenchmarkArgs& args)
         : BenchmarkArgs(args) {}

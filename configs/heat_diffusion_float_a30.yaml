@@ -11,7 +11,7 @@ parameters:
   size: [256, 512, 1024, 2048]
   steps: [1000]
 blocks: [128]
-threads: [128, 256]
+threads: [128, 256, 8]
 # Each sample is a complete 1000-step evolution from the same initial field.
 samples: 100
 batch_size: 20
