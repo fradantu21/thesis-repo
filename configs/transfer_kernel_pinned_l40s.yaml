@@ -1,0 +1,14 @@
+kernel: transfer_kernel_pinned
+backends: [cuda]
+compilers:
+  cuda: [nvcc-12.9.86]
+architectures:
+  cuda: sm_89
+parameters:
+  # Counts float elements (4 bytes each): 512 MiB, 1 GiB, 23 GiB, and 47 GB (decimal).
+  size: [134217728, 268435456, 6174015488, 11750000000]
+blocks: [1]
+threads: [1]
+samples: 100
+batch_size: 20
+warmups: 1

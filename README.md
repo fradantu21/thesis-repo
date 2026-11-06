@@ -109,6 +109,64 @@ If a compiler is not on `PATH`, override it at configuration time, for example:
 cmake --preset openmp-clang-sm80 -DCMAKE_CXX_COMPILER=/path/to/clang++
 ```
 
+## L40S build and execution (`sm_89`)
+
+The L40S presets are `cuda-sm89` and `openmp-nvhpc-sm89`, with separate
+directories under `build/`. L40S sweeps select NVCC 12.9.86 and NVHPC 26.5.0.
+The NVHPC preset uses `-mp=gpu -gpu=cc89`; CUDA targets use architecture 89.
+Both presets use the `Unix Makefiles` generator.
+
+On the L40S server, with `nvcc`, `nvc++`, a compatible host `g++`, CMake,
+`make` and the Python dependencies available in the current environment:
+
+```bash
+./build_sm89.sh
+./run_sm89.sh
+```
+
+These scripts run directly without Slurm and do not source `setup_env.sh`.
+They export `CUDA_VISIBLE_DEVICES=1` and `OMP_DEFAULT_DEVICE=0`: physical
+GPU 1 is the single visible GPU and appears as logical device 0. Compiler
+paths are resolved from the incoming `PATH`. Override them with `NVCC`,
+`NVCXX` and `CUDAHOSTCXX`; the latter also selects the CUDA preset's host
+C++ compiler. `BUILD_JOBS` controls build parallelism and defaults to four.
+Builds run registered kernel targets individually and report failures.
+
+`run_sm89.sh` runs every `configs/*_l40s.yaml` sequentially using existing
+executables and `--skip-existing`, including the first run. It preserves
+batch sizes of 20 and round robin compiler execution inside each sweep.
+To select one config or a subset in a specific order:
+
+```bash
+./run_sm89.sh configs/naive_gemm_l40s.yaml configs/heat_diffusion_float_l40s.yaml
+```
+
+For a direct sweep without the wrapper, supply the same device selection:
+
+```bash
+CUDA_VISIBLE_DEVICES=1 OMP_DEFAULT_DEVICE=0 \
+  python3 -m bench sweep --config configs/naive_gemm_l40s.yaml --skip-existing
+```
+
+L40S compute configs preserve the corresponding A30 config's sizes, samples
+and warmups. Compute kernels use 128 blocks and thread counts selected from
+128, 256, 512 and 1024, depending on the kernel. Transfer kernels use one
+block and one thread, with transfer sizes of 512 MiB, 1 GiB, 23 GiB and
+47 GB (47,000,000,000 bytes, represented by 11,750,000,000 float elements).
+Only NVCC and NVHPC are selected. `tiled_gemm_l40s.yaml`
+selects CUDA only because NVHPC 26.5 does not support its dynamic allocator
+implementation; `transfer_kernel_nvhcp_l40s.yaml` selects only NVHPC.
+`transfer_kernel_pinned_l40s.yaml` selects CUDA only.
+GCC-specific kernels have no L40S sweep. Unsupported pinned allocator APIs
+remain explicitly reported rather than replaced with ordinary memory.
+Results are stored under `results/raw/sm89/` and plots under
+`results/plots/sm89/`.
+
+Run `./fetch_noam` locally to download Noam's `results/` into this project's
+local `results/` directory. The script uses rsync over SSH to
+`torquati@noam.unipi.it:/home/torquati/FrancescoDAntuono/thesis-repo/results/`
+and preserves local files that are absent on the server.
+
 ## Run benchmarks
 
 ### Queue configs on node09
@@ -501,7 +559,7 @@ python3 -m venv .venv
 
 All shipped sweep configs explicitly request `samples: 100` and
 `batch_size: 20`, giving five batches per compiler and configuration. General
-GPU configs select NVCC 13.3.73, GCC 14.2.1/16.2.0, Clang 14.0.0/22.1.8,
+sm80 GPU configs select NVCC 13.3.73, GCC 14.2.1/16.2.0, Clang 14.0.0/22.1.8,
 and NVHPC 26.5.0. Compiler-specific selections are:
 
 - `tiled_gemm`: NVCC and GCC 14/16.
@@ -745,6 +803,180 @@ the scale, and all samples remain visible without changing their timing values.
 
 Plots consistently use green for CUDA, blue for OpenMP Clang, yellow for
 OpenMP nvc++, and red for OpenMP GCC. Unknown compiler combinations use gray.
+
+## GEMM profiling with Nsight Compute
+
+On node09 with the GPU allocated and existing sm80 executables available, run:
+
+```bash
+bash profile_gemm_sm80.sh
+```
+
+The script profiles eight executions sequentially: `naive_gemm` and
+`tiled_gemm_shared` for CUDA 13.3.73, GCC 16.2.0, Clang 22.1.8, and NVHPC
+26.5.0. The GCC representative for the naive comparison is explicitly
+`gemm_simd` with 8 requested OpenMP workers. Other executions request 256
+threads, including the existing GCC `tiled_gemm_shared`, which has no SIMD
+directive. All executions use size 2048, 128 requested blocks/teams, one
+sample, and no warmups. Actual hardware launch dimensions are recorded by
+the profiler and can differ from the requested OpenMP settings.
+
+Nsight Compute uses `--set full`, one matching kernel launch, and regex
+filters for the compute function. Reports are exported directly under
+`results/nsight/gemm_toolchains/{naive_gemm,tiled_gemm_shared}/`; filenames
+identify the actual kernel, backend, compiler version, and parameters.
+Rerunning overwrites the matching reports. The script enforces mandatory
+OpenMP offload, reports missing executables and profiling failures, and
+continues with the remaining executions. It does not build executables or
+change runtime library paths.
+
+The full section set includes shared-memory allocation and access statistics.
+Compare static/dynamic memory per block, shared loads/stores, bank conflicts,
+and occupancy limits together with global-memory traffic and instruction
+counts. OpenMP `shared` alone does not specify physical GPU shared memory;
+runtime memory must also be distinguished from application tile storage.
+Profiler-instrumented application timings are separate from normal benchmark
+measurements.
+
+## Heat diffusion profiling on sm80
+
+To queue both profiling studies on node09 without an interactive allocation:
+
+```bash
+bash submit_profile_node09.sh
+```
+
+This queues one job per capture in `gpu-excl` with exclusive node09 access:
+12 NCU cases, 16 Nsight Systems cases, and 3 GCC allocation cases with the
+default settings. All jobs
+are chained with `afterany`, including after profiling errors. Task captures
+using OpenMP request the matching number of host CPUs: 2 for the dedicated
+Clang comparison and 4 (or `PROFILE_HOST_THREADS`) for the main study; other
+captures request one. Existing binaries are used. Parameters are saved in each submitted
+job, so later changes to shell variables do not change already queued cases.
+No time or memory request is set; the partition's limits still apply.
+
+Limit each submission to at most five NEW jobs with:
+
+```bash
+bash submit_profile_node09.sh --max-jobs 5
+```
+
+Repeat the command to queue subsequent incomplete cases. Completed captures
+are skipped. Queued/running cases are identified using `squeue`, job comments,
+and `results/slurm/profiling/profile_submissions.json`, and are not duplicated.
+New jobs wait for the last active profiling job, including across invocations.
+The limit applies per invocation, not to the total number already queued.
+Jobs are not automatically requeued: an interrupted capture is retried when
+the submitter is invoked again. Within a capture, profiling restarts from
+the beginning; completed captures are preserved.
+
+Use `bash submit_profile_node09.sh ncu --max-jobs 5`, `nsys`, or `allocations`
+to select a study. Logs go to `results/slurm/profiling/` with the job name
+and ID; names identify the profiler, variant, toolchain, grid size, step count,
+and OpenMP host worker count when applicable.
+The scripts and their shared Python 3 driver `profile_heat.py` are included
+in `aggiorna_personal`. They use only the Python standard library.
+
+With existing node09 builds and an allocated GPU, profile the synchronous,
+asynchronous, and explicit host-task variants with:
+
+```bash
+bash profile_heat_sm80.sh
+```
+
+The default `all` mode runs Nsight Compute and Nsight Systems separately for
+each variant and toolchain, sequentially (28 capture cases). Select
+only one profiler with `bash profile_heat_sm80.sh ncu` or
+`bash profile_heat_sm80.sh nsys`. CUDA 13.3.73, GCC 16.2.0, Clang 22.1.8,
+and NVHPC 26.5.0 are included. Only synchronous GCC uses the dedicated
+`heat_diffusion_gcc` SIMD implementation; GCC async and task use their
+respective ordinary implementations. The CUDA task reference intentionally
+reuses the CUDA async implementation and does not create OpenMP host tasks.
+
+Nsight Systems also includes a matched Clang 22 comparison of synchronous,
+asynchronous, and host-task execution at sizes 256 and 2048, with 1000 steps,
+128 teams, 256 requested GPU threads, and 2 host workers for task captures.
+These cases run first in both the default selection and `nsys` mode. Their
+settings are fixed independently of the environment overrides below; identical
+cases in the main study are included only once. Completed captures are skipped,
+including the size-2048 synchronous and asynchronous reports. Task captures
+with 2 and 4 host workers have separate report names and completion markers.
+
+Defaults are size 2048, 1000 steps, 128 requested blocks/teams, and 256
+requested GPU/OpenMP threads, with 8 requested OpenMP workers for synchronous
+GCC. Each execution has one sample and no warmup. The OpenMP task variant
+uses 4 host workers; if using Slurm, request at least 4 CPUs per task, for
+example `salloc -p gpu-excl -w node09 --cpus-per-task=4`.
+
+Override defaults through `PROFILE_SIZE`, `PROFILE_STEPS`, `PROFILE_BLOCKS`,
+`PROFILE_THREADS`, `PROFILE_GCC_SYNC_THREADS`, and `PROFILE_HOST_THREADS`.
+NCU defaults to `/usr/local/cuda/bin/ncu`, so Slurm does not need to find it
+through PATH. `NCU_BIN` can override this path; `NSYS_BIN` can select a specific
+Nsight Systems executable (otherwise `nsys` is resolved through PATH).
+Nsight Compute collects `--set full` for one matching stencil launch with
+regex filters (`heat_step`, `evolve`, or `launch_heat_step`), excluding the
+OpenMP initialization kernel. Nsight Systems traces CUDA activity for the
+whole process, including all steps, initialization, transfers, and cleanup.
+It prints statistics and produces a SQLite sidecar. Neither script sets a
+time or memory limit; allocation/partition limits can still apply externally.
+
+Reports go to `results/nsight/heat_toolchains/{sync,async,task}/{ncu,nsys}/`.
+Filenames retain actual implementation names, compiler versions and run
+parameters; task reports also record the OpenMP host worker count. A capture
+is complete only when its profiler/postprocessing exits successfully and
+all required nonempty reports exist. An atomic `.done.json` marker records
+the parameters and SHA-256 hashes of the executable and report files. Changed,
+missing, unmarked, or interrupted captures are rerun. Existing reports without
+a completion marker are not automatically trusted. `--force` repeats completed
+captures; pending/running jobs are still not duplicated by the submitter.
+Profiler output is staged separately to avoid accepting a stale export after
+a failure. Failed reports remain available for inspection without a success
+marker. Failures and missing binaries are reported explicitly, and remaining
+cases continue. No builds are performed and no
+runtime library paths are changed. Profiled timings are separate from the
+normal batch measurements.
+
+To examine the growth of GCC allocation calls with the number of steps, run:
+
+```bash
+bash profile_heat_gcc_allocations_sm80.sh
+```
+
+This separate study profiles synchronous GCC SIMD with 500, 1000, and 1500
+steps using Nsight Systems, at size 2048, 128 requested teams, and 8 requested
+OpenMP workers. `PROFILE_SIZE`, `PROFILE_BLOCKS`, and
+`PROFILE_GCC_SYNC_THREADS` can override these parameters. It exports each
+report to SQLite, prints CUDA API statistics, and writes
+`results/nsight/heat_gcc_allocations/n2048_b128_t8/allocation_summary.csv`
+(with the directory adjusted for overrides).
+
+The summary counts CUDA Driver API `cuMemAlloc`/`cuMemFree` calls, including
+versioned names, and sums their host API durations separately in milliseconds.
+It includes initialization and cleanup and does not double-count Runtime API
+wrappers. It prints the increase in calls and combined API duration per added
+step and checks whether the three counts fit `2 * steps` plus fixed overhead.
+Thus 1000/2000/3000 step-related calls need not equal the whole-process counts.
+The complete CUDA API reports retain other allocation kinds for inspection.
+These durations may include waits and profiling overhead; they are not the
+framework's `allocation_ms` and must not be added to GPU execution time.
+The summary is regenerated after each completed allocation case, reporting
+how many of the three configurations are available; incomplete cases are
+excluded. Resume uses the same completion markers as heat profiling.
+For one direct capture, use `bash profile_heat_gcc_allocations_sm80.sh --steps 500`.
+To regenerate the allocation summary from already exported reports without
+rerunning measurements, use:
+
+```bash
+bash profile_heat_gcc_allocations_sm80.sh --summarize-existing
+```
+
+This reads available report/SQLite pairs without requiring completion markers
+and does not create success markers. It supports Driver API calls stored in
+either a separate Driver table or the unified Runtime table, counting one
+source only. If counts instead fit `steps` plus fixed overhead, that relationship
+is also printed; the two-calls-per-step hypothesis is not assumed to hold.
+The summary uses Python 3's standard library, requiring no extra packages.
 
 ## Add a kernel
 

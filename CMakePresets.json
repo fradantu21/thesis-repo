@@ -132,6 +132,44 @@
       }
     },
     {
+      "name": "cuda-sm89",
+      "inherits": "base",
+      "generator": "Unix Makefiles",
+      "displayName": "CUDA for NVIDIA L40S sm_89",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG",
+        "CUDA_VISIBLE_DEVICES": "1",
+        "OMP_DEFAULT_DEVICE": "0"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_CUDA": "ON",
+        "BENCH_ENABLE_OPENMP": "OFF",
+        "BENCH_ENABLE_OPENMP_CPU": "OFF",
+        "BENCH_GPU_ARCH": "89",
+        "CMAKE_CUDA_COMPILER": "nvcc",
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_CUDA_HOST_COMPILER": "g++"
+      }
+    },
+    {
+      "name": "openmp-nvhpc-sm89",
+      "inherits": "base",
+      "generator": "Unix Makefiles",
+      "displayName": "NVHPC OpenMP offload for NVIDIA L40S sm_89",
+      "environment": {
+        "BENCH_FLAGS": "-O3;-DNDEBUG;-Mfma;-mp=gpu;-gpu=cc89",
+        "CUDA_VISIBLE_DEVICES": "1",
+        "OMP_DEFAULT_DEVICE": "0"
+      },
+      "cacheVariables": {
+        "BENCH_ENABLE_OPENMP": "ON",
+        "BENCH_ENABLE_CUDA": "OFF",
+        "BENCH_ENABLE_OPENMP_CPU": "OFF",
+        "BENCH_GPU_ARCH": "89",
+        "CMAKE_CXX_COMPILER": "nvc++"
+      }
+    },
+    {
       "name": "openmp-cpu-gcc16",
       "inherits": "base",
       "displayName": "gcc16 CPU OpenMP",
@@ -186,6 +224,14 @@
     {
       "name": "openmp-cpu-gcc16",
       "configurePreset": "openmp-cpu-gcc16"
+    },
+    {
+      "name": "cuda-sm89",
+      "configurePreset": "cuda-sm89"
+    },
+    {
+      "name": "openmp-nvhpc-sm89",
+      "configurePreset": "openmp-nvhpc-sm89"
     }
   ]
 }

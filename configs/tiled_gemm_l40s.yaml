@@ -1,0 +1,14 @@
+# NVHPC 26.5 does not support this allocator implementation; CUDA only.
+kernel: tiled_gemm
+backends: [cuda]
+compilers:
+  cuda: [nvcc-12.9.86]
+architectures:
+  cuda: sm_89
+parameters:
+  size: [256, 512, 1024, 2048]
+blocks: [128]
+threads: [128, 256]
+samples: 100
+batch_size: 20
+warmups: 10

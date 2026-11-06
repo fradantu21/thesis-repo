@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "exit_code": 0,
+  "case": {
+    "study": "heat",
+    "profiler": "ncu",
+    "variant": "task",
+    "toolchain": "clang22",
+    "size": 2048,
+    "steps": 1000,
+    "blocks": 128,
+    "threads": 256,
+    "host_threads": 4
+  },
+  "executable_sha256": "abb662150c953f0dbfd6a47630e95446298d78693e40b3c2e62edb281d95146a",
+  "files": {
+    "heat_diffusion_task__openmp__clang-22.1.8__n2048_s1000_b128_t256_h4.ncu-rep": "c926816287c7ae9346d94d76c0d290d6034ab8e77f9d275a9f351ec5c74b99c2"
+  },
+  "completed_at": "2026-11-03T17:11:05.205722+00:00"
+}

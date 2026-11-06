@@ -1,0 +1,5 @@
+rsync -avh \
+  CMakeLists.txt CMakePresets.json README.md pyproject.toml \
+  bench cmake common configs kernels runner \
+  build_sm89.sh run_sm89.sh profile_gemm_sm80.sh \
+  torquati@noam.unipi.it:/home/torquati/FrancescoDAntuono/thesis-repo/

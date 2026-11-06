@@ -1,5 +1,7 @@
 rsync -avh \
   CMakeLists.txt CMakePresets.json README.md pyproject.toml \
   bench cmake common configs kernels runner \
-  setup_env.sh build_sm80.sh build_cpu.sh submit_node09.sh run_config_node09.sbatch \
+  setup_env.sh build_sm80.sh build_cpu.sh submit_node09.sh run_config_node09.sbatch profile_gemm_sm80.sh \
+  profile_heat_sm80.sh profile_heat_gcc_allocations_sm80.sh profile_heat.py \
+  submit_profile_node09.sh run_profile_node09.sbatch \
   f.dantuono1@spmcluster.unipi.it:/home/f.dantuono1/personal/thesis-environment/

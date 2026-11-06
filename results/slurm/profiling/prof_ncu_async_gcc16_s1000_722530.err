@@ -1,0 +1,3 @@
+ERROR: ncu is not available in PATH
+srun: error: node09: task 0: Exited with exit code 1
+FAILED: prof_ncu_async_gcc16_s1000 (exit 1)

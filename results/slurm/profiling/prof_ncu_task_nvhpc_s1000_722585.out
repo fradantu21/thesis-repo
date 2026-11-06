@@ -1,0 +1,12 @@
+Job 722585: prof_ncu_task_nvhpc_s1000 on node09
+Started: 2026-11-03T18:11:05+01:00
+
+prof_ncu_task_nvhpc_s1000: N=2048, steps=1000, blocks/teams=128, threads=256, host workers=4
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/task/ncu/heat_diffusion_task__openmp__nvhpc-26.5.0__n2048_s1000_b128_t256_h4
+==PROF== Connected to process 1329011 (/home/f.dantuono1/personal/thesis-environment/build/openmp-nvhpc-sm80/bin/heat_diffusion_task__openmp__nvhpc-26.5.0__sm80)
+==PROF== Profiling "nvkernel__ZN106_INTERNAL_84__home_f_dantuono1_personal_thesis_environment_kernels_heat_diffusion_task_kernel_cpp_266506e9108_GLOBAL__N__84__home_f_dantuono1_personal_thesis_environment_kernels_heat_diffusion_task_kernel_cpp_266506e916launch_heat_stepEPfS1_mmfffiii_F1L23_7": 0%....50%....100% - 53 passes
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms,enqueue_ms
+heat_diffusion_task,openmp,true,0,3823.481689,5.910880,8.919882,0.808553,0.686174
+==PROF== Disconnected from process 1329011
+==PROF== Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/task/ncu/.capture-r3mrvvch/report.ncu-rep
+Profiling case completed: prof_ncu_task_nvhpc_s1000

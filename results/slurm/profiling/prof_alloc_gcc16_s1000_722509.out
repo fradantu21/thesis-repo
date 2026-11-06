@@ -1,0 +1,33 @@
+Job 722509: prof_alloc_gcc16_s1000 on node09
+Started: 2026-11-03T17:33:45+01:00
+
+prof_alloc_gcc16_s1000: N=2048, steps=1000, blocks/teams=128, threads=8, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/heat_sync_simd__openmp__gcc-16.2.0__n2048_s1000_b128_t8
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+heat_diffusion_gcc,openmp,true,0,1771.342285,4.785279,7.505927,0.571799
+Collecting data...
+Generating '/tmp/nsys-report-ab39.qdstrm'
+[1/1] [0%                          ] report.nsys-rep[1/1] [0%                          ] report.nsys-rep[1/1] [========41%                 ] report.nsys-rep[1/1] [==========48%               ] report.nsys-rep[1/1] [============56%             ] report.nsys-rep[1/1] [============57%             ] report.nsys-rep[1/1] [=============58%            ] report.nsys-rep[1/1] [========================100%] report.nsys-rep[1/1] [========================100%] report.nsys-rep
+Generated:
+	/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/.capture-88c_qfz7/report.nsys-rep
+Processing 10967 events: 
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/.capture-88c_qfz7/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)        Name      
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -----------  ----------------
+     69.2    1,455,008,766      1,002    1,452,104.6    1,409,581.5        9,688    5,610,462    221,100.7  cuCtxSynchronize
+      8.8      185,415,932          1  185,415,932.0  185,415,932.0  185,415,932  185,415,932          0.0  cuCtxCreate_v2  
+      6.4      135,009,170      1,005      134,337.5      130,133.0        5,861    1,030,547     32,119.4  cuMemAlloc_v2   
+      5.8      121,400,479          1  121,400,479.0  121,400,479.0  121,400,479  121,400,479          0.0  cuCtxDestroy_v2 
+      5.4      113,329,390      1,005      112,765.6      109,956.0       10,099      674,652     20,983.1  cuMemFree_v2    
+      1.5       32,277,119      1,003       32,180.6       24,015.0       19,607    7,502,600    236,131.1  cuMemcpyDtoH_v2 
+      1.1       23,936,761      1,001       23,912.8       13,435.0       13,095    6,280,344    230,097.2  cuLaunchKernel  
+      0.9       18,434,131      1,004       18,360.7       13,184.0       12,764    2,388,416    105,707.3  cuMemcpyHtoD_v2 
+      0.4        8,772,615          1    8,772,615.0    8,772,615.0    8,772,615    8,772,615          0.0  cuLinkComplete  
+      0.4        7,840,332          1    7,840,332.0    7,840,332.0    7,840,332    7,840,332          0.0  cuModuleLoadData
+      0.0           34,504          1       34,504.0       34,504.0       34,504       34,504          0.0  cuLinkCreate_v2 
+      0.0           18,665          1       18,665.0       18,665.0       18,665       18,665          0.0  cuLinkDestroy   
+      0.0           12,443          1       12,443.0       12,443.0       12,443       12,443          0.0  cuInit          
+

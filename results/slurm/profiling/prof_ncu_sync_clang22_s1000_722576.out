@@ -1,0 +1,12 @@
+Job 722576: prof_ncu_sync_clang22_s1000 on node09
+Started: 2026-11-03T18:08:31+01:00
+
+prof_ncu_sync_clang22_s1000: N=2048, steps=1000, blocks/teams=128, threads=256, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/heat_diffusion_float__openmp__clang-22.1.8__n2048_s1000_b128_t256
+==PROF== Connected to process 1327389 (/home/f.dantuono1/personal/thesis-environment/build/openmp-clang22-sm80/bin/heat_diffusion_float__openmp__clang-22.1.8__sm80)
+==PROF== Profiling "__omp_offloading_2d_db2d67__ZN24HeatDiffusionFloatOpenMP6evolveEv_l55": 0%....50%....100% - 52 passes
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+heat_diffusion_float,openmp,true,0,3616.289795,8.353722,9.234110,1.048722
+==PROF== Disconnected from process 1327389
+==PROF== Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/.capture-kpt284i2/report.ncu-rep
+Profiling case completed: prof_ncu_sync_clang22_s1000

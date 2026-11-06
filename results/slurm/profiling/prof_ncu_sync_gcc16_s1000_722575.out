@@ -1,0 +1,11 @@
+Job 722575: prof_ncu_sync_gcc16_s1000 on node09
+Started: 2026-11-03T18:08:12+01:00
+
+prof_ncu_sync_gcc16_s1000: N=2048, steps=1000, blocks/teams=128, threads=8, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/heat_diffusion_gcc__openmp__gcc-16.2.0__n2048_s1000_b128_t8
+==PROF== Connected to process 1327209 (/home/f.dantuono1/personal/thesis-environment/build/openmp-gcc16-sm80/bin/heat_diffusion_gcc__openmp__gcc-16.2.0__sm80)
+==PROF== Profiling "[clone HeatDiffusionGccOpenMP::evolve()] _omp_fn$0": 0%....50%....100% - 53 passes
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+heat_diffusion_gcc,openmp,true,0,6114.040527,5.786147,8.890877,1.015921
+==ERROR== The application returned an error code (6).
+==PROF== Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/.capture-xrtsmvco/report.ncu-rep

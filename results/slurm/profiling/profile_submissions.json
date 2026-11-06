@@ -1,0 +1,2802 @@
+[
+  {
+    "job_id": "722417",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:19:48.603831+00:00"
+  },
+  {
+    "job_id": "722418",
+    "key": "0d495c13a2979156fe5b",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:19:48.611491+00:00"
+  },
+  {
+    "job_id": "722419",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:19:48.619080+00:00"
+  },
+  {
+    "job_id": "722420",
+    "key": "3517d9eeace6685c249c",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:19:48.626575+00:00"
+  },
+  {
+    "job_id": "722421",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:19:48.633742+00:00"
+  },
+  {
+    "job_id": "722422",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:18.538107+00:00"
+  },
+  {
+    "job_id": "722423",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:18.554606+00:00"
+  },
+  {
+    "job_id": "722424",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:18.570246+00:00"
+  },
+  {
+    "job_id": "722425",
+    "key": "cf1bdfed12d88f3ba2c2",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:18.577812+00:00"
+  },
+  {
+    "job_id": "722426",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:18.585814+00:00"
+  },
+  {
+    "job_id": "722427",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.059591+00:00"
+  },
+  {
+    "job_id": "722428",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.075061+00:00"
+  },
+  {
+    "job_id": "722429",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.089787+00:00"
+  },
+  {
+    "job_id": "722430",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.102244+00:00"
+  },
+  {
+    "job_id": "722431",
+    "key": "d28e64d6829d57f2f212",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.109361+00:00"
+  },
+  {
+    "job_id": "722432",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.116633+00:00"
+  },
+  {
+    "job_id": "722433",
+    "key": "407e291983ce0beff6bf",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.123983+00:00"
+  },
+  {
+    "job_id": "722434",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.132089+00:00"
+  },
+  {
+    "job_id": "722435",
+    "key": "2712075630547cb7b09d",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.139457+00:00"
+  },
+  {
+    "job_id": "722436",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:23:42.146674+00:00"
+  },
+  {
+    "job_id": "722438",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.429651+00:00"
+  },
+  {
+    "job_id": "722439",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.445555+00:00"
+  },
+  {
+    "job_id": "722440",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.460247+00:00"
+  },
+  {
+    "job_id": "722441",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.472162+00:00"
+  },
+  {
+    "job_id": "722442",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.484340+00:00"
+  },
+  {
+    "job_id": "722443",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.499470+00:00"
+  },
+  {
+    "job_id": "722444",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.515318+00:00"
+  },
+  {
+    "job_id": "722445",
+    "key": "eb21a1f3ac6192811805",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.523173+00:00"
+  },
+  {
+    "job_id": "722446",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.531008+00:00"
+  },
+  {
+    "job_id": "722447",
+    "key": "65090b44b135b4c5b0ff",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:03.538962+00:00"
+  },
+  {
+    "job_id": "722448",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.588534+00:00"
+  },
+  {
+    "job_id": "722449",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.604660+00:00"
+  },
+  {
+    "job_id": "722450",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.619970+00:00"
+  },
+  {
+    "job_id": "722451",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.632027+00:00"
+  },
+  {
+    "job_id": "722452",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.644255+00:00"
+  },
+  {
+    "job_id": "722453",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.659154+00:00"
+  },
+  {
+    "job_id": "722454",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.674944+00:00"
+  },
+  {
+    "job_id": "722455",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.682721+00:00"
+  },
+  {
+    "job_id": "722456",
+    "key": "63c777173f129c1947b7",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:09.690454+00:00"
+  },
+  {
+    "job_id": "722457",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:31:09.698211+00:00"
+  },
+  {
+    "job_id": "722458",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:49.990543+00:00"
+  },
+  {
+    "job_id": "722459",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.007272+00:00"
+  },
+  {
+    "job_id": "722460",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.041181+00:00"
+  },
+  {
+    "job_id": "722461",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.053235+00:00"
+  },
+  {
+    "job_id": "722462",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.065446+00:00"
+  },
+  {
+    "job_id": "722463",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.080560+00:00"
+  },
+  {
+    "job_id": "722464",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.096381+00:00"
+  },
+  {
+    "job_id": "722465",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.110953+00:00"
+  },
+  {
+    "job_id": "722466",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:50.125210+00:00"
+  },
+  {
+    "job_id": "722467",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:31:50.141256+00:00"
+  },
+  {
+    "job_id": "722468",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.415683+00:00"
+  },
+  {
+    "job_id": "722469",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.453931+00:00"
+  },
+  {
+    "job_id": "722470",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.469841+00:00"
+  },
+  {
+    "job_id": "722471",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.482306+00:00"
+  },
+  {
+    "job_id": "722472",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.494450+00:00"
+  },
+  {
+    "job_id": "722473",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.509452+00:00"
+  },
+  {
+    "job_id": "722474",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.525230+00:00"
+  },
+  {
+    "job_id": "722475",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.538819+00:00"
+  },
+  {
+    "job_id": "722476",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:31:55.551593+00:00"
+  },
+  {
+    "job_id": "722477",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:31:55.566776+00:00"
+  },
+  {
+    "job_id": "722478",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.173722+00:00"
+  },
+  {
+    "job_id": "722479",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.190428+00:00"
+  },
+  {
+    "job_id": "722480",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.205997+00:00"
+  },
+  {
+    "job_id": "722481",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.218187+00:00"
+  },
+  {
+    "job_id": "722482",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.230709+00:00"
+  },
+  {
+    "job_id": "722483",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.245837+00:00"
+  },
+  {
+    "job_id": "722484",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.261673+00:00"
+  },
+  {
+    "job_id": "722485",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.274967+00:00"
+  },
+  {
+    "job_id": "722486",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.287872+00:00"
+  },
+  {
+    "job_id": "722487",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.303130+00:00"
+  },
+  {
+    "job_id": "722488",
+    "key": "82e988c004fb5cd9bc94",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.311435+00:00"
+  },
+  {
+    "job_id": "722489",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.319870+00:00"
+  },
+  {
+    "job_id": "722490",
+    "key": "69f89598a0a873e488fc",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.328186+00:00"
+  },
+  {
+    "job_id": "722491",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.336461+00:00"
+  },
+  {
+    "job_id": "722492",
+    "key": "c168aa0482bd9fe393cd",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:32:06.345325+00:00"
+  },
+  {
+    "job_id": "722493",
+    "key": "c16f2311e5374fc06062",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.353720+00:00"
+  },
+  {
+    "job_id": "722494",
+    "key": "20365d7d1f45dff03027",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.362051+00:00"
+  },
+  {
+    "job_id": "722495",
+    "key": "a4b5cc02efa6abbcdafd",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:32:06.370372+00:00"
+  },
+  {
+    "job_id": "722496",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.344105+00:00"
+  },
+  {
+    "job_id": "722497",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.361214+00:00"
+  },
+  {
+    "job_id": "722498",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.377121+00:00"
+  },
+  {
+    "job_id": "722499",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.389827+00:00"
+  },
+  {
+    "job_id": "722500",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.402831+00:00"
+  },
+  {
+    "job_id": "722501",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.418645+00:00"
+  },
+  {
+    "job_id": "722502",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.434978+00:00"
+  },
+  {
+    "job_id": "722503",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.448747+00:00"
+  },
+  {
+    "job_id": "722504",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.462087+00:00"
+  },
+  {
+    "job_id": "722505",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:33:24.478014+00:00"
+  },
+  {
+    "job_id": "722506",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:33:24.495263+00:00"
+  },
+  {
+    "job_id": "722507",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:33:24.509130+00:00"
+  },
+  {
+    "job_id": "722508",
+    "key": "c16f2311e5374fc06062",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.522642+00:00"
+  },
+  {
+    "job_id": "722509",
+    "key": "20365d7d1f45dff03027",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:33:24.531180+00:00"
+  },
+  {
+    "job_id": "722510",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.347870+00:00"
+  },
+  {
+    "job_id": "722511",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.365210+00:00"
+  },
+  {
+    "job_id": "722512",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.381493+00:00"
+  },
+  {
+    "job_id": "722513",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.394427+00:00"
+  },
+  {
+    "job_id": "722514",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.407393+00:00"
+  },
+  {
+    "job_id": "722515",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.423355+00:00"
+  },
+  {
+    "job_id": "722516",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.439921+00:00"
+  },
+  {
+    "job_id": "722517",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.453870+00:00"
+  },
+  {
+    "job_id": "722518",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.467524+00:00"
+  },
+  {
+    "job_id": "722519",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:02.483503+00:00"
+  },
+  {
+    "job_id": "722520",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:02.499956+00:00"
+  },
+  {
+    "job_id": "722521",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:02.513102+00:00"
+  },
+  {
+    "job_id": "722522",
+    "key": "c16f2311e5374fc06062",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.526104+00:00"
+  },
+  {
+    "job_id": "722523",
+    "key": "20365d7d1f45dff03027",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.535257+00:00"
+  },
+  {
+    "job_id": "722524",
+    "key": "a4b5cc02efa6abbcdafd",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:02.544406+00:00"
+  },
+  {
+    "job_id": "722525",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.450175+00:00"
+  },
+  {
+    "job_id": "722526",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.467530+00:00"
+  },
+  {
+    "job_id": "722527",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.483638+00:00"
+  },
+  {
+    "job_id": "722528",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.497025+00:00"
+  },
+  {
+    "job_id": "722529",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.510479+00:00"
+  },
+  {
+    "job_id": "722530",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.526620+00:00"
+  },
+  {
+    "job_id": "722531",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.543463+00:00"
+  },
+  {
+    "job_id": "722532",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.558359+00:00"
+  },
+  {
+    "job_id": "722533",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.573054+00:00"
+  },
+  {
+    "job_id": "722534",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:20.589786+00:00"
+  },
+  {
+    "job_id": "722535",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:20.606873+00:00"
+  },
+  {
+    "job_id": "722536",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:34:20.621106+00:00"
+  },
+  {
+    "job_id": "722537",
+    "key": "c16f2311e5374fc06062",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:34:20.635458+00:00"
+  },
+  {
+    "job_id": "722539",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.942751+00:00"
+  },
+  {
+    "job_id": "722540",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.952801+00:00"
+  },
+  {
+    "job_id": "722541",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.962291+00:00"
+  },
+  {
+    "job_id": "722542",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.972069+00:00"
+  },
+  {
+    "job_id": "722543",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.981508+00:00"
+  },
+  {
+    "job_id": "722544",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:19.991050+00:00"
+  },
+  {
+    "job_id": "722545",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:20.000411+00:00"
+  },
+  {
+    "job_id": "722546",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:20.009826+00:00"
+  },
+  {
+    "job_id": "722547",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:53:20.019223+00:00"
+  },
+  {
+    "job_id": "722548",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:53:20.028844+00:00"
+  },
+  {
+    "job_id": "722549",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.481060+00:00"
+  },
+  {
+    "job_id": "722550",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.491555+00:00"
+  },
+  {
+    "job_id": "722551",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.501044+00:00"
+  },
+  {
+    "job_id": "722552",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.510771+00:00"
+  },
+  {
+    "job_id": "722553",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.520229+00:00"
+  },
+  {
+    "job_id": "722554",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.529843+00:00"
+  },
+  {
+    "job_id": "722555",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.539391+00:00"
+  },
+  {
+    "job_id": "722556",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.549002+00:00"
+  },
+  {
+    "job_id": "722557",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:54:11.558781+00:00"
+  },
+  {
+    "job_id": "722558",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:54:11.568376+00:00"
+  },
+  {
+    "job_id": "722559",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:54:11.578237+00:00"
+  },
+  {
+    "job_id": "722560",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:54:11.587871+00:00"
+  },
+  {
+    "job_id": "722561",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.461190+00:00"
+  },
+  {
+    "job_id": "722562",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.471512+00:00"
+  },
+  {
+    "job_id": "722563",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.481359+00:00"
+  },
+  {
+    "job_id": "722564",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.491475+00:00"
+  },
+  {
+    "job_id": "722565",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.501851+00:00"
+  },
+  {
+    "job_id": "722566",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.511973+00:00"
+  },
+  {
+    "job_id": "722567",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.521885+00:00"
+  },
+  {
+    "job_id": "722568",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.531781+00:00"
+  },
+  {
+    "job_id": "722569",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T16:57:27.541572+00:00"
+  },
+  {
+    "job_id": "722570",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:57:27.551560+00:00"
+  },
+  {
+    "job_id": "722571",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:57:27.561398+00:00"
+  },
+  {
+    "job_id": "722572",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T16:57:27.571511+00:00"
+  },
+  {
+    "job_id": "722574",
+    "key": "663f3fdbae19c7de0219",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:04:37.522470+00:00"
+  },
+  {
+    "job_id": "722575",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.562707+00:00"
+  },
+  {
+    "job_id": "722576",
+    "key": "c428b0f60d819f37d163",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.581067+00:00"
+  },
+  {
+    "job_id": "722577",
+    "key": "860a0a0e30a46a2f4d94",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.595530+00:00"
+  },
+  {
+    "job_id": "722578",
+    "key": "692f666637207fa20355",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.609983+00:00"
+  },
+  {
+    "job_id": "722579",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.627234+00:00"
+  },
+  {
+    "job_id": "722580",
+    "key": "384ab514dea0b0fd75c6",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.645116+00:00"
+  },
+  {
+    "job_id": "722581",
+    "key": "e5366448510e42497b6b",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.660548+00:00"
+  },
+  {
+    "job_id": "722582",
+    "key": "ab6ac15e4174eb096c0e",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "cuda",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.675871+00:00"
+  },
+  {
+    "job_id": "722583",
+    "key": "3a34102f72c41c6e8c00",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T17:08:11.693215+00:00"
+  },
+  {
+    "job_id": "722584",
+    "key": "6bcfeac3f8ba2e64ffcb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T17:08:11.711176+00:00"
+  },
+  {
+    "job_id": "722585",
+    "key": "315aab018b6ce8496d8d",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "task",
+      "toolchain": "nvhpc",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 4
+    },
+    "submitted_at": "2026-11-03T17:08:11.725822+00:00"
+  },
+  {
+    "job_id": "722586",
+    "key": "c16f2311e5374fc06062",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.740376+00:00"
+  },
+  {
+    "job_id": "722587",
+    "key": "20365d7d1f45dff03027",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.750651+00:00"
+  },
+  {
+    "job_id": "722588",
+    "key": "a4b5cc02efa6abbcdafd",
+    "case": {
+      "study": "allocations",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1500,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:08:11.760895+00:00"
+  },
+  {
+    "job_id": "722589",
+    "key": "dc3b588ca8a52647efdb",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "sync",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 8,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:12:17.623505+00:00"
+  },
+  {
+    "job_id": "722590",
+    "key": "2da5cca14aa86d86f25c",
+    "case": {
+      "study": "heat",
+      "profiler": "ncu",
+      "variant": "async",
+      "toolchain": "gcc16",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-03T17:12:17.652074+00:00"
+  },
+  {
+    "job_id": "722608",
+    "key": "6a8432cfadb1d89c2b77",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "sync",
+      "toolchain": "clang22",
+      "size": 256,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-04T16:09:23.105042+00:00"
+  },
+  {
+    "job_id": "722609",
+    "key": "48079133dd3ee574d48b",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "async",
+      "toolchain": "clang22",
+      "size": 256,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 0
+    },
+    "submitted_at": "2026-11-04T16:09:23.116059+00:00"
+  },
+  {
+    "job_id": "722610",
+    "key": "d79ab8171de1c53cdfe4",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 256,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 2
+    },
+    "submitted_at": "2026-11-04T16:09:23.126583+00:00"
+  },
+  {
+    "job_id": "722611",
+    "key": "ac7bee5b712d5edb3e8a",
+    "case": {
+      "study": "heat",
+      "profiler": "nsys",
+      "variant": "task",
+      "toolchain": "clang22",
+      "size": 2048,
+      "steps": 1000,
+      "blocks": 128,
+      "threads": 256,
+      "host_threads": 2
+    },
+    "submitted_at": "2026-11-04T16:09:23.146555+00:00"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "exit_code": 0,
+  "case": {
+    "study": "allocations",
+    "profiler": "nsys",
+    "variant": "sync",
+    "toolchain": "gcc16",
+    "size": 2048,
+    "steps": 1000,
+    "blocks": 128,
+    "threads": 8,
+    "host_threads": 0
+  },
+  "executable_sha256": "578843467582bf648bb4797f86f5e8966bcbe58b8e6f3834b95248beab590343",
+  "files": {
+    "heat_sync_simd__openmp__gcc-16.2.0__n2048_s1000_b128_t8.nsys-rep": "624a1dfc6ad4839d106bfad0e18b01c25a8d1fb4b58d2c686ac36930433ee4cc",
+    "heat_sync_simd__openmp__gcc-16.2.0__n2048_s1000_b128_t8.sqlite": "9b4b232b263c76d63783a798acbde93eff1cc9e1bdfda338638f5243397426d3"
+  },
+  "completed_at": "2026-11-03T17:11:42.290516+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "exit_code": 0,
+  "case": {
+    "study": "heat",
+    "profiler": "nsys",
+    "variant": "task",
+    "toolchain": "nvhpc",
+    "size": 2048,
+    "steps": 1000,
+    "blocks": 128,
+    "threads": 256,
+    "host_threads": 4
+  },
+  "executable_sha256": "7a6039fdbcf264a85cb0c4d85149e71b34bf4b0d2463eb0586bf1b19ffd93688",
+  "files": {
+    "heat_diffusion_task__openmp__nvhpc-26.5.0__n2048_s1000_b128_t256_h4.nsys-rep": "e064cc2dfcb384505f5abe37e9a7611808a288378761e754bba289fd9a575cd9",
+    "heat_diffusion_task__openmp__nvhpc-26.5.0__n2048_s1000_b128_t256_h4.sqlite": "59b4b045690110b72195ac15484169094e03cb0b42d69d6363a37ffe8b2e018e"
+  },
+  "completed_at": "2026-11-03T16:32:53.158047+00:00"
+}

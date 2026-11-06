@@ -1,0 +1,61 @@
+Job 722435: prof_nsys_async_gcc16_s1000 on node09
+Started: 2026-11-03T17:24:08+01:00
+
+prof_nsys_async_gcc16_s1000: N=2048, steps=1000, blocks/teams=128, threads=256, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/heat_diffusion_async__openmp__gcc-16.2.0__n2048_s1000_b128_t256
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms,enqueue_ms
+heat_diffusion_async,openmp,true,0,6559.617676,4.818347,7.407272,0.565847,6559.580566
+Collecting data...
+Generating '/tmp/nsys-report-bff0.qdstrm'
+[1/1] [0%                          ] report.nsys-rep[1/1] [0%                          ] report.nsys-rep[1/1] [========42%                 ] report.nsys-rep[1/1] [==========48%               ] report.nsys-rep[1/1] [============54%             ] report.nsys-rep[1/1] [============55%             ] report.nsys-rep[1/1] [============56%             ] report.nsys-rep[1/1] [============57%             ] report.nsys-rep[1/1] [=============58%            ] report.nsys-rep[1/1] [========================100%] report.nsys-rep[1/1] [========================100%] report.nsys-rep
+Generated:
+	/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/.capture-_mz9cw_5/report.nsys-rep
+Processing 12961 events: 
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/.capture-_mz9cw_5/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)        Name      
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -----------  ----------------
+     57.2    3,937,932,437      1,002    3,930,072.3    3,842,770.5        9,628    6,191,192    412,308.1  cuCtxSynchronize
+     30.4    2,095,949,038      2,004    1,045,882.8    1,045,582.5        6,131    1,084,546     46,068.0  cuMemAlloc_v2   
+      6.6      454,812,691      2,004      226,952.4      234,578.0        9,878    1,345,583     37,169.9  cuMemFree_v2    
+      2.7      187,117,389          1  187,117,389.0  187,117,389.0  187,117,389  187,117,389          0.0  cuCtxCreate_v2  
+      1.8      123,469,293          1  123,469,293.0  123,469,293.0  123,469,293  123,469,293          0.0  cuCtxDestroy_v2 
+      0.5       33,488,728      1,003       33,388.6       25,157.0       19,657    7,404,327    232,993.9  cuMemcpyDtoH_v2 
+      0.3       20,337,446      1,001       20,317.1       15,890.0       15,459    3,692,596    116,221.4  cuLaunchKernel  
+      0.3       19,580,654      1,004       19,502.6       14,176.5       13,656    2,415,772    106,364.6  cuMemcpyHtoD_v2 
+      0.1        8,849,505          1    8,849,505.0    8,849,505.0    8,849,505    8,849,505          0.0  cuLinkComplete  
+      0.1        7,844,448          1    7,844,448.0    7,844,448.0    7,844,448    7,844,448          0.0  cuModuleLoadData
+      0.0           17,964          1       17,964.0       17,964.0       17,964       17,964          0.0  cuLinkDestroy   
+      0.0           16,371          1       16,371.0       16,371.0       16,371       16,371          0.0  cuLinkCreate_v2 
+      0.0           12,885          1       12,885.0       12,885.0       12,885       12,885          0.0  cuInit          
+
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/.capture-_mz9cw_5/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+
+ ** CUDA GPU Kernel Summary (cuda_gpu_kern_sum):
+
+ Time (%)  Total Time (ns)  Instances   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)                                                Name                                               
+ --------  ---------------  ---------  -----------  -----------  ---------  ---------  -----------  -------------------------------------------------------------------------------------------------
+    100.0    3,931,308,209      1,000  3,931,308.2  3,838,579.0  3,683,203  6,185,348    369,475.6  [clone HeatDiffusionAsyncOpenMP::evolve(float &)] _omp_fn$0                                      
+      0.0           20,288          1     20,288.0     20,288.0     20,288     20,288          0.0  [clone HeatDiffusionAsyncOpenMP::initialize(const BenchmarkArgs &, const KernelArgs &)] _omp_fn$0
+
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/.capture-_mz9cw_5/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Time) (cuda_gpu_mem_time_sum):
+
+ Time (%)  Total Time (ns)  Count  Avg (ns)  Med (ns)  Min (ns)  Max (ns)   StdDev (ns)           Operation          
+ --------  ---------------  -----  --------  --------  --------  ---------  -----------  ----------------------------
+     59.5        9,022,247  1,003   8,995.3   2,048.0     1,952  6,932,358    218,826.5  [CUDA memcpy Device-to-Host]
+     40.5        6,146,948  1,004   6,122.5   1,440.0     1,408  2,335,489    104,091.8  [CUDA memcpy Host-to-Device]
+
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/async/nsys/.capture-_mz9cw_5/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_mem_size_sum.py]... 
+
+ ** CUDA GPU MemOps Summary (by Size) (cuda_gpu_mem_size_sum):
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation          
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+     33.704  1,004     0.034     0.000     0.000    16.810        0.750  [CUDA memcpy Host-to-Device]
+     16.826  1,003     0.017     0.000     0.000    16.810        0.531  [CUDA memcpy Device-to-Host]
+
+Profiling case completed: prof_nsys_async_gcc16_s1000

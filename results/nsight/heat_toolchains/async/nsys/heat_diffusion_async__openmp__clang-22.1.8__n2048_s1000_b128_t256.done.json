@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "exit_code": 0,
+  "case": {
+    "study": "heat",
+    "profiler": "nsys",
+    "variant": "async",
+    "toolchain": "clang22",
+    "size": 2048,
+    "steps": 1000,
+    "blocks": 128,
+    "threads": 256,
+    "host_threads": 0
+  },
+  "executable_sha256": "5b8c06b4951baa26f0ae95c3679bae8acdec1ae423b1691a8e779e86cd11b538",
+  "files": {
+    "heat_diffusion_async__openmp__clang-22.1.8__n2048_s1000_b128_t256.nsys-rep": "16578542999dbddf043c7d5bdeee3b67fc5b3e4045e004d03dd61c07a3f25ac6",
+    "heat_diffusion_async__openmp__clang-22.1.8__n2048_s1000_b128_t256.sqlite": "ded4fe0a82bd4123c79fb1cc3b551b52e1a4f1e7ea4a5b7867b0e9dac47e91d9"
+  },
+  "completed_at": "2026-11-03T16:31:18.293267+00:00"
+}

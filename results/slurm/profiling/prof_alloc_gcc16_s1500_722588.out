@@ -1,0 +1,46 @@
+Job 722588: prof_alloc_gcc16_s1500 on node09
+Started: 2026-11-03T18:11:42+01:00
+
+prof_alloc_gcc16_s1500: N=2048, steps=1500, blocks/teams=128, threads=8, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/heat_sync_simd__openmp__gcc-16.2.0__n2048_s1500_b128_t8
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+heat_diffusion_gcc,openmp,true,0,2623.312012,4.797027,7.351887,0.565468
+Collecting data...
+Generating '/tmp/nsys-report-ad1c.qdstrm'
+[1/1] [0%                          ] report.nsys-rep[1/1] [0%                          ] report.nsys-rep[1/1] [5%                          ] report.nsys-rep[1/1] [10%                         ] report.nsys-rep[1/1] [11%                         ] report.nsys-rep[1/1] [12%                         ] report.nsys-rep[1/1] [============56%             ] report.nsys-rep[1/1] [========================100%] report.nsys-rep[1/1] [========================100%] report.nsys-rep
+Generated:
+	/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/.capture-vt3t94gb/report.nsys-rep
+Processing 15950 events: 
+Processing [/home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/.capture-vt3t94gb/report.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+
+ ** CUDA API Summary (cuda_api_sum):
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)     Max (ns)    StdDev (ns)        Name      
+ --------  ---------------  ---------  -------------  -------------  -----------  -----------  -----------  ----------------
+     72.9    2,153,892,316      1,502    1,434,016.2    1,406,802.5        9,888    5,074,145    171,829.3  cuCtxSynchronize
+      6.9      203,753,591      1,505      135,384.4      130,645.0        7,955    1,312,576     40,700.6  cuMemAlloc_v2   
+      6.4      188,450,751          1  188,450,751.0  188,450,751.0  188,450,751  188,450,751          0.0  cuCtxCreate_v2  
+      5.8      170,153,935      1,505      113,059.1      110,226.0       10,590      678,620     17,880.1  cuMemFree_v2    
+      4.2      124,351,351          1  124,351,351.0  124,351,351.0  124,351,351  124,351,351          0.0  cuCtxDestroy_v2 
+      1.5       44,632,220      1,503       29,695.4       24,015.0       20,709    7,348,973    188,987.1  cuMemcpyDtoH_v2 
+      0.9       25,871,226      1,504       17,201.6       13,456.0       12,964    2,406,764     86,651.6  cuMemcpyHtoD_v2 
+      0.8       24,841,706      1,501       16,550.1       13,555.0       13,215    3,710,623     95,440.6  cuLaunchKernel  
+      0.3        8,816,839          1    8,816,839.0    8,816,839.0    8,816,839    8,816,839          0.0  cuLinkComplete  
+      0.3        7,811,107          1    7,811,107.0    7,811,107.0    7,811,107    7,811,107          0.0  cuModuleLoadData
+      0.0           17,883          1       17,883.0       17,883.0       17,883       17,883          0.0  cuLinkDestroy   
+      0.0           16,541          1       16,541.0       16,541.0       16,541       16,541          0.0  cuLinkCreate_v2 
+      0.0           13,786          1       13,786.0       13,786.0       13,786       13,786          0.0  cuInit          
+
+
+Allocation summary: 3/3 completed cases
+ Steps  Alloc calls   Free calls     Alloc ms      Free ms
+   500          505          505       68.677       61.041
+  1000         1005         1005      147.628      114.834
+  1500         1505         1505      203.754      170.154
+500 -> 1000: additional alloc/step=1.000, free/step=1.000, additional alloc+free ms/step=0.265488
+1000 -> 1500: additional alloc/step=1.000, free/step=1.000, additional alloc+free ms/step=0.222889
+Counts do not fit 2*steps plus constant overhead.
+Counts fit steps plus fixed offsets: alloc=5, free=5.
+CSV: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_gcc_allocations/n2048_b128_t8/allocation_summary.csv
+Whole-process host API durations; do not add them to GPU time.
+Profiling case completed: prof_alloc_gcc16_s1500

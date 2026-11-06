@@ -1,0 +1,12 @@
+Job 722574: prof_ncu_sync_cuda_s1000 on node09
+Started: 2026-11-03T18:04:38+01:00
+
+prof_ncu_sync_cuda_s1000: N=2048, steps=1000, blocks/teams=128, threads=256, host workers=0
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/heat_diffusion_float__cuda__nvcc-13.3.73__n2048_s1000_b128_t256
+==PROF== Connected to process 1327010 (/home/f.dantuono1/personal/thesis-environment/build/cuda-sm80/bin/heat_diffusion_float__cuda__nvcc-13.3.73__sm80)
+==PROF== Profiling "heat_step(const float *, float *, unsigned long, unsigned long, float, float, float)": 0%....50%....100% - 53 passes
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms
+heat_diffusion_float,cuda,true,0,3306.955078,5.967106,8.944758,1.162856
+==PROF== Disconnected from process 1327010
+==PROF== Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/sync/ncu/.capture-p5vsotwp/report.ncu-rep
+Profiling case completed: prof_ncu_sync_cuda_s1000

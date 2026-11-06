@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "exit_code": 0,
+  "case": {
+    "study": "heat",
+    "profiler": "nsys",
+    "variant": "sync",
+    "toolchain": "cuda",
+    "size": 2048,
+    "steps": 1000,
+    "blocks": 128,
+    "threads": 256,
+    "host_threads": 0
+  },
+  "executable_sha256": "3008fc2c4399ef32a6eb3e87ef1c0e326eed66222f63dc8262ecdd452e1c9b81",
+  "files": {
+    "heat_diffusion_float__cuda__nvcc-13.3.73__n2048_s1000_b128_t256.nsys-rep": "4ff98d4b8e8c36ab5c70cc844c2fe6918fd1d5442ee9695d406e5a1fe15f5fd3",
+    "heat_diffusion_float__cuda__nvcc-13.3.73__n2048_s1000_b128_t256.sqlite": "ab9b8d0f429f269f2c429fb277cca4e48d076d2d22d2dfd4dc7954b1dfd77828"
+  },
+  "completed_at": "2026-11-03T16:22:06.814010+00:00"
+}

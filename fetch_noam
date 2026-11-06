@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+exec rsync -avh \
+  torquati@noam.unipi.it:/home/torquati/FrancescoDAntuono/thesis-repo/results/ \
+  "$project_root/results/"

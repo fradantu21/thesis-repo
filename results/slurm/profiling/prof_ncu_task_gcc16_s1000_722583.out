@@ -1,0 +1,12 @@
+Job 722583: prof_ncu_task_gcc16_s1000 on node09
+Started: 2026-11-03T18:10:28+01:00
+
+prof_ncu_task_gcc16_s1000: N=2048, steps=1000, blocks/teams=128, threads=256, host workers=4
+Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/task/ncu/heat_diffusion_task__openmp__gcc-16.2.0__n2048_s1000_b128_t256_h4
+==PROF== Connected to process 1328647 (/home/f.dantuono1/personal/thesis-environment/build/openmp-gcc16-sm80/bin/heat_diffusion_task__openmp__gcc-16.2.0__sm80)
+==PROF== Profiling "_ZN12_GLOBAL__N_1L16launch_heat_stepEPfS0_mmfffiii$_omp_fn$0": 0%....50%....100% - 53 passes
+benchmark,backend,correct,sample,kernel_ms,htod_ms,dtoh_ms,allocation_ms,enqueue_ms
+heat_diffusion_task,openmp,true,0,13270.245117,5.736955,7.705649,0.755924,0.154559
+==PROF== Disconnected from process 1328647
+==PROF== Report: /home/f.dantuono1/personal/thesis-environment/results/nsight/heat_toolchains/task/ncu/.capture-i7tzkh2_/report.ncu-rep
+Profiling case completed: prof_ncu_task_gcc16_s1000

@@ -75,9 +75,13 @@ result.kernel_timings.push_back(elapsed_ms(start, end));
 
 - Add a sweep YAML under `configs/` using the existing schema: kernel, backends,
   compilers, architectures, parameters, blocks, threads, samples, and warmups.
-- Every CUDA sweep config must explicitly select `cuda: [nvcc-13.3.73]`
-  under `compilers`, including future configs. Do not use the unversioned
+- Every CUDA sweep config must explicitly select the server's version under
+  `compilers`: `cuda: [nvcc-13.3.73]` for sm_75/sm_80 and
+  `cuda: [nvcc-12.9.86]` for the L40S sm_89 server. Do not use the unversioned
   `nvcc` selector or NVCC 13.2.78 unless the user changes this requirement.
+- L40S sm_89 configs use only NVCC 12.9.86 and NVHPC 26.5.0. Run them directly,
+  without Slurm, with `CUDA_VISIBLE_DEVICES=1` and `OMP_DEFAULT_DEVICE=0`;
+  the selected physical GPU is logical device zero inside the process.
 - For GEMM comparisons, use matching sizes and launch settings. Preserve each
   compiler version's separate build directory and matching runtime library
   paths; avoid global library-path changes that mix compiler runtimes.
