@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-07",
+  "method": "Independent recomputation from original CSV: median of per-batch medians, linear Q1/Q3; legacy async enqueue normalization matches plotting/data.py",
+  "csv_checked": 2553,
+  "groups_checked": 512,
+  "csv_issues": [],
+  "statistical_differences_from_stored_summary": [],
+  "original_table_checks": [
+    {
+      "section": "Trasferimenti",
+      "rows": 4,
+      "match": true
+    },
+    {
+      "section": "Vector addition",
+      "rows": 2,
+      "match": true
+    },
+    {
+      "section": "GEMM naive, SIMD e loop",
+      "rows": 3,
+      "match": true
+    },
+    {
+      "section": "Tiled GEMM",
+      "rows": 6,
+      "match": true
+    },
+    {
+      "section": "Heat diffusion",
+      "rows": 4,
+      "match": true
+    }
+  ],
+  "async_cross_system": [
+    {
+      "size": 256,
+      "toolchain": "CUDA",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 5.1105535,
+      "l40s_kernel_ms": 2.362367,
+      "speedup_a30_over_l40s": 2.1633190355266563
+    },
+    {
+      "size": 256,
+      "toolchain": "NVHPC",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 10.3806505,
+      "l40s_kernel_ms": 4.044363,
+      "speedup_a30_over_l40s": 2.5666960408845596
+    },
+    {
+      "size": 512,
+      "toolchain": "CUDA",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 10.8307575,
+      "l40s_kernel_ms": 5.2419865,
+      "speedup_a30_over_l40s": 2.0661551684652375
+    },
+    {
+      "size": 512,
+      "toolchain": "NVHPC",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 16.5205055,
+      "l40s_kernel_ms": 7.490527,
+      "speedup_a30_over_l40s": 2.2055197851900137
+    },
+    {
+      "size": 1024,
+      "toolchain": "CUDA",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 35.776407,
+      "l40s_kernel_ms": 16.461321499999997,
+      "speedup_a30_over_l40s": 2.1733617802191643
+    },
+    {
+      "size": 1024,
+      "toolchain": "NVHPC",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 46.116434,
+      "l40s_kernel_ms": 21.6360065,
+      "speedup_a30_over_l40s": 2.131467006168629
+    },
+    {
+      "size": 2048,
+      "toolchain": "CUDA",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 163.675766,
+      "l40s_kernel_ms": 61.4950085,
+      "speedup_a30_over_l40s": 2.6616105923458817
+    },
+    {
+      "size": 2048,
+      "toolchain": "NVHPC",
+      "blocks": 128,
+      "threads": 256,
+      "steps": 1000,
+      "a30_kernel_ms": 223.0716855,
+      "l40s_kernel_ms": 78.575741,
+      "speedup_a30_over_l40s": 2.838938362668448
+    }
+  ],
+  "changes": "Clarified system labels and code reuse; added explicit cross-system async table. No existing numerical values required correction. Raw CSV, summary JSON, and thesis unchanged."
+}

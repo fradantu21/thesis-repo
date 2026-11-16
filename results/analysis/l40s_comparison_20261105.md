@@ -4,6 +4,12 @@ Analisi del 5 novembre 2026. Cinque gruppi esaminati separatamente: trasferiment
 (pageable, pinned CUDA e pinned NVHPC), vector addition, GEMM di base
 (naive/SIMD/loop), tiled GEMM, heat diffusion (float/double/async/task).
 
+Valori ricontrollati il 7 novembre 2026 mediante un ricalcolo indipendente
+dai 2.553 CSV originali A30/L40S usati nell'aggregazione. Le mediane e i
+quantili salvati nel JSON coincidono con il ricalcolo; anche i valori delle
+cinque tabelle originarie sono corretti. Il confronto asincrono fra i due
+sistemi è riportato esplicitamente nella sezione Heat diffusion.
+
 ## Metodo e copertura
 
 Sono stati letti tutti i 980 CSV sm89: 196 configurazioni, ciascuna con cinque
@@ -37,7 +43,7 @@ CUDA e NVHPC. Non si trasferisce la conclusione A30 di beneficio CUDA limitato
 al buffer da 512 MB. NVHPC mantiene il beneficio del pinning, ma con speedup
 circa 1,09–1,28 volte, meno dei circa 1,7–1,9 osservati su A30.
 
-Per il buffer nominale da 23 GB:
+Tempi sulla L40S per il buffer nominale da 23 GB:
 
 | Toolchain | Memoria host | HtoD (ms) | DtoH (ms) |
 |---|---|---:|---:|
@@ -64,7 +70,7 @@ CUDA e NVHPC sul vettore massimo. Il vantaggio dei thread aggiuntivi è però
 inferiore a quello A30. Sulla L40S CUDA è più rapida nel kernel in tutti i sei
 casi; il divario relativo si riduce aumentando la dimensione.
 
-Con 67.108.864 elementi e 256 thread:
+Tempi sulla L40S con 67.108.864 elementi e 256 thread:
 
 | Toolchain | Kernel (ms) | HtoD (ms) | DtoH (ms) | Calcolo più copie (ms) |
 |---|---:|---:|---:|---:|
@@ -126,15 +132,35 @@ Non si può quindi verificare qui la preferenza tra 256 e 512 del tiled.
 
 ## Heat diffusion
 
-In FP32 CUDA rimane più rapida di NVHPC. Si conferma che l'asincronia ha un
-vantaggio relativo maggiore sulle griglie piccole: con 256 thread lo speedup
+In FP32 CUDA rimane più rapida di NVHPC. Sulla L40S si conferma che l'asincronia
+ha un vantaggio relativo maggiore sulle griglie piccole: con 256 thread lo speedup
 sincrono/asincrono passa da 2,60 a 1,07 per CUDA e da 1,73 a 1,05 per NVHPC,
 andando da N=256 a N=2048.
 
+I tempi assoluti della versione asincrona sono differenti sui due sistemi.
+Il confronto seguente usa 128 blocchi/team, 256 thread richiesti e 1000 passi.
+La metrica è kernel_ms: l'intervallo dell'evoluzione misurato dall'host,
+comprensivo dell'invio e dell'attesa finale, esclusi allocazione e trasferimenti.
+Lo speedup fra sistemi è calcolato come tempo A30 diviso tempo L40S; è distinto
+dallo speedup sincrono/asincrono discusso sopra.
+
+| N | Toolchain | Async A30 (ms) | Async L40S (ms) | Speedup A30/L40S |
+|---:|---|---:|---:|---:|
+| 256 | CUDA | 5.111 | 2.362 | 2.163× |
+| 256 | NVHPC | 10.381 | 4.044 | 2.567× |
+| 512 | CUDA | 10.831 | 5.242 | 2.066× |
+| 512 | NVHPC | 16.521 | 7.491 | 2.206× |
+| 1024 | CUDA | 35.776 | 16.461 | 2.173× |
+| 1024 | NVHPC | 46.116 | 21.636 | 2.131× |
+| 2048 | CUDA | 163.676 | 61.495 | 2.662× |
+| 2048 | NVHPC | 223.072 | 78.576 | 2.839× |
+
 I task NVHPC con quattro thread host rimangono meno convenienti dell'async.
-A N=2048/t256 il sincrono richiede 82,295 ms, l'async 78,576 e i task
+A N=2048/t256 sulla L40S il sincrono richiede 82,295 ms, l'async 78,576 e i task
 83,266. Il loro breve enqueue non elimina il costo di completamento.
-Il riferimento CUDA task coincide intenzionalmente con l'async.
+Il riferimento CUDA con task riutilizza il codice CUDA dell'async: sono comunque
+esecuzioni misurate separatamente. L'equivalenza del codice non implica tempi
+identici, né fra queste varianti né fra A30 e L40S.
 Il tempo di invio CUDA rimane quasi costante con N; quello NVHPC async
 rimane vicino all'intera evoluzione.
 
